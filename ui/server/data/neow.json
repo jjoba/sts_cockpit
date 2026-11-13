@@ -1,0 +1,276 @@
+{
+ "bonuses": [
+  {
+   "id": "THREE_CARDS",
+   "tier": 0,
+   "name": "Choose a card",
+   "desc": "Choose one of 3 random cards of your class",
+   "effects": {
+    "card_reward": {
+     "k": 3,
+     "must": true
+    }
+   },
+   "gaps": [
+    "The 3 cards are rolled at 60% common, 37% uncommon, 3% rare, the usual card reward odds; Neow may use different odds"
+   ]
+  },
+  {
+   "id": "ONE_RANDOM_RARE_CARD",
+   "tier": 0,
+   "name": "A random rare card",
+   "desc": "Obtain one random rare card of your class",
+   "effects": {
+    "random_cards": {
+     "n": 1,
+     "pool": "rare_class"
+    }
+   }
+  },
+  {
+   "id": "REMOVE_CARD",
+   "tier": 0,
+   "name": "Remove a card",
+   "desc": "Remove a card from your deck",
+   "effects": {
+    "remove": 1
+   }
+  },
+  {
+   "id": "UPGRADE_CARD",
+   "tier": 0,
+   "name": "Upgrade a card",
+   "desc": "Upgrade a card",
+   "effects": {
+    "upgrade": 1
+   }
+  },
+  {
+   "id": "TRANSFORM_CARD",
+   "tier": 0,
+   "name": "Transform a card",
+   "desc": "Transform a card into a random one",
+   "effects": {
+    "transform": 1
+   }
+  },
+  {
+   "id": "RANDOM_COLORLESS",
+   "tier": 0,
+   "name": "Choose an uncommon colorless card",
+   "desc": "Choose one of 3 random uncommon colorless cards",
+   "effects": {
+    "card_reward": {
+     "k": 3,
+     "must": true,
+     "pool": "colorless_uncommon"
+    }
+   }
+  },
+  {
+   "id": "THREE_SMALL_POTIONS",
+   "tier": 1,
+   "name": "Three potions",
+   "desc": "Obtain 3 random potions",
+   "effects": {
+    "potions": 3
+   }
+  },
+  {
+   "id": "RANDOM_COMMON_RELIC",
+   "tier": 1,
+   "name": "A random common relic",
+   "desc": "Obtain a random common relic",
+   "effects": {
+    "random_relic_rarity": "common"
+   },
+   "gaps": [
+    "Relic effects are the least calibrated numbers in the model (experiment log item 17)"
+   ]
+  },
+  {
+   "id": "TEN_PERCENT_HP_BONUS",
+   "tier": 1,
+   "name": "+10% max HP",
+   "desc": "Raise max HP by 10%",
+   "effects": {
+    "max_hp_pct": 0.1
+   }
+  },
+  {
+   "id": "THREE_ENEMY_KILL",
+   "tier": 1,
+   "name": "Enemies have 1 HP for 3 fights",
+   "desc": "Neow's Lament: the first 3 combats have enemies with 1 HP",
+   "effects": {
+    "lament": true
+   }
+  },
+  {
+   "id": "HUNDRED_GOLD",
+   "tier": 1,
+   "name": "+100 gold",
+   "desc": "Obtain 100 gold",
+   "effects": {
+    "gold": 100
+   }
+  },
+  {
+   "id": "RANDOM_COLORLESS_2",
+   "tier": 2,
+   "name": "Choose a rare colorless card",
+   "desc": "Choose one of 3 random rare colorless cards",
+   "effects": {
+    "card_reward": {
+     "k": 3,
+     "must": true,
+     "pool": "colorless_rare"
+    }
+   }
+  },
+  {
+   "id": "REMOVE_TWO",
+   "tier": 2,
+   "name": "Remove two cards",
+   "desc": "Remove two cards from your deck",
+   "effects": {
+    "remove": 2
+   }
+  },
+  {
+   "id": "ONE_RARE_RELIC",
+   "tier": 2,
+   "name": "A random rare relic",
+   "desc": "Obtain a random rare relic",
+   "effects": {
+    "random_relic_rarity": "rare"
+   },
+   "gaps": [
+    "Relic effects are the least calibrated numbers in the model (experiment log item 17)"
+   ]
+  },
+  {
+   "id": "THREE_RARE_CARDS",
+   "tier": 2,
+   "name": "Choose a rare card",
+   "desc": "Choose one of 3 random rare cards of your class",
+   "effects": {
+    "card_reward": {
+     "k": 3,
+     "must": true,
+     "pool": "rare_class"
+    }
+   }
+  },
+  {
+   "id": "TWO_FIFTY_GOLD",
+   "tier": 2,
+   "name": "+250 gold",
+   "desc": "Obtain 250 gold",
+   "effects": {
+    "gold": 250
+   }
+  },
+  {
+   "id": "TRANSFORM_TWO_CARDS",
+   "tier": 2,
+   "name": "Transform two cards",
+   "desc": "Transform two cards into random ones",
+   "effects": {
+    "transform": 2
+   }
+  },
+  {
+   "id": "TWENTY_PERCENT_HP_BONUS",
+   "tier": 2,
+   "name": "+20% max HP",
+   "desc": "Raise max HP by 20%",
+   "effects": {
+    "max_hp_pct": 0.2
+   }
+  },
+  {
+   "id": "BOSS_RELIC",
+   "tier": 3,
+   "name": "Swap the starting relic for a boss relic",
+   "desc": "Lose the starting relic, obtain a random boss relic",
+   "unsim": "Boss relic effects are not reliable in the model (experiment log item 17), and the swap also removes the starting relic (Burning Blood and the others), whose own effect the data cannot separate."
+  }
+ ],
+ "drawbacks": [
+  {
+   "id": "NONE",
+   "name": "No drawback",
+   "effects": {}
+  },
+  {
+   "id": "TEN_PERCENT_HP_LOSS",
+   "name": "lose 10% max HP",
+   "effects": {
+    "max_hp_pct": -0.1
+   }
+  },
+  {
+   "id": "NO_GOLD",
+   "name": "lose all gold",
+   "effects": {
+    "gold_all": true
+   }
+  },
+  {
+   "id": "CURSE",
+   "name": "take a random curse",
+   "effects": {
+    "random_curse": 1
+   }
+  },
+  {
+   "id": "PERCENT_DAMAGE",
+   "name": "take 30% of max HP as damage",
+   "effects": {
+    "hp_pct_max": -0.3
+   }
+  }
+ ],
+ "pools": {
+  "colorless_uncommon": [
+   "Bandage Up",
+   "Blind",
+   "Dark Shackles",
+   "Deep Breath",
+   "Discovery",
+   "Dramatic Entrance",
+   "Enlightenment",
+   "Finesse",
+   "Flash of Steel",
+   "Forethought",
+   "Good Instincts",
+   "Impatience",
+   "Jack of All Trades",
+   "Madness",
+   "Mind Blast",
+   "Panacea",
+   "Panic Button",
+   "Purity",
+   "Swift Strike",
+   "Trip"
+  ],
+  "colorless_rare": [
+   "Apotheosis",
+   "Chrysalis",
+   "Hand of Greed",
+   "Magnetism",
+   "Master of Strategy",
+   "Mayhem",
+   "Metamorphosis",
+   "Panache",
+   "Sadistic Nature",
+   "Secret Technique",
+   "Secret Weapon",
+   "The Bomb",
+   "Thinking Ahead",
+   "Transmutation",
+   "Violence"
+  ]
+ }
+}

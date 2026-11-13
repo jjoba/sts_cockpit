@@ -35,7 +35,7 @@ MIN_FLOOR = 40
 
 # Old column (without _u) -> current column, for cards renamed in the game or merged by the later one word naming
 ALIAS = {
-    'conserve_battery': 'chargebattery', 'conservebattery': 'chargebattery', 'lockon': 'bullseye', 'steam_power': 'steambarrier', 'steampower': 'steambarrier',
+    'conserve_battery': 'chargebattery', 'conservebattery': 'chargebattery', 'lockon': 'bullseye', 'steam': 'steambarrier', 'steam_power': 'overclock', 'steampower': 'overclock',
     'underhanded_strike': 'sneakystrike', 'underhandedstrike': 'sneakystrike', 'undo': 'equilibrium', 'wireheading': 'foresight',
     'fasting2': 'fasting', 'wraith_form_v2': 'wraithformv', 'frozen_egg_2': 'frozenegg', 'molten_egg_2': 'moltenegg', 'toxic_egg_2': 'toxicegg',
 }

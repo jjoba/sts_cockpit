@@ -13,8 +13,11 @@ Effect keys (all optional, applied in this order, then the choices are made by t
   add, curse, relic, lose_relic       card names to add ("Name+" = upgraded), curse names, relic names to gain or lose
   remove_curses, upgrade_all_basics   remove every curse, upgrade every Strike and Defend
   remove, duplicate, upgrade, transform (+ transform_up)   the player chooses n cards: the model picks the best ones
-  random_cards {n, up, pool}, random_relics, random_relic_from [names], random_curse, upgrade_random   random results, averaged over draws
-  card_reward {k, must}               choose one of k random cards (must = no skip), valued as the expected best card
+  random_cards {n, up, pool}, random_relics, random_relic_rarity, random_relic_from [names], random_curse, upgrade_random   random results, averaged over draws
+                                      (random cards and relics are rolled by rarity: cards 60/37/3 common/uncommon/rare, relics 50/33/17; pool 'rare_class' = rare cards only)
+  potions n                           n potions: not a model input, valued from the potion study (experiment log item 19): +0.77 pts of act 1 boss survival each, floors 1 to 16 only
+  lament                              Neow's Lament: valued from the replay of real runs in data/lament.json (scripts/lament_replay.py)
+  card_reward {k, must, pool}         choose one of k random cards (must = no skip), valued as the expected best card; pool names a card list from neow.json
 """
 import json
 import os
@@ -33,8 +36,10 @@ def opt(name, desc, effects=None, outcomes=None, gaps=None, needs_relic=None, la
         o['leave'] = True
     return o
 
-def ev(name, acts, options, note='', unmodeled=None):
+def ev(name, acts, options, note='', unmodeled=None, aka=None):
     e = {'name': name, 'acts': acts, 'options': options}
+    if aka:
+        e['aka'] = aka  # former names, still found by the search
     if note:
         e['note'] = note
     if unmodeled:
@@ -49,7 +54,7 @@ ev('Big Fish', [1], [
     opt('Banana', 'Heal a third of max HP', {'heal_pct_max': 0.33}),
     opt('Donut', '+5 max HP', {'max_hp': 5}),
     opt('Box', 'A random relic and the Regret curse', {'random_relics': 1, 'curse': ['Regret']})])
-ev('The Cleric', [1, 2], [
+ev('The Cleric', [1], [
     opt('Heal', 'Pay 35 gold, heal a quarter of max HP', {'gold': -35, 'heal_pct_max': 0.25}),
     opt('Purify', 'Pay 75 gold (50 below Ascension 15), remove a card', {'gold': -75, 'remove': 1}),
     LEAVE])
@@ -101,9 +106,9 @@ ev('Golden Shrine', SHRINE, [
     opt('Pray', '+50 gold (100 below Ascension 15)', {'gold': 50}),
     opt('Desecrate', '+275 gold, the Regret curse', {'gold': 275, 'curse': ['Regret']}),
     LEAVE])
-ev('Lab', SHRINE, [opt('Take the potions', 'Three random potions', gaps=['Potions are not a model input, so their value cannot be scored'])])
+ev('Lab', SHRINE, [opt('Take the potions', 'Three random potions', {'potions': 3})])
 ev('Match and Keep', SHRINE, [], unmodeled='A memory mini game: the result depends on your play and the cards revealed, nothing here for the model to predict')
-ev('Note For Yourself', SHRINE, [], unmodeled='You swap a card for one saved from an earlier run, and that card is not known to the tool')
+ev('A Note For Yourself', SHRINE, [], aka=['Note For Yourself'], unmodeled='You swap a card for one saved from an earlier run, and that card is not known to the tool')
 ev('Purifier', SHRINE, [opt('Pray', 'Remove a card', {'remove': 1}), LEAVE])
 ev('Transmogrifier', SHRINE, [opt('Pray', 'Transform a card', {'transform': 1}), LEAVE])
 ev('Upgrade Shrine', SHRINE, [opt('Pray', 'Upgrade a card', {'upgrade': 1}), LEAVE])
@@ -116,11 +121,11 @@ ev('Wheel of Change', SHRINE, [
         {'p': 1 / 6, 'label': 'Remove a card', 'effects': {'remove': 1}},
         {'p': 1 / 6, 'label': 'Lose 15% of max HP', 'effects': {'hp_pct_max': -0.15}}])])
 ev('The Woman in Blue', SHRINE, [
-    opt('Buy one potion', '20 gold', {'gold': -20}, gaps=['The potion is not scored, only the gold']),
-    opt('Buy two potions', '30 gold', {'gold': -30}, gaps=['The potions are not scored, only the gold']),
-    opt('Buy three potions', '40 gold', {'gold': -40}, gaps=['The potions are not scored, only the gold']),
+    opt('Buy one potion', '20 gold', {'gold': -20, 'potions': 1}),
+    opt('Buy two potions', '30 gold', {'gold': -30, 'potions': 2}),
+    opt('Buy three potions', '40 gold', {'gold': -40, 'potions': 3}),
     opt('Leave', 'Lose 5% of max HP at Ascension 15 and above', {'hp_pct_max': -0.05})])
-ev('Fountain of Cleansing', SHRINE, [opt('Drink', 'Remove every curse', {'remove_curses': True}), LEAVE])
+ev('The Divine Fountain', SHRINE, [opt('Drink', 'Remove every curse', {'remove_curses': True}), LEAVE], aka=['Fountain of Cleansing'])
 
 # Act 2
 ev('Forgotten Altar', [2], [
@@ -132,7 +137,7 @@ ev('Cursed Tome', [2], [
     opt('Stop early', 'Lose about 3 HP, nothing gained', {'hp': -3}),
     LEAVE])
 ev('Knowing Skull', [2], [
-    opt('Ask for a potion', 'Lose 6 HP', {'hp': -6}, gaps=['The potion is not scored']),
+    opt('Ask for a potion', 'Lose 6 HP, a potion', {'hp': -6, 'potions': 1}),
     opt('Ask for gold', '+90 gold, lose 6 HP', {'gold': 90, 'hp': -6}),
     opt('Ask for a card', 'A random colorless card, lose 6 HP', {'hp': -6, 'random_cards': {'n': 1, 'pool': 'colorless'}}),
     opt('Leave', 'Lose 6 HP', {'hp': -6})],
@@ -140,7 +145,7 @@ ev('Knowing Skull', [2], [
 ev('Masked Bandits', [2], [
     opt('Pay everything', 'Lose all your gold', {'gold_all': True}),
     opt('Fight', 'Fight the bandits, Red Mask as the reward', fight=True, gaps=['A fight: HP cost and outcome are not predicted'])])
-ev('Colosseum', [2], [], unmodeled='A fight sequence: the model does not predict fights or their rewards')
+ev('The Colosseum', [2], [], aka=['Colosseum'], unmodeled='A fight sequence: the model does not predict fights or their rewards')
 ev('The Library', [2], [
     opt('Read', 'Choose one of 20 random cards', {'card_reward': {'k': 20, 'must': True}}),
     opt('Sleep', 'Heal a third of max HP (20% at Ascension 15 and above)', {'heal_pct_max': 0.20})])
@@ -150,16 +155,16 @@ ev('The Nest', [2], [
 ev('Council of Ghosts', [2], [
     opt('Accept', '3 Apparitions (5 below Ascension 15), lose half of max HP', {'add': ['Apparition', 'Apparition', 'Apparition'], 'max_hp_pct': -0.5}),
     opt('Refuse', 'Leave', leave=True)])
-ev('Drug Dealer', [2], [
+ev('Augmenter', [2], [
     opt('J.A.X.', 'Add J.A.X.', {'add': ['J.A.X.']}),
     opt('Test subject', 'Transform 2 cards', {'transform': 2}),
     opt('Mutagens', 'Mutagenic Strength relic', {'relic': ['Mutagenic Strength']})])
-ev('Back to Basics', [2], [
+ev('Ancient Writing', [2], [
     opt('Simplicity', 'Remove a card', {'remove': 1}),
     opt('Elegance', 'Upgrade every Strike and Defend', {'upgrade_all_basics': True})])
 
 # Act 3
-ev('Moai Head', [3], [
+ev('The Moai Head', [3], [
     opt('Jump inside', 'Full heal, lose 12.5% of max HP', {'heal_full': True, 'max_hp_pct': -0.125}),
     opt('Offer the Golden Idol', '+333 gold, lose the Golden Idol', {'gold': 333, 'lose_relic': ['Golden Idol']}, needs_relic='Golden Idol'),
     LEAVE])
@@ -169,6 +174,70 @@ ev('Tomb of Lord Red Mask', [3], [
     LEAVE])
 ev('Mysterious Sphere', [3], [], unmodeled='A fight for a rare relic: the model does not predict fights')
 ev('Secret Portal', [3], [], unmodeled='Skips straight to the boss: floors and rewards skipped are not something the model scores')
+
+# Former names, still found by the search (the game renamed these events)
+AKA = {'Augmenter': ['Drug Dealer'], 'Ancient Writing': ['Back to Basics'], 'The Moai Head': ['Moai Head']}
+for _e in EVENTS:
+    if _e['name'] in AKA:
+        _e['aka'] = AKA[_e['name']]
+
+# Events of the game with no options entered yet (names and acts from the wiki's event list): the search finds them and says so
+NOT_YET = 'The options of this event are not entered yet, so the tool cannot score it'
+for _name, _acts, _why in [
+        ('Ominous Forge', SHRINE, NOT_YET), ('We Meet Again!', SHRINE, 'You trade a potion, gold or a card for a relic: potions are not tracked and the options are not entered yet'),
+        ('Face Trader', [1, 2], NOT_YET), ('Designer In-Spire', [2, 3], NOT_YET), ("N'loth", [2], 'You trade one of your relics for one of his: the options are not entered yet'),
+        ('The Joust', [2], 'A bet on a fight between two fighters: nothing for the model to predict'), ('Old Beggar', [2], NOT_YET), ('Pleading Vagrant', [2], NOT_YET),
+        ('The Mausoleum', [2], NOT_YET), ('Vampires', [2], NOT_YET), ('Falling', [3], NOT_YET), ('Mind Bloom', [3], NOT_YET), ('Winding Halls', [3], NOT_YET),
+        ('Sensory Stone', [3], NOT_YET)]:
+    ev(_name, _acts, [], unmodeled = _why)
+
+# Neow, at the start of a run: four options are offered (one from each tier below, the tier 2 one comes with a drawback) and the player picks one.
+# `unsim` marks an option the simulator cannot score and says why, so it can be called out and discussed instead of guessed at.
+NEOW_POOLS = {
+    'colorless_uncommon': ['Bandage Up', 'Blind', 'Dark Shackles', 'Deep Breath', 'Discovery', 'Dramatic Entrance', 'Enlightenment', 'Finesse', 'Flash of Steel',
+                           'Forethought', 'Good Instincts', 'Impatience', 'Jack of All Trades', 'Madness', 'Mind Blast', 'Panacea', 'Panic Button', 'Purity',
+                           'Swift Strike', 'Trip'],
+    'colorless_rare': ['Apotheosis', 'Chrysalis', 'Hand of Greed', 'Magnetism', 'Master of Strategy', 'Mayhem', 'Metamorphosis', 'Panache', 'Sadistic Nature',
+                       'Secret Technique', 'Secret Weapon', 'The Bomb', 'Thinking Ahead', 'Transmutation', 'Violence'],
+}
+NEOW_BONUSES = [
+    {'id': 'THREE_CARDS', 'tier': 0, 'name': 'Choose a card', 'desc': 'Choose one of 3 random cards of your class',
+     'effects': {'card_reward': {'k': 3, 'must': True}}, 'gaps': ['The 3 cards are rolled at 60% common, 37% uncommon, 3% rare, the usual card reward odds; Neow may use different odds']},
+    {'id': 'ONE_RANDOM_RARE_CARD', 'tier': 0, 'name': 'A random rare card', 'desc': 'Obtain one random rare card of your class',
+     'effects': {'random_cards': {'n': 1, 'pool': 'rare_class'}}},
+    {'id': 'REMOVE_CARD', 'tier': 0, 'name': 'Remove a card', 'desc': 'Remove a card from your deck', 'effects': {'remove': 1}},
+    {'id': 'UPGRADE_CARD', 'tier': 0, 'name': 'Upgrade a card', 'desc': 'Upgrade a card', 'effects': {'upgrade': 1}},
+    {'id': 'TRANSFORM_CARD', 'tier': 0, 'name': 'Transform a card', 'desc': 'Transform a card into a random one', 'effects': {'transform': 1}},
+    {'id': 'RANDOM_COLORLESS', 'tier': 0, 'name': 'Choose an uncommon colorless card', 'desc': 'Choose one of 3 random uncommon colorless cards',
+     'effects': {'card_reward': {'k': 3, 'must': True, 'pool': 'colorless_uncommon'}}},
+    {'id': 'THREE_SMALL_POTIONS', 'tier': 1, 'name': 'Three potions', 'desc': 'Obtain 3 random potions',
+     'effects': {'potions': 3}},
+    {'id': 'RANDOM_COMMON_RELIC', 'tier': 1, 'name': 'A random common relic', 'desc': 'Obtain a random common relic',
+     'effects': {'random_relic_rarity': 'common'}, 'gaps': ['Relic effects are the least calibrated numbers in the model (experiment log item 17)']},
+    {'id': 'TEN_PERCENT_HP_BONUS', 'tier': 1, 'name': '+10% max HP', 'desc': 'Raise max HP by 10%', 'effects': {'max_hp_pct': 0.10}},
+    {'id': 'THREE_ENEMY_KILL', 'tier': 1, 'name': 'Enemies have 1 HP for 3 fights', 'desc': "Neow's Lament: the first 3 combats have enemies with 1 HP",
+     'effects': {'lament': True}},
+    {'id': 'HUNDRED_GOLD', 'tier': 1, 'name': '+100 gold', 'desc': 'Obtain 100 gold', 'effects': {'gold': 100}},
+    {'id': 'RANDOM_COLORLESS_2', 'tier': 2, 'name': 'Choose a rare colorless card', 'desc': 'Choose one of 3 random rare colorless cards',
+     'effects': {'card_reward': {'k': 3, 'must': True, 'pool': 'colorless_rare'}}},
+    {'id': 'REMOVE_TWO', 'tier': 2, 'name': 'Remove two cards', 'desc': 'Remove two cards from your deck', 'effects': {'remove': 2}},
+    {'id': 'ONE_RARE_RELIC', 'tier': 2, 'name': 'A random rare relic', 'desc': 'Obtain a random rare relic',
+     'effects': {'random_relic_rarity': 'rare'}, 'gaps': ['Relic effects are the least calibrated numbers in the model (experiment log item 17)']},
+    {'id': 'THREE_RARE_CARDS', 'tier': 2, 'name': 'Choose a rare card', 'desc': 'Choose one of 3 random rare cards of your class',
+     'effects': {'card_reward': {'k': 3, 'must': True, 'pool': 'rare_class'}}},
+    {'id': 'TWO_FIFTY_GOLD', 'tier': 2, 'name': '+250 gold', 'desc': 'Obtain 250 gold', 'effects': {'gold': 250}},
+    {'id': 'TRANSFORM_TWO_CARDS', 'tier': 2, 'name': 'Transform two cards', 'desc': 'Transform two cards into random ones', 'effects': {'transform': 2}},
+    {'id': 'TWENTY_PERCENT_HP_BONUS', 'tier': 2, 'name': '+20% max HP', 'desc': 'Raise max HP by 20%', 'effects': {'max_hp_pct': 0.20}},
+    {'id': 'BOSS_RELIC', 'tier': 3, 'name': 'Swap the starting relic for a boss relic', 'desc': 'Lose the starting relic, obtain a random boss relic',
+     'unsim': 'Boss relic effects are not reliable in the model (experiment log item 17), and the swap also removes the starting relic (Burning Blood and the others), whose own effect the data cannot separate.'},
+]
+NEOW_DRAWBACKS = [
+    {'id': 'NONE', 'name': 'No drawback', 'effects': {}},
+    {'id': 'TEN_PERCENT_HP_LOSS', 'name': 'lose 10% max HP', 'effects': {'max_hp_pct': -0.10}},
+    {'id': 'NO_GOLD', 'name': 'lose all gold', 'effects': {'gold_all': True}},
+    {'id': 'CURSE', 'name': 'take a random curse', 'effects': {'random_curse': 1}},
+    {'id': 'PERCENT_DAMAGE', 'name': 'take 30% of max HP as damage', 'effects': {'hp_pct_max': -0.30}},
+]
 
 if __name__ == '__main__':
     cards = {c['name'] for c in json.load(open(f'{HERE}/data/cards.json'))}
@@ -201,4 +270,11 @@ if __name__ == '__main__':
         for i, o in enumerate(e['options']):
             o['id'] = f"{''.join(ch for ch in e['name'].lower() if ch.isalnum())}_{i}"
     json.dump(EVENTS, open(f'{HERE}/data/events.json', 'w'), indent=1)
+    nb = []
+    for pool, names in NEOW_POOLS.items():
+        nb += [f'{pool}: unknown card {n}' for n in names if n not in cards]
+    if nb:
+        raise SystemExit('\n'.join(nb))
+    json.dump({'bonuses': NEOW_BONUSES, 'drawbacks': NEOW_DRAWBACKS, 'pools': NEOW_POOLS}, open(f'{HERE}/data/neow.json', 'w'), indent=1)
+    print(f'{len(NEOW_BONUSES)} Neow bonuses written to data/neow.json')
     print(f'{len(EVENTS)} events, {sum(len(e["options"]) for e in EVENTS)} options written to data/events.json')

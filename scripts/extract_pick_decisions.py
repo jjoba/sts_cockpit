@@ -34,6 +34,7 @@ N_OFFER = 5
 
 # Keep 1 in RUN_ONE_IN of the test runs (picked from the hash bits process_data's split does not use) so the files stay a few GB
 RUN_ONE_IN = int(os.environ.get('RUN_ONE_IN', 4))
+TAG = os.environ.get('TAG', 'v24') # output files decisions_<TAG>_X / _M.npy, TAG=v26 for the data with the boss and ascension columns
 
 def finetuning_run(e):
     # Same routing as process_data.process_runs for the finetuning destination
@@ -113,6 +114,6 @@ if __name__ == '__main__':
     pool.close()
     X, M = np.concatenate(Xs), np.concatenate(Ms)
     os.makedirs(f'{ROOT}/data/bench', exist_ok = True)
-    np.save(f'{ROOT}/data/bench/decisions_v24_X.npy', X)
-    np.save(f'{ROOT}/data/bench/decisions_v24_M.npy', M)
+    np.save(f'{ROOT}/data/bench/decisions_{TAG}_X.npy', X)
+    np.save(f'{ROOT}/data/bench/decisions_{TAG}_M.npy', M)
     print('saved', X.shape, M.shape)

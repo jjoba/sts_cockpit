@@ -1,0 +1,5 @@
+model,cards,mean_effect,share_negative,share_below_m0.05
+fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic,344,0.25232536322882165,0.0,0.0
+fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40,344,0.23915319047876785,0.0,0.0
+fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40,344,0.23214922882226888,0.0,0.0
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20,344,0.23502502104821452,0.0,0.0

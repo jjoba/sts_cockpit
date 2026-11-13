@@ -1,0 +1,2 @@
+EVAL START 11:48 fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic,fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c,fnn_v26_ft_mt_hp_gold_boss_asc_a0_hc6_b64_ep20,fnn_v26_final_pre2,fnn_v26_final_ft,fnn_v26_final_pre4
+EVAL DONE 11:59

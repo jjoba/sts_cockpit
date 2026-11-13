@@ -37,8 +37,7 @@
  {
   "name": "The Cleric",
   "acts": [
-   1,
-   2
+   1
   ],
   "options": [
    {
@@ -441,9 +440,9 @@
    {
     "name": "Take the potions",
     "desc": "Three random potions",
-    "gaps": [
-     "Potions are not a model input, so their value cannot be scored"
-    ],
+    "effects": {
+     "potions": 3
+    },
     "id": "lab_0"
    }
   ]
@@ -459,13 +458,16 @@
   "unmodeled": "A memory mini game: the result depends on your play and the cards revealed, nothing here for the model to predict"
  },
  {
-  "name": "Note For Yourself",
+  "name": "A Note For Yourself",
   "acts": [
    1,
    2,
    3
   ],
   "options": [],
+  "aka": [
+   "Note For Yourself"
+  ],
   "unmodeled": "You swap a card for one saved from an earlier run, and that card is not known to the tool"
  },
  {
@@ -613,33 +615,27 @@
     "name": "Buy one potion",
     "desc": "20 gold",
     "effects": {
-     "gold": -20
+     "gold": -20,
+     "potions": 1
     },
-    "gaps": [
-     "The potion is not scored, only the gold"
-    ],
     "id": "thewomaninblue_0"
    },
    {
     "name": "Buy two potions",
     "desc": "30 gold",
     "effects": {
-     "gold": -30
+     "gold": -30,
+     "potions": 2
     },
-    "gaps": [
-     "The potions are not scored, only the gold"
-    ],
     "id": "thewomaninblue_1"
    },
    {
     "name": "Buy three potions",
     "desc": "40 gold",
     "effects": {
-     "gold": -40
+     "gold": -40,
+     "potions": 3
     },
-    "gaps": [
-     "The potions are not scored, only the gold"
-    ],
     "id": "thewomaninblue_2"
    },
    {
@@ -653,7 +649,7 @@
   ]
  },
  {
-  "name": "Fountain of Cleansing",
+  "name": "The Divine Fountain",
   "acts": [
    1,
    2,
@@ -666,7 +662,7 @@
     "effects": {
      "remove_curses": true
     },
-    "id": "fountainofcleansing_0"
+    "id": "thedivinefountain_0"
    },
    {
     "name": "Leave",
@@ -674,6 +670,9 @@
     "leave": true,
     "id": "tomboflordredmask_2"
    }
+  ],
+  "aka": [
+   "Fountain of Cleansing"
   ]
  },
  {
@@ -760,13 +759,11 @@
   "options": [
    {
     "name": "Ask for a potion",
-    "desc": "Lose 6 HP",
+    "desc": "Lose 6 HP, a potion",
     "effects": {
-     "hp": -6
+     "hp": -6,
+     "potions": 1
     },
-    "gaps": [
-     "The potion is not scored"
-    ],
     "id": "knowingskull_0"
    },
    {
@@ -827,11 +824,14 @@
   ]
  },
  {
-  "name": "Colosseum",
+  "name": "The Colosseum",
   "acts": [
    2
   ],
   "options": [],
+  "aka": [
+   "Colosseum"
+  ],
   "unmodeled": "A fight sequence: the model does not predict fights or their rewards"
  },
  {
@@ -916,7 +916,7 @@
   ]
  },
  {
-  "name": "Drug Dealer",
+  "name": "Augmenter",
   "acts": [
    2
   ],
@@ -929,7 +929,7 @@
       "J.A.X."
      ]
     },
-    "id": "drugdealer_0"
+    "id": "augmenter_0"
    },
    {
     "name": "Test subject",
@@ -937,7 +937,7 @@
     "effects": {
      "transform": 2
     },
-    "id": "drugdealer_1"
+    "id": "augmenter_1"
    },
    {
     "name": "Mutagens",
@@ -947,12 +947,15 @@
       "Mutagenic Strength"
      ]
     },
-    "id": "drugdealer_2"
+    "id": "augmenter_2"
    }
+  ],
+  "aka": [
+   "Drug Dealer"
   ]
  },
  {
-  "name": "Back to Basics",
+  "name": "Ancient Writing",
   "acts": [
    2
   ],
@@ -963,7 +966,7 @@
     "effects": {
      "remove": 1
     },
-    "id": "backtobasics_0"
+    "id": "ancientwriting_0"
    },
    {
     "name": "Elegance",
@@ -971,12 +974,15 @@
     "effects": {
      "upgrade_all_basics": true
     },
-    "id": "backtobasics_1"
+    "id": "ancientwriting_1"
    }
+  ],
+  "aka": [
+   "Back to Basics"
   ]
  },
  {
-  "name": "Moai Head",
+  "name": "The Moai Head",
   "acts": [
    3
   ],
@@ -988,7 +994,7 @@
      "heal_full": true,
      "max_hp_pct": -0.125
     },
-    "id": "moaihead_0"
+    "id": "themoaihead_0"
    },
    {
     "name": "Offer the Golden Idol",
@@ -1000,7 +1006,7 @@
      ]
     },
     "needs_relic": "Golden Idol",
-    "id": "moaihead_1"
+    "id": "themoaihead_1"
    },
    {
     "name": "Leave",
@@ -1008,6 +1014,9 @@
     "leave": true,
     "id": "tomboflordredmask_2"
    }
+  ],
+  "aka": [
+   "Moai Head"
   ]
  },
  {
@@ -1060,5 +1069,123 @@
   ],
   "options": [],
   "unmodeled": "Skips straight to the boss: floors and rewards skipped are not something the model scores"
+ },
+ {
+  "name": "Ominous Forge",
+  "acts": [
+   1,
+   2,
+   3
+  ],
+  "options": [],
+  "unmodeled": "The options of this event are not entered yet, so the tool cannot score it"
+ },
+ {
+  "name": "We Meet Again!",
+  "acts": [
+   1,
+   2,
+   3
+  ],
+  "options": [],
+  "unmodeled": "You trade a potion, gold or a card for a relic: potions are not tracked and the options are not entered yet"
+ },
+ {
+  "name": "Face Trader",
+  "acts": [
+   1,
+   2
+  ],
+  "options": [],
+  "unmodeled": "The options of this event are not entered yet, so the tool cannot score it"
+ },
+ {
+  "name": "Designer In-Spire",
+  "acts": [
+   2,
+   3
+  ],
+  "options": [],
+  "unmodeled": "The options of this event are not entered yet, so the tool cannot score it"
+ },
+ {
+  "name": "N'loth",
+  "acts": [
+   2
+  ],
+  "options": [],
+  "unmodeled": "You trade one of your relics for one of his: the options are not entered yet"
+ },
+ {
+  "name": "The Joust",
+  "acts": [
+   2
+  ],
+  "options": [],
+  "unmodeled": "A bet on a fight between two fighters: nothing for the model to predict"
+ },
+ {
+  "name": "Old Beggar",
+  "acts": [
+   2
+  ],
+  "options": [],
+  "unmodeled": "The options of this event are not entered yet, so the tool cannot score it"
+ },
+ {
+  "name": "Pleading Vagrant",
+  "acts": [
+   2
+  ],
+  "options": [],
+  "unmodeled": "The options of this event are not entered yet, so the tool cannot score it"
+ },
+ {
+  "name": "The Mausoleum",
+  "acts": [
+   2
+  ],
+  "options": [],
+  "unmodeled": "The options of this event are not entered yet, so the tool cannot score it"
+ },
+ {
+  "name": "Vampires",
+  "acts": [
+   2
+  ],
+  "options": [],
+  "unmodeled": "The options of this event are not entered yet, so the tool cannot score it"
+ },
+ {
+  "name": "Falling",
+  "acts": [
+   3
+  ],
+  "options": [],
+  "unmodeled": "The options of this event are not entered yet, so the tool cannot score it"
+ },
+ {
+  "name": "Mind Bloom",
+  "acts": [
+   3
+  ],
+  "options": [],
+  "unmodeled": "The options of this event are not entered yet, so the tool cannot score it"
+ },
+ {
+  "name": "Winding Halls",
+  "acts": [
+   3
+  ],
+  "options": [],
+  "unmodeled": "The options of this event are not entered yet, so the tool cannot score it"
+ },
+ {
+  "name": "Sensory Stone",
+  "acts": [
+   3
+  ],
+  "options": [],
+  "unmodeled": "The options of this event are not entered yet, so the tool cannot score it"
  }
 ]

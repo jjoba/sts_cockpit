@@ -52,10 +52,11 @@ IDX = {n: i for i, n in enumerate(NAMES)}
 N_FEATURES, N_HEADS = len(NAMES), 5
 N_COLS = N_FEATURES + N_HEADS
 DATA_NAME, N_EXTRA, EXTRA_COLS = 'training_data', 0, []
-EXTRA_GROUPS = {'hp': ['hp_pct', 'max_hp'], 'gold': ['gold_25']}
+from run_state import EXTRA_GROUPS
 FLOOR = IDX['floor']
 CHARS = ['defect', 'ironclad', 'the_silent', 'watcher']
 CHAR_COL = {c: IDX[c] for c in CHARS}
+DECISIONS_TAG = os.environ.get('DECISIONS_TAG', 'v24') # which decisions_<tag>_*.npy arrays the picks and agreement sections read
 MIN_FLOOR = 20 # combos are judged on decks from this floor on
 
 def configure(data_name):
@@ -85,6 +86,7 @@ class Net:
         self.extras = '+'.join(extras)
         self.extra_names = [c for g in extras for c in EXTRA_GROUPS[g]]
         self.scale = sd['input_scale'].to(device) if 'input_scale' in sd else None
+        self.cap = sd['input_cap'].to(device) if 'input_cap' in sd else None
         assert len(self.extra_names) == (0 if self.scale is None else len(self.scale) - N_FEATURES), f'{name}: extra inputs do not match its saved input_scale'
         self.cols = None # columns of a data row fed to the network, set by use_layout()
         sd = {k: v for k, v in sd.items() if k.startswith('linear_relu_stack')}
@@ -113,6 +115,8 @@ class Net:
                 x = x * self.scale
             if self.base_idx is not None:
                 x = x.index_add(1, self.base_idx, x.index_select(1, self.up_idx))
+                if self.cap is not None:
+                    x = torch.minimum(x, self.cap)
             for j, (W, b) in enumerate(self.layers):
                 x = x @ W.T + b
                 if j < len(self.layers) - 1:
@@ -473,7 +477,7 @@ def summarise_rare(rare):
 
 def run_picks(nets):
     bench = f'{ROOT}/data/bench'
-    tag = '_v24' if N_EXTRA else ''
+    tag = f'_{DECISIONS_TAG}' if N_EXTRA else ''
     if not os.path.exists(f'{bench}/decisions{tag}_X.npy'):
         print('  no pick decisions found (run scripts/extract_pick_decisions.py), skipping')
         return None, None
@@ -590,11 +594,11 @@ def run_agreement(nets):
     bench = f'{ROOT}/data/bench'
     rows, per_item = [], []
     for kind, tag, n_max, min_picks in [('card', '', 350000, 1000), ('relic', '_relic', None, 100)]:
-        if not os.path.exists(f'{bench}/decisions_v24{tag}_X.npy'):
+        if not os.path.exists(f'{bench}/decisions_{DECISIONS_TAG}{tag}_X.npy'):
             print(f'  no {kind} decisions found, skipping')
             continue
-        X = np.load(f'{bench}/decisions_v24{tag}_X.npy', mmap_mode = 'r')
-        M = np.load(f'{bench}/decisions_v24{tag}_M.npy')
+        X = np.load(f'{bench}/decisions_{DECISIONS_TAG}{tag}_X.npy', mmap_mode = 'r')
+        M = np.load(f'{bench}/decisions_{DECISIONS_TAG}{tag}_M.npy')
         sel = np.arange(len(M)) if n_max is None or len(M) <= n_max else np.sort(np.random.default_rng(1).choice(len(M), n_max, replace = False))
         Xs, opts, picked = np.asarray(X[sel]), M[sel, 1:6].astype(int), M[sel, 0].astype(int)
         S = {m.name: rank_options(m, Xs, opts) for m in nets}

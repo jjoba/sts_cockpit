@@ -1,0 +1,22 @@
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 3,473,536 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+Training on destination: pre_training_alpha
+pre_training_alpha epoch 1/1
+-------------------------------
+  batch 20000/64883, running loss 0.25729, heart 0.04415
+  batch 40000/64883, running loss 0.24961, heart 0.04076
+  batch 60000/64883, running loss 0.24615, heart 0.03948
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:713: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.03930 | finetuning test: log_loss 0.06937, auc 0.8913, avg_precision 0.3510, ece 0.01108 | 9.8 min
+Best pre_training_alpha epoch was 0 by log_loss
+ epoch  ft_log_loss   ft_auc  ft_avg_precision  ft_lift_top_decile   ft_ece
+     0     0.069374 0.891272          0.351043            7.181034 0.011078
+Results table in outstanding_experiments.md refreshed

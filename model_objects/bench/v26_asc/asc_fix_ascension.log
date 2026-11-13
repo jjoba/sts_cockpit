@@ -1,0 +1,4 @@
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20 [0.0376, 0.0333, 0.0301, 0.0277, 0.0346]
+fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40 [0.036, 0.036, 0.036, 0.036, 0.036]

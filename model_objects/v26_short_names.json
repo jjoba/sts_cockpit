@@ -1,0 +1,9 @@
+{
+ "fnn_v26_ft_mt_hp_gold_boss_asc_a0_hc6_b64_ep20": "fnn_v26_hardcap6",
+ "fnn_v26_ft_mt_hp_gold_boss_asc_a0_hc6_b64_ep20_ema": "fnn_v26_hardcap6_ema",
+ "fnn_v26_ft_mt_hp_gold_boss_asc_a0_mom_hc6_b64_ep20": "fnn_v26_hardcap6_momentum",
+ "fnn_v26_ft_mt_hp_gold_boss_asc_a0_mom_hc6_b64_ep20_ema": "fnn_v26_hardcap6_momentum_ema",
+ "fnn_v26_ft_mt_hp_gold_boss_asc_a0_hcall_b64_ep20": "fnn_v26_hardcap_all",
+ "fnn_v26_ft_mt_hp_gold_boss_asc_a0_hcall_b64_ep20_ema": "fnn_v26_hardcap_all_ema",
+ "fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c": "fnn_v26_copyflip"
+}

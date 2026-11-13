@@ -1,0 +1,7 @@
+QUEUE START 06:20
+R3 first 10 epochs done 07:34
+QUEUE DONE fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c 13:20
+QUEUE DONE fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c 13:24
+QUEUE DONE fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c 15:40
+QUEUE EVAL 15:40
+QUEUE ALL DONE 15:51

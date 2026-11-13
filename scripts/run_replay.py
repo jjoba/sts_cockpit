@@ -16,8 +16,12 @@ STARTING_DECKS = {
     'watcher': {'strike': 4, 'defend': 4, 'eruption': 1, 'vigilance': 1},
 }
 
-# Boss relic picks have no floor in the data, these are the floors right after the act 1-3 bosses
-BOSS_RELIC_FLOORS = [17, 34, 51]
+# Boss relic picks have no floor in the data. They are taken from the chest right after the act 1-3 boss fights (floors 16, 33 and 50), so with events on floors below a row's
+# floor applied the relic is held from the rows of floors 17, 34 and 51 (until 2026-11-06 these were 17, 34 and 51 and the relic showed one floor late, see outstanding_experiments.md item 17)
+BOSS_RELIC_FLOORS = [16, 33, 50]
+
+# Boss relics that replace the starter relic: the final relic list lacks the starter, but the player held it until the swap
+SWAP_STARTER = {'blackblood': 'burningblood', 'ringoftheserpent': 'ringofthesnake', 'frozencore': 'crackedcore', 'holywater': 'purewater'}
 
 # Order of operations when several things happen on the same floor
 ADD, REMOVE, UPGRADE = 0, 1, 2
@@ -308,6 +312,13 @@ def replay_run(event, card_set, relic_set, n_floors, rng):
             apply_event(deck, card_events[i][2], card_events[i][3])
             i += 1
 
-        rows.append((floor, expand_searing_blow({k: v for k, v in deck.items() if v > 0}), [name for f, name in relic_floors if f < floor]))
+        held = [name for f, name in relic_floors if f < floor]
+        names = {name for _, name in relic_floors}
+        for f, name in relic_floors:
+            old = SWAP_STARTER.get(name)
+            if old is not None and old in relic_set and old not in names and f >= floor:
+                held.append(old) # the swap is still ahead, the starter relic is held
+
+        rows.append((floor, expand_searing_blow({k: v for k, v in deck.items() if v > 0}), held))
 
     return rows, residual

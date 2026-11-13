@@ -1,0 +1,6 @@
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{'model': 'smoke_dead', 'extra_features': 'hp+gold+boss+asc', 'rows': 1266342, 'log_loss': 0.06698139911044687, 'auc': 0.8810813333341008, 'ece': 0.009160608177236787, 'brier': 0.01551101878404833, 'precision_at_0.5': 0.6666666666666666, 'recall_at_0.5': 0.0005172413793103448, 'f1_at_0.5': 0.0010336807649237662, 'avg_precision': 0.3540748069446914}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{'model': 'smoke_dead_ema', 'extra_features': 'hp+gold+boss+asc', 'rows': 1266342, 'log_loss': 0.06703413017060705, 'auc': 0.8810165929528178, 'ece': 0.009182904379274064, 'brier': 0.015524280160846648, 'precision_at_0.5': 0.625, 'recall_at_0.5': 0.0004310344827586207, 'f1_at_0.5': 0.0008614748449345279, 'avg_precision': 0.35383078973963195}

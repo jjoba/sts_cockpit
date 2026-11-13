@@ -39,6 +39,8 @@ def all_logits(net, X, batch = 100000):
             x = x * net.scale
         if net.base_idx is not None:
             x = x.index_add(1, net.base_idx, x.index_select(1, net.up_idx))
+            if net.cap is not None:
+                x = torch.minimum(x, net.cap)
         for j, (W, b) in enumerate(net.layers):
             x = x @ W.T + b
             if j < len(net.layers) - 1:

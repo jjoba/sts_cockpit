@@ -18,8 +18,12 @@ RENAMES = {
     'lockon_u': 'bullseye_u',
     'undo': 'equilibrium',
     'undo_u': 'equilibrium_u',
-    'steampower': 'steambarrier',
-    'steampower_u': 'steambarrier_u',
+    # The raw card ids are Steam (Steam Barrier) and Steam Power (Overclock). Steam Power used to be renamed into the Steam Barrier column, which put Overclock
+    # under the wrong name (fixed 2026-11-06). Only names change here, the column positions stay, so trained models are unaffected.
+    'steam': 'steambarrier',
+    'steam_u': 'steambarrier_u',
+    'steampower': 'overclock',
+    'steampower_u': 'overclock_u',
 }
 
 # Searing Blow's damage grows with every upgrade (it can be upgraded any number of times), so it can't share the single _u column other cards use.

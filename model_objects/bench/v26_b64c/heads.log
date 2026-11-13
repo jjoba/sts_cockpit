@@ -1,0 +1,323 @@
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+1266342 held-out rows
+173 cards with 1000+ picks
+coldsnap
+feelnopain
+offering
+truegrit
+                                                       model floor_group                   kind     a         b   n  pearson  spearman
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1         model_vs_model  act1      act2 173    0.790     0.787
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1         model_vs_model  act1      act3 173    0.627     0.627
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1         model_vs_model  act1     act3b 173    0.572     0.571
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1         model_vs_model  act1     heart 173    0.451     0.467
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1         model_vs_model  act2      act3 173    0.964     0.961
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1         model_vs_model  act2     act3b 173    0.932     0.926
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1         model_vs_model  act2     heart 173    0.848     0.845
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1         model_vs_model  act3     act3b 173    0.993     0.991
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1         model_vs_model  act3     heart 173    0.952     0.951
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1         model_vs_model act3b     heart 173    0.981     0.981
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1     model_vs_empirical  act1 empirical 173    0.944     0.922
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1     model_vs_empirical  act2 empirical 173    0.899     0.892
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1     model_vs_empirical  act3 empirical 173    0.855     0.853
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1     model_vs_empirical act3b empirical 173    0.846     0.849
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act1     model_vs_empirical heart empirical 173    0.834     0.834
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2         model_vs_model  act1      act2 173    0.371     0.418
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2         model_vs_model  act1      act3 173    0.160     0.239
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2         model_vs_model  act1     act3b 173    0.151     0.231
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2         model_vs_model  act1     heart 173    0.152     0.236
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2         model_vs_model  act2      act3 173    0.944     0.936
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2         model_vs_model  act2     act3b 173    0.904     0.889
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2         model_vs_model  act2     heart 173    0.835     0.823
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2         model_vs_model  act3     act3b 173    0.991     0.988
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2         model_vs_model  act3     heart 173    0.954     0.949
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2         model_vs_model act3b     heart 173    0.984     0.984
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2     model_vs_empirical  act2 empirical 173    0.738     0.731
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2     model_vs_empirical  act3 empirical 173    0.771     0.786
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2     model_vs_empirical act3b empirical 173    0.797     0.833
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act2     model_vs_empirical heart empirical 173    0.795     0.829
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act3         model_vs_model  act1      act2 173    0.853     0.848
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act3         model_vs_model  act1      act3 173    0.471     0.530
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act3         model_vs_model  act1     act3b 173    0.478     0.536
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act3         model_vs_model  act1     heart 173    0.455     0.543
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act3         model_vs_model  act2      act3 173    0.848     0.870
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act3         model_vs_model  act2     act3b 173    0.839     0.864
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act3         model_vs_model  act2     heart 173    0.788     0.834
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act3         model_vs_model  act3     act3b 173    0.991     0.992
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act3         model_vs_model  act3     heart 173    0.947     0.952
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act3         model_vs_model act3b     heart 173    0.973     0.974
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act3     model_vs_empirical  act3 empirical 123    0.721     0.771
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act3     model_vs_empirical act3b empirical 125    0.755     0.809
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic        act3     model_vs_empirical heart empirical 135    0.725     0.751
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all         model_vs_model  act1      act2 519    0.690     0.718
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all         model_vs_model  act1      act3 519    0.437     0.467
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all         model_vs_model  act1     act3b 519    0.409     0.436
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all         model_vs_model  act1     heart 519    0.349     0.382
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all         model_vs_model  act2      act3 519    0.930     0.919
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all         model_vs_model  act2     act3b 519    0.896     0.881
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all         model_vs_model  act2     heart 519    0.814     0.804
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all         model_vs_model  act3     act3b 519    0.990     0.989
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all         model_vs_model  act3     heart 519    0.946     0.945
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all         model_vs_model act3b     heart 519    0.979     0.979
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all     model_vs_empirical  act1 empirical 173    0.944     0.922
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all     model_vs_empirical  act2 empirical 346    0.841     0.821
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all     model_vs_empirical  act3 empirical 469    0.791     0.800
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all     model_vs_empirical act3b empirical 471    0.796     0.826
+                fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic         all     model_vs_empirical heart empirical 481    0.787     0.812
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1         model_vs_model  act1      act2 173    0.793     0.784
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1         model_vs_model  act1      act3 173    0.626     0.623
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1         model_vs_model  act1     act3b 173    0.560     0.560
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1         model_vs_model  act1     heart 173    0.423     0.432
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1         model_vs_model  act2      act3 173    0.965     0.963
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1         model_vs_model  act2     act3b 173    0.926     0.924
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1         model_vs_model  act2     heart 173    0.830     0.830
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1         model_vs_model  act3     act3b 173    0.990     0.989
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1         model_vs_model  act3     heart 173    0.938     0.938
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1         model_vs_model act3b     heart 173    0.977     0.976
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1     model_vs_empirical  act1 empirical 173    0.944     0.922
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1     model_vs_empirical  act2 empirical 173    0.893     0.886
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1     model_vs_empirical  act3 empirical 173    0.845     0.846
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1     model_vs_empirical act3b empirical 173    0.843     0.845
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act1     model_vs_empirical heart empirical 173    0.835     0.838
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2         model_vs_model  act1      act2 173    0.306     0.377
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2         model_vs_model  act1      act3 173    0.138     0.230
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2         model_vs_model  act1     act3b 173    0.124     0.224
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2         model_vs_model  act1     heart 173    0.126     0.223
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2         model_vs_model  act2      act3 173    0.958     0.950
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2         model_vs_model  act2     act3b 173    0.919     0.906
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2         model_vs_model  act2     heart 173    0.852     0.840
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2         model_vs_model  act3     act3b 173    0.990     0.987
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2         model_vs_model  act3     heart 173    0.951     0.947
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2         model_vs_model act3b     heart 173    0.985     0.984
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2     model_vs_empirical  act2 empirical 173    0.769     0.762
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2     model_vs_empirical  act3 empirical 173    0.771     0.786
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2     model_vs_empirical act3b empirical 173    0.800     0.833
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act2     model_vs_empirical heart empirical 173    0.796     0.828
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act3         model_vs_model  act1      act2 173    0.771     0.776
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act3         model_vs_model  act1      act3 173    0.416     0.486
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act3         model_vs_model  act1     act3b 173    0.418     0.491
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act3         model_vs_model  act1     heart 173    0.429     0.515
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act3         model_vs_model  act2      act3 173    0.893     0.905
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act3         model_vs_model  act2     act3b 173    0.883     0.899
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act3         model_vs_model  act2     heart 173    0.851     0.878
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act3         model_vs_model  act3     act3b 173    0.990     0.992
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act3         model_vs_model  act3     heart 173    0.942     0.950
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act3         model_vs_model act3b     heart 173    0.973     0.975
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act3     model_vs_empirical  act3 empirical 123    0.710     0.757
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act3     model_vs_empirical act3b empirical 125    0.755     0.805
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20        act3     model_vs_empirical heart empirical 135    0.724     0.755
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all         model_vs_model  act1      act2 519    0.663     0.679
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all         model_vs_model  act1      act3 519    0.435     0.453
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all         model_vs_model  act1     act3b 519    0.393     0.415
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all         model_vs_model  act1     heart 519    0.325     0.349
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all         model_vs_model  act2      act3 519    0.942     0.934
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all         model_vs_model  act2     act3b 519    0.901     0.892
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all         model_vs_model  act2     heart 519    0.814     0.804
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all         model_vs_model  act3     act3b 519    0.988     0.987
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all         model_vs_model  act3     heart 519    0.936     0.933
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all         model_vs_model act3b     heart 519    0.977     0.976
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all     model_vs_empirical  act1 empirical 173    0.944     0.922
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all     model_vs_empirical  act2 empirical 346    0.847     0.830
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all     model_vs_empirical  act3 empirical 469    0.787     0.794
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all     model_vs_empirical act3b empirical 471    0.796     0.824
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20         all     model_vs_empirical heart empirical 481    0.786     0.813
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1         model_vs_model  act1      act2 173    0.803     0.793
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1         model_vs_model  act1      act3 173    0.638     0.637
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1         model_vs_model  act1     act3b 173    0.575     0.575
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1         model_vs_model  act1     heart 173    0.435     0.447
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1         model_vs_model  act2      act3 173    0.964     0.963
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1         model_vs_model  act2     act3b 173    0.927     0.925
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1         model_vs_model  act2     heart 173    0.830     0.831
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1         model_vs_model  act3     act3b 173    0.991     0.990
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1         model_vs_model  act3     heart 173    0.940     0.940
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1         model_vs_model act3b     heart 173    0.978     0.977
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1     model_vs_empirical  act1 empirical 173    0.946     0.927
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1     model_vs_empirical  act2 empirical 173    0.893     0.889
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1     model_vs_empirical  act3 empirical 173    0.846     0.845
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1     model_vs_empirical act3b empirical 173    0.840     0.842
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act1     model_vs_empirical heart empirical 173    0.831     0.833
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2         model_vs_model  act1      act2 173    0.298     0.361
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2         model_vs_model  act1      act3 173    0.116     0.205
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2         model_vs_model  act1     act3b 173    0.099     0.191
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2         model_vs_model  act1     heart 173    0.089     0.182
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2         model_vs_model  act2      act3 173    0.956     0.947
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2         model_vs_model  act2     act3b 173    0.916     0.901
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2         model_vs_model  act2     heart 173    0.847     0.833
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2         model_vs_model  act3     act3b 173    0.990     0.986
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2         model_vs_model  act3     heart 173    0.949     0.945
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2         model_vs_model act3b     heart 173    0.983     0.983
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2     model_vs_empirical  act2 empirical 173    0.766     0.758
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2     model_vs_empirical  act3 empirical 173    0.767     0.783
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2     model_vs_empirical act3b empirical 173    0.797     0.832
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act2     model_vs_empirical heart empirical 173    0.796     0.829
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act3         model_vs_model  act1      act2 173    0.707     0.704
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act3         model_vs_model  act1      act3 173    0.280     0.375
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act3         model_vs_model  act1     act3b 173    0.270     0.372
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act3         model_vs_model  act1     heart 173    0.270     0.390
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act3         model_vs_model  act2      act3 173    0.871     0.894
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act3         model_vs_model  act2     act3b 173    0.854     0.882
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act3         model_vs_model  act2     heart 173    0.815     0.859
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act3         model_vs_model  act3     act3b 173    0.989     0.990
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act3         model_vs_model  act3     heart 173    0.935     0.942
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act3         model_vs_model act3b     heart 173    0.964     0.968
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act3     model_vs_empirical  act3 empirical 123    0.697     0.744
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act3     model_vs_empirical act3b empirical 125    0.744     0.794
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c        act3     model_vs_empirical heart empirical 135    0.714     0.744
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all         model_vs_model  act1      act2 519    0.627     0.650
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all         model_vs_model  act1      act3 519    0.386     0.417
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all         model_vs_model  act1     act3b 519    0.344     0.377
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all         model_vs_model  act1     heart 519    0.274     0.312
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all         model_vs_model  act2      act3 519    0.941     0.932
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all         model_vs_model  act2     act3b 519    0.899     0.889
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all         model_vs_model  act2     heart 519    0.811     0.802
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all         model_vs_model  act3     act3b 519    0.988     0.987
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all         model_vs_model  act3     heart 519    0.937     0.932
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all         model_vs_model act3b     heart 519    0.976     0.974
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all     model_vs_empirical  act1 empirical 173    0.946     0.927
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all     model_vs_empirical  act2 empirical 346    0.846     0.830
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all     model_vs_empirical  act3 empirical 469    0.783     0.790
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all     model_vs_empirical act3b empirical 471    0.791     0.820
+                 fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c         all     model_vs_empirical heart empirical 481    0.782     0.808
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1         model_vs_model  act1      act2 173    0.809     0.802
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1         model_vs_model  act1      act3 173    0.643     0.637
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1         model_vs_model  act1     act3b 173    0.575     0.572
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1         model_vs_model  act1     heart 173    0.432     0.441
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1         model_vs_model  act2      act3 173    0.964     0.959
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1         model_vs_model  act2     act3b 173    0.924     0.919
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1         model_vs_model  act2     heart 173    0.822     0.819
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1         model_vs_model  act3     act3b 173    0.990     0.989
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1         model_vs_model  act3     heart 173    0.936     0.936
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1         model_vs_model act3b     heart 173    0.976     0.975
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1     model_vs_empirical  act1 empirical 173    0.944     0.925
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1     model_vs_empirical  act2 empirical 173    0.887     0.881
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1     model_vs_empirical  act3 empirical 173    0.837     0.841
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1     model_vs_empirical act3b empirical 173    0.835     0.841
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act1     model_vs_empirical heart empirical 173    0.831     0.836
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2         model_vs_model  act1      act2 173    0.279     0.344
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2         model_vs_model  act1      act3 173    0.093     0.194
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2         model_vs_model  act1     act3b 173    0.084     0.185
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2         model_vs_model  act1     heart 173    0.082     0.182
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2         model_vs_model  act2      act3 173    0.951     0.945
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2         model_vs_model  act2     act3b 173    0.907     0.893
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2         model_vs_model  act2     heart 173    0.829     0.818
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2         model_vs_model  act3     act3b 173    0.990     0.986
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2         model_vs_model  act3     heart 173    0.946     0.941
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2         model_vs_model act3b     heart 173    0.982     0.981
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2     model_vs_empirical  act2 empirical 173    0.751     0.742
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2     model_vs_empirical  act3 empirical 173    0.769     0.784
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2     model_vs_empirical act3b empirical 173    0.800     0.834
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act2     model_vs_empirical heart empirical 173    0.803     0.837
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act3         model_vs_model  act1      act2 173    0.694     0.690
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act3         model_vs_model  act1      act3 173    0.255     0.356
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act3         model_vs_model  act1     act3b 173    0.247     0.346
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act3         model_vs_model  act1     heart 173    0.247     0.359
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act3         model_vs_model  act2      act3 173    0.865     0.893
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act3         model_vs_model  act2     act3b 173    0.845     0.875
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act3         model_vs_model  act2     heart 173    0.799     0.847
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act3         model_vs_model  act3     act3b 173    0.989     0.988
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act3         model_vs_model  act3     heart 173    0.940     0.944
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act3         model_vs_model act3b     heart 173    0.972     0.974
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act3     model_vs_empirical  act3 empirical 123    0.701     0.742
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act3     model_vs_empirical act3b empirical 125    0.747     0.799
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c        act3     model_vs_empirical heart empirical 135    0.715     0.744
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all         model_vs_model  act1      act2 519    0.603     0.638
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all         model_vs_model  act1      act3 519    0.359     0.401
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all         model_vs_model  act1     act3b 519    0.320     0.364
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all         model_vs_model  act1     heart 519    0.258     0.303
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all         model_vs_model  act2      act3 519    0.938     0.929
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all         model_vs_model  act2     act3b 519    0.894     0.884
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all         model_vs_model  act2     heart 519    0.801     0.794
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all         model_vs_model  act3     act3b 519    0.988     0.987
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all         model_vs_model  act3     heart 519    0.935     0.932
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all         model_vs_model act3b     heart 519    0.976     0.975
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all     model_vs_empirical  act1 empirical 173    0.944     0.925
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all     model_vs_empirical  act2 empirical 346    0.837     0.820
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all     model_vs_empirical  act3 empirical 469    0.780     0.789
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all     model_vs_empirical act3b empirical 471    0.790     0.821
+       fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c         all     model_vs_empirical heart empirical 481    0.786     0.814
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1         model_vs_model  act1      act2 173    0.801     0.795
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1         model_vs_model  act1      act3 173    0.629     0.629
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1         model_vs_model  act1     act3b 173    0.558     0.558
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1         model_vs_model  act1     heart 173    0.415     0.424
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1         model_vs_model  act2      act3 173    0.963     0.961
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1         model_vs_model  act2     act3b 173    0.923     0.918
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1         model_vs_model  act2     heart 173    0.827     0.824
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1         model_vs_model  act3     act3b 173    0.990     0.988
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1         model_vs_model  act3     heart 173    0.940     0.937
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1         model_vs_model act3b     heart 173    0.978     0.978
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1     model_vs_empirical  act1 empirical 173    0.944     0.923
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1     model_vs_empirical  act2 empirical 173    0.887     0.881
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1     model_vs_empirical  act3 empirical 173    0.839     0.838
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1     model_vs_empirical act3b empirical 173    0.838     0.845
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act1     model_vs_empirical heart empirical 173    0.828     0.833
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2         model_vs_model  act1      act2 173    0.319     0.376
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2         model_vs_model  act1      act3 173    0.148     0.229
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2         model_vs_model  act1     act3b 173    0.127     0.214
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2         model_vs_model  act1     heart 173    0.116     0.206
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2         model_vs_model  act2      act3 173    0.958     0.950
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2         model_vs_model  act2     act3b 173    0.918     0.903
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2         model_vs_model  act2     heart 173    0.848     0.836
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2         model_vs_model  act3     act3b 173    0.990     0.986
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2         model_vs_model  act3     heart 173    0.949     0.944
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2         model_vs_model act3b     heart 173    0.983     0.983
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2     model_vs_empirical  act2 empirical 173    0.769     0.760
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2     model_vs_empirical  act3 empirical 173    0.769     0.783
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2     model_vs_empirical act3b empirical 173    0.800     0.836
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act2     model_vs_empirical heart empirical 173    0.801     0.833
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act3         model_vs_model  act1      act2 173    0.645     0.642
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act3         model_vs_model  act1      act3 173    0.217     0.304
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act3         model_vs_model  act1     act3b 173    0.206     0.299
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act3         model_vs_model  act1     heart 173    0.212     0.316
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act3         model_vs_model  act2      act3 173    0.880     0.896
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act3         model_vs_model  act2     act3b 173    0.863     0.884
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act3         model_vs_model  act2     heart 173    0.820     0.860
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act3         model_vs_model  act3     act3b 173    0.989     0.989
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act3         model_vs_model  act3     heart 173    0.936     0.945
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act3         model_vs_model act3b     heart 173    0.969     0.972
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act3     model_vs_empirical  act3 empirical 123    0.695     0.743
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act3     model_vs_empirical act3b empirical 125    0.747     0.798
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c        act3     model_vs_empirical heart empirical 135    0.719     0.747
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all         model_vs_model  act1      act2 519    0.630     0.639
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all         model_vs_model  act1      act3 519    0.397     0.408
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all         model_vs_model  act1     act3b 519    0.347     0.364
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all         model_vs_model  act1     heart 519    0.273     0.297
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all         model_vs_model  act2      act3 519    0.943     0.934
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all         model_vs_model  act2     act3b 519    0.901     0.890
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all         model_vs_model  act2     heart 519    0.813     0.803
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all         model_vs_model  act3     act3b 519    0.988     0.987
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all         model_vs_model  act3     heart 519    0.938     0.932
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all         model_vs_model act3b     heart 519    0.977     0.975
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all     model_vs_empirical  act1 empirical 173    0.944     0.923
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all     model_vs_empirical  act2 empirical 346    0.843     0.828
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all     model_vs_empirical  act3 empirical 469    0.780     0.789
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all     model_vs_empirical act3b empirical 471    0.792     0.823
+        fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c         all     model_vs_empirical heart empirical 481    0.783     0.811
+                                                        none        act1 empirical_vs_empirical  act1      act2 173    0.563     0.563
+                                                        none        act1 empirical_vs_empirical  act1      act3 173    0.286     0.310
+                                                        none        act1 empirical_vs_empirical  act1     act3b 173    0.187     0.216
+                                                        none        act1 empirical_vs_empirical  act1     heart 173    0.064     0.105
+                                                        none        act1 empirical_vs_empirical  act2      act3 173    0.895     0.889
+                                                        none        act1 empirical_vs_empirical  act2     act3b 173    0.827     0.820
+                                                        none        act1 empirical_vs_empirical  act2     heart 173    0.676     0.670
+                                                        none        act1 empirical_vs_empirical  act3     act3b 173    0.978     0.977
+                                                        none        act1 empirical_vs_empirical  act3     heart 173    0.892     0.891
+                                                        none        act1 empirical_vs_empirical act3b     heart 173    0.941     0.940
+                                                        none        act2 empirical_vs_empirical  act2      act3 173    0.935     0.938
+                                                        none        act2 empirical_vs_empirical  act2     act3b 173    0.906     0.918
+                                                        none        act2 empirical_vs_empirical  act2     heart 173    0.832     0.845
+                                                        none        act2 empirical_vs_empirical  act3     act3b 173    0.987     0.989
+                                                        none        act2 empirical_vs_empirical  act3     heart 173    0.942     0.944
+                                                        none        act2 empirical_vs_empirical act3b     heart 173    0.960     0.956
+                                                        none        act3 empirical_vs_empirical  act3     act3b 123    0.973     0.964
+                                                        none        act3 empirical_vs_empirical  act3     heart 123    0.929     0.911
+                                                        none        act3 empirical_vs_empirical act3b     heart 125    0.951     0.937
+                                                        none         all empirical_vs_empirical  act1      act2 173    0.563     0.563
+                                                        none         all empirical_vs_empirical  act1      act3 173    0.286     0.310
+                                                        none         all empirical_vs_empirical  act1     act3b 173    0.187     0.216
+                                                        none         all empirical_vs_empirical  act1     heart 173    0.064     0.105
+                                                        none         all empirical_vs_empirical  act2      act3 346    0.912     0.910
+                                                        none         all empirical_vs_empirical  act2     act3b 346    0.860     0.864
+                                                        none         all empirical_vs_empirical  act2     heart 346    0.745     0.756
+                                                        none         all empirical_vs_empirical  act3     act3b 469    0.976     0.977
+                                                        none         all empirical_vs_empirical  act3     heart 469    0.918     0.920
+                                                        none         all empirical_vs_empirical act3b     heart 471    0.950     0.947

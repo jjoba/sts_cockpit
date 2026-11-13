@@ -3,9 +3,9 @@ Boss relic pick decisions of A20 held-out (test split) runs for the agreement pa
 
     python scripts/extract_relic_decisions.py
 
-Writes data/bench/decisions_v24_relic_X.npy and decisions_v24_relic_M.npy in the layout of extract_pick_decisions.py: the 929 feature columns of the deck and relics before the
+Writes data/bench/decisions_v26_relic_X.npy and decisions_v26_relic_M.npy (TAG=name changes v26; RUN_ONE_IN=1 keeps every test run, default 4) in the layout of extract_pick_decisions.py: the 929 feature columns of the deck and relics before the
 boss relic was taken (the picked relic is taken out of the replayed relic list) then the run state columns, and per decision the picked relic column (-1 for skip), up to 5 offered
-relic columns, Heart kill 0 / 1 and the boss floor (17, 34 or 51). Same run selection as extract_pick_decisions.py. Only boss relics have a logged offer; relics from shops, chests
+relic columns, Heart kill 0 / 1 and the boss floor (17, 34 or 51), then the act 1, act 2, act 3 and act 3 second boss labels (-1 = no label) and a run id. Same run selection as extract_pick_decisions.py. Only boss relics have a logged offer; relics from shops, chests
 and events do not, so they cannot be scored as picks. Set PROCESSES to change the number of worker processes (default 4).
 '''
 
@@ -29,6 +29,7 @@ from run_state import EXTRA_COLS, run_state
 import hashlib
 
 ROOT = os.getcwd()
+TAG = os.environ.get('TAG', 'v26') # output files decisions_<TAG>_relic_*.npy; the v24 files are left as they are
 
 def process_file(args):
     blob, cards, relics = args
@@ -50,7 +51,7 @@ def process_file(args):
             continue
         by_floor = {floor: (deck, rel) for floor, deck, rel in replay[0]}
         for i, b in enumerate(e['boss_relics']):
-            f = BOSS_RELIC_FLOORS[min(i, 2)]
+            f = BOSS_RELIC_FLOORS[min(i, 2)] + 1 # the row on arriving after the boss chest: the replay holds the picked relic from here
             if f not in by_floor or f > floor_reached:
                 continue
             deck, rel = by_floor[f]
@@ -81,7 +82,9 @@ def process_file(args):
             for j, col in enumerate(EXTRA_COLS):
                 row[N_FEATURES + j] = st[col]
             X.append(row)
-            M.append([picked] + (offered + [-1] * N_OFFER)[:N_OFFER] + [run_labels(e, f)[-1], f])
+            labels = run_labels(e, f)
+            # First 8 columns as in the v24 file; then the other four head labels (-1 where the head has no label on this row) and a run id (low 30 bits of the play_id hash) to cluster on
+            M.append([picked] + (offered + [-1] * N_OFFER)[:N_OFFER] + [labels[-1], f] + labels[:4] + [int(hashlib.md5(str(e['play_id']).encode()).hexdigest(), 16) % (1 << 30)])
     return X, M
 
 if __name__ == '__main__':
@@ -97,10 +100,10 @@ if __name__ == '__main__':
         blobs = [z.read(n) for n in z.namelist() if 'gz' in n]
         for X, M in pool.imap_unordered(process_file, zip(blobs, repeat(cards), repeat(relics))):
             if X:
-                Xs.append(np.stack(X)); Ms.append(np.array(M, dtype = np.int16))
+                Xs.append(np.stack(X)); Ms.append(np.array(M, dtype = np.int32))
         print(f'{k + 1}/{len(files)} zips, {sum(len(m) for m in Ms)} decisions', flush = True)
     pool.close()
     X, M = np.concatenate(Xs), np.concatenate(Ms)
-    np.save(f'{ROOT}/data/bench/decisions_v24_relic_X.npy', X)
-    np.save(f'{ROOT}/data/bench/decisions_v24_relic_M.npy', M)
+    np.save(f'{ROOT}/data/bench/decisions_{TAG}_relic_X.npy', X)
+    np.save(f'{ROOT}/data/bench/decisions_{TAG}_relic_M.npy', M)
     print('saved', X.shape, M.shape)

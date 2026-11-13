@@ -1,0 +1,12 @@
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{'model': 'fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic', 'extra_features': 'hp+gold', 'rows': 1266342, 'log_loss': 0.05139084040284376, 'auc': 0.9288004798145234, 'ece': 0.00044152459322268354, 'brier': 0.01219487923382579, 'precision_at_0.5': 0.7065092165898618, 'recall_at_0.5': 0.31719827586206895, 'f1_at_0.5': 0.43782722513089006, 'avg_precision': 0.4958264543023603}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{'model': 'fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40', 'extra_features': 'hp+gold', 'rows': 1266342, 'log_loss': 0.05212496288211039, 'auc': 0.9263168554162453, 'ece': 0.0007633360108573517, 'brier': 0.012367968364894335, 'precision_at_0.5': 0.7057804057498216, 'recall_at_0.5': 0.2984051724137931, 'f1_at_0.5': 0.4194613590232967, 'avg_precision': 0.4832548833125428}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{'model': 'fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40', 'extra_features': 'hp+gold+boss', 'rows': 1266342, 'log_loss': 0.05203348174199334, 'auc': 0.9273835613260315, 'ece': 0.0009879013513980517, 'brier': 0.012364958703366255, 'precision_at_0.5': 0.7100783289817232, 'recall_at_0.5': 0.2930603448275862, 'f1_at_0.5': 0.4148893974065599, 'avg_precision': 0.48417844217346334}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{'model': 'fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20', 'extra_features': 'hp+gold+boss+asc', 'rows': 1266342, 'log_loss': 0.051747624201082865, 'auc': 0.9287896672164231, 'ece': 0.0016160953045278445, 'brier': 0.012322077666936387, 'precision_at_0.5': 0.7390311335497055, 'recall_at_0.5': 0.265, 'f1_at_0.5': 0.39011389955265086, 'avg_precision': 0.48986628271151034}

@@ -2,8 +2,8 @@
 Writes data/metrics.json (held-out Heart head metrics for every runnable v21+ model) and data/start_run_state.json (the usual HP and gold at the start of a run).
 Run from the project root:  python ui/server/build_metrics.py
 
-All models are scored with the UI's own engine on one test set, the finetuning test file of data/training_data_v24 (v24 and later models need its run state columns,
-and modded runs are out of it), so every number in the model directory is comparable, v21 and v22 included. Models trained on other splits (v20 and earlier) get none.
+All models are scored with the UI's own engine on one test set, the finetuning test file of data/training_data_v26_asc (the same rows as the v24 test file, with the boss
+and ascension columns too; modded runs are out of it), so every number in the model directory is comparable, v21 and v22 included. Models trained on other splits (v20 and earlier) get none.
 Precision, recall and F1 are at the standard 0.5 threshold, ECE uses equal frequency bins (as train_model.py does), log loss is clipped at 1e-7.
 As a check, the numbers match the ones in outstanding_experiments.md and model_objects/bench/v24/baselines.csv.
 '''
@@ -22,7 +22,7 @@ import run_state # START_GOLD: a run starts with 99 gold, the data holds gold in
 
 ROOT = os.getcwd()
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = f'{ROOT}/data/training_data_v24'
+DATA = f'{ROOT}/data/training_data_v26_asc' # the A20 test rows of the v24 file (same 1,266,342 rows) with every run state column, so each model reads the columns it takes
 MIN_VERSION = 21
 CHUNK = 200000
 
@@ -67,8 +67,10 @@ def main():
         net = E.net(name)
         z = np.concatenate([net.logits(np.asarray(data[a:a + CHUNK][:, idx]).astype(np.float32))[:, -1] for a in range(0, len(data), CHUNK)])
         out[name] = metrics(y, 1 / (1 + np.exp(-z)))
+        if info.get('training_epoch') is not None:
+            out[name]['epoch'] = info['training_epoch'] # a checkpoint of a run in training, the numbers are from this epoch
         print(name, {k: round(v, 5) for k, v in out[name].items() if k in ('log_loss', 'auc')}, flush = True)
-    json.dump({'test_set': {'folder': 'data/training_data_v24/finetuning/test', 'rows': int(len(y)), 'heart_rate': float(y.mean()), 'note': 'finetuning test file with modded runs removed, the same for every model'}, 'models': out},
+    json.dump({'test_set': {'folder': 'data/training_data_v26_asc/finetuning/test', 'rows': int(len(y)), 'heart_rate': float(y.mean()), 'note': 'finetuning test file with modded runs removed, the same for every model'}, 'models': out},
               open(f'{HERE}/data/metrics.json', 'w'), indent = 1)
     print('metrics for', len(out), 'models')
 

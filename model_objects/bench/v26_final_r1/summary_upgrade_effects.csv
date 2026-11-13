@@ -1,0 +1,9 @@
+model,cards,mean_effect,share_negative,share_below_m0.05
+fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic,344,0.25232536322882165,0.0,0.0
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c,344,0.2414342848883155,0.0,0.0
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_hc6_b64_ep20,344,0.24075561946683732,0.0,0.0
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_hc6_b64_ep20_ema,344,0.24134520556738595,0.0,0.0
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_hcall_b64_ep20,344,0.23256053834275045,0.0,0.0
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_hcall_b64_ep20_ema,344,0.23523174056047472,0.0,0.0
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_mom_hc6_b64_ep20,344,0.23746618185862622,0.0,0.0
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_mom_hc6_b64_ep20_ema,344,0.24003543865466756,0.0,0.0

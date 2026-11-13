@@ -27,6 +27,8 @@ import torch
 import os
 import sys
 import json
+import copy
+import gc
 import shutil
 import subprocess
 import threading
@@ -41,7 +43,7 @@ from torch import nn
 from torch.utils.data import Dataset
 
 from sklearn.linear_model import LogisticRegression
-from run_state import EXTRA_GROUPS
+from run_state import BOSS_ACTS, EXTRA_GROUPS
 from sklearn.metrics import roc_auc_score, average_precision_score, precision_recall_curve
 
 # Cards + relics + characters + floor, must match process_data.py and starting_decks.csv
@@ -55,22 +57,28 @@ N_COLS = N_FEATURES + N_HEADS
 
 # Data written by process_data.py since v24 has extra run state columns (HP, max HP, gold) between the 929 features and the labels, described by layout.json in the
 # data folder. extra_features in the config picks which groups the network gets; set_layout() sets the globals below before any data is read
-EXTRA_SCALES = {'hp_pct': 1 / 100, 'max_hp': 1 / 100, 'gold_25': 1 / 20} # brings the stored int8 values to about 0-1
+EXTRA_SCALES = {'hp_pct': 1 / 100, 'max_hp': 1 / 100, 'gold_25': 1 / 20, **{c: 1.0 for _, cols, _ in BOSS_ACTS for c in cols}, 'ascension': 1 / 20, 'asc_a20': 1.0} # brings the stored int8 values to about 0-1 (boss columns are already 0 / 1)
 N_COLS_FILE = N_COLS
 INPUT_COLS = np.arange(N_FEATURES)
 INPUT_SCALE = np.ones(N_FEATURES, dtype = np.float32)
+ASC_COL = None # column of the ascension level in a data row (None when the data folder has none)
+ASC_INPUT_IDX = None # position of the ascension level in the network input (None when the ascension group is not an input)
+BOSS_INPUT_IDX = [] # per act, positions of its three boss columns in the network input (empty when the boss group is not an input)
 
 def set_layout(data_dir, extra_features):
-    global N_COLS, INPUT_COLS, INPUT_SCALE
+    global N_COLS, INPUT_COLS, INPUT_SCALE, BOSS_INPUT_IDX, ASC_COL, ASC_INPUT_IDX
     layout_path = f'{data_dir}/layout.json'
     extra_cols = json.load(open(layout_path))['extra_cols'] if os.path.exists(layout_path) else []
     N_COLS = N_FEATURES + len(extra_cols) + N_HEADS
+    ASC_COL = N_FEATURES + extra_cols.index('ascension') if 'ascension' in extra_cols else None
     chosen = [c for g in extra_features for c in EXTRA_GROUPS[g]]
     missing = [c for c in chosen if c not in extra_cols]
     if missing:
         raise SystemExit(f'extra_features {extra_features} need columns {missing} that {data_dir} does not have')
     INPUT_COLS = np.concatenate([np.arange(N_FEATURES), [N_FEATURES + extra_cols.index(c) for c in chosen]]).astype(int)
     INPUT_SCALE = np.concatenate([np.ones(N_FEATURES), [EXTRA_SCALES[c] for c in chosen]]).astype(np.float32)
+    ASC_INPUT_IDX = N_FEATURES + chosen.index('ascension') if 'ascension' in chosen else None
+    BOSS_INPUT_IDX = [[N_FEATURES + chosen.index(c) for c in cols] for _, cols, _ in BOSS_ACTS] if all(c in chosen for _, cols, _ in BOSS_ACTS for c in cols) else []
 
 # Last feature columns of a row are floor, then the one hot characters (see process_data.py)
 FLOOR_COL = N_FEATURES - 5
@@ -98,6 +106,15 @@ DEFAULT_CONFIG = {
     # The default folder has no extra columns (the 929 column layout of v21-v23)
     'data_dir_name': 'training_data',
     'extra_features': [],
+    # With the boss group as an input: the share of rows in which each act's boss columns are zeroed (each act independently, regardless of the row's outcome), so a
+    # network used with an unknown boss (the act 1 boss is known from floor 1 in the data) has seen that case. 0 = never. Ignored without the boss group
+    'boss_dropout': 0.15,
+    # Finetuning rows from runs below this ascension are not trained on (0 = all). Data folders with lower ascension rows in finetuning come from process_data.py with
+    # FINETUNE_MIN_ASCENSION (the test file stays A20), e.g. min_ascension=1 drops the A0 runs. Other stages are not filtered
+    'min_ascension': 0,
+    # Loss weight of finetuning rows below A20 (1 = as A20 rows, 0.25 = a quarter as much). The row weights apply to every head's average, so the A20 rows count for
+    # more of each batch's loss. Needs the ascension group as an input
+    'lower_asc_weight': 1.0,
 
     # Priors that upgrading a card should not lower the win probability (cumulative encoding only). upgrade_l2 penalizes the squared first layer weights of the
     # upgraded columns, which pulls an upgraded copy toward the plain card. upgrade_flip_weight adds a hinge on the logit: in upgrade_flip_rows rows of each batch
@@ -107,6 +124,35 @@ DEFAULT_CONFIG = {
     'upgrade_flip_weight': 1.0,
     'upgrade_flip_rows': 32,
     'upgrade_flip_margin': 0.0,
+
+    # Diminishing returns prior for duplicate copies (outstanding_experiments.md item 21). copy_flip_weight > 0 adds, on every copy_flip_every th batch (weight times that
+    # number), a hinge on the second difference of every head's logit in the number of copies of a card: a real deck gets plain copies of a random card (capped cards of
+    # copy_caps.json only, whose counts above the cap have little data) added until it holds m = cap - 1 + 0..3 copies, and the logit at m + 2 copies minus m + 1 should
+    # not be more than the logit at m + 1 minus m by more than copy_flip_margin. Evaluated without dropout. Needs upgrade_flip_mode synthetic (shares its card sampling)
+    'copy_flip_weight': 0.0,
+    'copy_flip_margin': 0.05,
+    'copy_flip_synth_rows': 32,
+    'copy_flip_every': 1,
+    'copy_caps_path': 'ui/server/data/copy_caps.json',
+
+    # Marginal cap for every capped card of copy_caps.json (the cards whose counts above the cap have little data): cap_marginal_weight > 0 adds, on every
+    # cap_marginal_every th batch (weight times that number), a hinge on the logit change of every head from adding a copy beyond the card's cap (m = cap + 0..2 copies held,
+    # plain copy added), so a copy above the cap is worth nothing more than cap_marginal_margin logit unless the data pushes it there. Evaluated without dropout
+    'cap_marginal_weight': 0.0,
+    'cap_marginal_margin': 0.1,
+    'cap_marginal_rows': 32,
+    'cap_marginal_every': 1,
+
+    # Hard caps on the copies of a card the network sees (item 21, option C): hard_cap_cards = cards whose second copy has no effect at all (cap 1 copy and 1 upgraded
+    # copy), hard_cap_all = every card of copy_caps.json capped at the number of copies (and upgraded copies) its training data supports. The cap is applied inside the
+    # network after the upgraded copies are added onto their plain column, so the effect of a copy above the cap is exactly zero everywhere the model is used
+    'hard_cap_cards': [],
+    'hard_cap_all': False,
+
+    # Weight averaging: with ema_decay > 0 a moving average of the weights is kept (updated every step) and evaluated and saved next to the raw model every epoch
+    # (columns ema_ft_*, files <stage>_epoch_<n>_ema.pth). The raw model stays the one sent to production unless ema_production is true
+    'ema_decay': 0.0,
+    'ema_production': False,
 
     # How the flip is aimed at rare upgrade states (needs upgrade_flip_weight > 0). synthetic is the default since 2026-11-04 (cumulative encoding, flip weight 1,
     # synthetic mode: no negative upgrade effects left on any card, see outstanding_experiments.md item 11). rows = the flipped card is any upgraded card of a random row (the old default,
@@ -133,6 +179,9 @@ DEFAULT_CONFIG = {
     'lr_schedule': 'constant',
     'lr_final_factor': 0.01,
 
+    # Linear warmup over this share of each stage (0 = none), from lr * lr_final_factor
+    'warmup_fraction': 0.0,
+
     # Start from the weights of a saved TorchScript model (same n_hidden / hidden_width), e.g. a pre training checkpoint to compare finetuning settings
     'init_from': None,
 
@@ -157,9 +206,13 @@ DEFAULT_CONFIG = {
     # Caps the rows seen per epoch (a fresh random subset each epoch), for quick architecture trials. null = the whole file
     'max_train_rows': None,
     # Batches read ahead by a background thread (0 = read in the training loop). The batches and their order are the same, only the disk read overlaps the gpu step
+    'resume_epoch': 0, # 2026-11-09: epochs of a single finetuning stage run already saved in the run folder, training continues from there (weights, weight average, optimizer state if saved, metrics)
+    'stop_epoch': 0, # exit cleanly after this many epochs so a driver can restart the process (the process grows about 50 MB a minute in its small allocations), 0 = run to the end
+    'mps_flush_every': 0, # 2026-11-09: steps between gc.collect() and torch.mps.empty_cache(), 0 = never (memory growth check)
     'prefetch_batches': 0, # 2026-11-05 benchmark: no speedup at 8 (the read is not the bottleneck), results bit-identical
 
     'baselines': True,
+    'reuse_baselines': False, # 2026-11-11: load baselines.json from the run folder when it exists even on a fresh start (the baselines step peaks at about 12 GB), copied there from an earlier run on the same data
     'save_production': True,
 
     # False when several runs go at once (the experiments file is not safe to append to in parallel)
@@ -173,6 +226,11 @@ class BinDataset(Dataset):
     # The OS pages rows in as they are asked for, so shuffling works on files far larger than RAM
     def __init__(self, file_path):
         self.data = np.memmap(file_path, dtype = np.int8, mode = 'r').reshape(-1, N_COLS)
+        self.keep = None # row numbers trained on, None = every row (see min_ascension)
+
+    def keep_min_ascension(self, min_ascension):
+        # Trains on the rows of runs at this ascension or above only (the ascension column of the data folder)
+        self.keep = np.concatenate([i + np.flatnonzero(np.asarray(self.data[i:i + 2000000, ASC_COL]) >= min_ascension) for i in range(0, len(self.data), 2000000)])
 
     def __len__(self):
         return self.data.shape[0]
@@ -223,10 +281,12 @@ class CumulativeUpgradeNetwork(NeuralNetwork):
         super().__init__(n_hidden, hidden_width, dropout)
         self.register_buffer('base_idx', torch.tensor(base_idx, dtype = torch.long))
         self.register_buffer('up_idx', torch.tensor(up_idx, dtype = torch.long))
+        # Most copies of a card (plain column: total copies, upgraded column: upgraded copies) the network sees, a hard cap, 1e9 = none (set_hard_caps)
+        self.register_buffer('input_cap', torch.full((len(INPUT_SCALE),), 1e9))
 
     def forward(self, x):
         x = self.flatten(x)
-        x = x.index_add(1, self.base_idx, x.index_select(1, self.up_idx)) * self.input_scale
+        x = torch.minimum(x.index_add(1, self.base_idx, x.index_select(1, self.up_idx)), self.input_cap) * self.input_scale
         return self.linear_relu_stack(x)
 
 FLIP_INFO = {} # set in main for the inv_freq and synthetic modes: 'inv' = 1 / training rows holding each upgraded column, 'allowed' = card may be added to a character's deck
@@ -278,7 +338,7 @@ def upgrade_flip_penalty(model, X, n_rows, margin, mode = 'rows', n_synth = 0):
     was_training = model.training
     model.eval()
     x = torch.cat([upgraded, plain])
-    x = x.index_add(1, model.base_idx, x.index_select(1, model.up_idx)) * model.input_scale
+    x = torch.minimum(x.index_add(1, model.base_idx, x.index_select(1, model.up_idx)), model.input_cap) * model.input_scale
     logits = model.linear_relu_stack[:-1](x)
     model.train(was_training)
 
@@ -303,10 +363,84 @@ def synthetic_add_penalty(model, X, n_rows, margin):
     was_training = model.training
     model.eval()
     x = torch.cat([plain, up])
-    x = x.index_add(1, model.base_idx, x.index_select(1, model.up_idx)) * model.input_scale
+    x = torch.minimum(x.index_add(1, model.base_idx, x.index_select(1, model.up_idx)), model.input_cap) * model.input_scale
     logits = model.linear_relu_stack[:-1](x)
     model.train(was_training)
     return torch.relu(logits[:len(r)] - logits[len(r):] - margin).mean()
+
+def copy_flip_penalty(model, X, n_rows, margin):
+    # Second difference of the logits in the number of plain copies of a card, from the card's supported count on: it should not grow (diminishing returns)
+    r = torch.randperm(len(X), device = X.device)[:n_rows]
+    deck = X[r].float()
+    chars = deck[:, CHARACTER_COLS].argmax(1)
+    card = torch.multinomial((FLIP_INFO['allowed'] * FLIP_INFO['capped'][:, None])[:, chars].T, 1).squeeze(1)
+    k = torch.arange(len(r), device = X.device)
+    held = deck[k, model.base_idx[card]] + deck[k, model.up_idx[card]]
+    m = torch.maximum(FLIP_INFO['cap'][card] - 1 + torch.randint(0, 4, (len(r),), device = X.device), held)
+    xs = []
+    for j in range(3):
+        d = deck.clone()
+        d[k, model.base_idx[card]] += m - held + j
+        xs.append(d)
+    was_training = model.training
+    model.eval()
+    x = torch.cat(xs)
+    x = torch.minimum(x.index_add(1, model.base_idx, x.index_select(1, model.up_idx)), model.input_cap) * model.input_scale
+    logits = model.linear_relu_stack[:-1](x)
+    model.train(was_training)
+    f0, f1, f2 = logits[:len(r)], logits[len(r):2 * len(r)], logits[2 * len(r):]
+    return torch.relu((f2 - f1) - (f1 - f0) - margin).mean()
+
+def cap_marginal_penalty(model, X, n_rows, margin):
+    # One more plain copy of a random capped card, on decks already holding at least its cap: the logit of every head should go up by at most the margin
+    r = torch.randperm(len(X), device = X.device)[:n_rows]
+    deck = X[r].float()
+    chars = deck[:, CHARACTER_COLS].argmax(1)
+    card = torch.multinomial((FLIP_INFO['allowed'] * FLIP_INFO['capped'][:, None])[:, chars].T, 1).squeeze(1)
+    k = torch.arange(len(r), device = X.device)
+    held = deck[k, model.base_idx[card]] + deck[k, model.up_idx[card]]
+    m = torch.maximum(FLIP_INFO['cap'][card] + torch.randint(0, 3, (len(r),), device = X.device), held)
+    at, more = deck.clone(), deck.clone()
+    at[k, model.base_idx[card]] += m - held
+    more[k, model.base_idx[card]] += m - held + 1
+
+    was_training = model.training
+    model.eval()
+    x = torch.cat([at, more])
+    x = torch.minimum(x.index_add(1, model.base_idx, x.index_select(1, model.up_idx)), model.input_cap) * model.input_scale
+    logits = model.linear_relu_stack[:-1](x)
+    model.train(was_training)
+    return torch.relu(logits[len(r):] - logits[:len(r)] - margin).mean()
+
+def set_hard_caps(model, project_dir, config):
+    # Fills model.input_cap from hard_cap_all (copy_caps.json: [max copies, max upgraded copies]) and hard_cap_cards (1, 1), cards given by column name
+    with open(f'{project_dir}/data/master_lists/master_card_list.txt') as f:
+        names = [line.strip() for line in f]
+    caps = {}
+    if config['hard_cap_all']:
+        caps.update({k: tuple(v) for k, v in json.load(open(f"{project_dir}/{config['copy_caps_path']}"))['caps'].items()})
+    caps.update({k: (1, 1) for k in config['hard_cap_cards']})
+    base, up = model.base_idx.cpu().numpy(), model.up_idx.cpu().numpy()
+    column = {names[b]: (b, u) for b, u in zip(base, up)}
+    missing = [k for k in config['hard_cap_cards'] if k not in column]
+    if missing:
+        raise SystemExit(f'hard_cap_cards not upgradable cards of the model: {missing}')
+    cap = model.input_cap.clone()
+    for k, (n_total, n_up) in caps.items():
+        if k in column:
+            cap[column[k][0]], cap[column[k][1]] = float(n_total), float(n_up)
+    model.input_cap.copy_(cap)
+    return int((cap < 1e8).sum()) // 2
+
+def copy_flip_info(model, project_dir, caps_path, device):
+    # Supported copies of each upgradable card (index as model.base_idx) and whether it is capped at all (the cards of copy_caps.json)
+    with open(f'{project_dir}/data/master_lists/master_card_list.txt') as f:
+        names = [line.strip() for line in f]
+    caps = json.load(open(f'{project_dir}/{caps_path}'))['caps']
+    base = model.base_idx.cpu().numpy()
+    cap = np.array([caps[names[b]][0] if names[b] in caps else 8 for b in base], dtype = np.float32)
+    capped = np.array([names[b] in caps for b in base], dtype = np.float32)
+    return {'cap': torch.tensor(cap, device = device), 'capped': torch.tensor(capped, device = device)}
 
 def upgrade_column_pairs(project_dir):
     # (plain column, upgraded column) of every card with a card_u column. Searing Blow is left out, its columns are cumulative already
@@ -460,6 +594,8 @@ def lr_at(config, progress):
         scale = 1 - (1 - floor) * progress
     else:
         scale = 1.0
+    if config['warmup_fraction'] > 0 and progress < config['warmup_fraction']:
+        scale *= max(progress / config['warmup_fraction'], floor)
     return config['lr'] * scale
 
 def read_batches(dataset, perm, batch_size, prefetch):
@@ -496,9 +632,9 @@ def read_batches(dataset, perm, batch_size, prefetch):
         while not q.empty(): # let a blocked put finish
             q.get_nowait()
 
-def train_epoch(model, dataset, optimizer, loss_fn, config, device, rng, epoch, n_epochs, head_weights):
+def train_epoch(model, dataset, optimizer, loss_fn, config, device, rng, epoch, n_epochs, head_weights, ema = None):
     model.train()
-    perm = rng.permutation(len(dataset))[:config['max_train_rows']]
+    perm = (rng.permutation(len(dataset)) if dataset.keep is None else rng.permutation(dataset.keep))[:config['max_train_rows']]
     batch_size = config['batch_size']
 
     head_weights = torch.tensor(head_weights, dtype = torch.float32, device = device)
@@ -509,18 +645,28 @@ def train_epoch(model, dataset, optimizer, loss_fn, config, device, rng, epoch, 
     grad_norms = []
 
     for i, X, y in read_batches(dataset, perm, batch_size, config['prefetch_batches']):
-        if config['lr_schedule'] != 'constant':
+        if config['lr_schedule'] != 'constant' or config['warmup_fraction'] > 0:
             for group in optimizer.param_groups:
-                group['lr'] = lr_at(config, (epoch + i / len(perm)) / n_epochs)
+                group['lr'] = float(lr_at(config, (epoch + i / len(perm)) / n_epochs))
 
         X, y = X.to(device), y.to(device)
+
+        if BOSS_INPUT_IDX and config['boss_dropout'] > 0:
+            X = X.clone()
+            for idx in BOSS_INPUT_IDX:
+                keep = (torch.rand(len(X), device = device) >= config['boss_dropout']).to(X.dtype)
+                X[:, idx] = X[:, idx] * keep[:, None]
 
         pred = model(X.float())
 
         # Log loss of each head over the rows with a label for it (-1 = already past the milestone), then the weighted average of the heads
         labelled = (y >= 0).float()
         bce = loss_fn(pred, y.clamp(min = 0).float()) * labelled
-        head_mean = bce.sum(0) / labelled.sum(0).clamp(min = 1)
+        if config['lower_asc_weight'] != 1 and ASC_INPUT_IDX is not None:
+            row_w = torch.where(X[:, ASC_INPUT_IDX] < 20, config['lower_asc_weight'], 1.0)[:, None]
+            head_mean = (bce * row_w).sum(0) / (labelled * row_w).sum(0).clamp(min = 1e-6)
+        else:
+            head_mean = bce.sum(0) / labelled.sum(0).clamp(min = 1)
         loss = (head_weights * head_mean).sum() / head_weights.sum()
 
         if config['l1'] > 0:
@@ -533,6 +679,12 @@ def train_epoch(model, dataset, optimizer, loss_fn, config, device, rng, epoch, 
             loss = loss + config['upgrade_flip_weight'] * config['upgrade_flip_every'] * upgrade_flip_penalty(model, X, config['upgrade_flip_rows'], config['upgrade_flip_margin'],
                                                                                    config['upgrade_flip_mode'], config['upgrade_flip_synth_rows'])
 
+        if config['copy_flip_weight'] > 0 and n_batches % config['copy_flip_every'] == 0:
+            loss = loss + config['copy_flip_weight'] * config['copy_flip_every'] * copy_flip_penalty(model, X, config['copy_flip_synth_rows'], config['copy_flip_margin'])
+
+        if config['cap_marginal_weight'] > 0 and n_batches % config['cap_marginal_every'] == 0:
+            loss = loss + config['cap_marginal_weight'] * config['cap_marginal_every'] * cap_marginal_penalty(model, X, config['cap_marginal_rows'], config['cap_marginal_margin'])
+
         loss.backward()
 
         # Gradient norm is sampled because reading it forces a sync with the gpu
@@ -542,10 +694,18 @@ def train_epoch(model, dataset, optimizer, loss_fn, config, device, rng, epoch, 
         optimizer.step()
         optimizer.zero_grad()
 
+        if ema is not None:
+            with torch.no_grad():
+                torch._foreach_lerp_(list(ema.parameters()), [p.detach() for p in model.parameters()], 1 - config['ema_decay'])
+
         head_bce_sum += bce.detach().sum(0)
         head_rows += labelled.sum(0)
         loss_sum += loss.detach()
         n_batches += 1
+
+        if config['mps_flush_every'] > 0 and n_batches % config['mps_flush_every'] == 0:
+            gc.collect()
+            torch.mps.empty_cache()
 
         if n_batches % 20000 == 0:
             print(f'  batch {n_batches}/{len(perm) // batch_size}, running loss {float(loss_sum) / n_batches:.5f}, heart {float(head_bce_sum[HEART] / head_rows[HEART]):.5f}')
@@ -633,8 +793,11 @@ if __name__ == '__main__':
     out_dir = f'{project_dir}/model_objects/dev/{version}'
     os.makedirs(out_dir, exist_ok = True)
 
-    torch.manual_seed(config['seed'])
-    rng = np.random.default_rng(config['seed'])
+    resume = config['resume_epoch']
+    if resume and (config['stages'] != ['finetuning'] or resume >= config['epochs']['finetuning']):
+        raise SystemExit('resume_epoch needs a run with stages ["finetuning"] and fewer epochs completed than epochs')
+    torch.manual_seed(config['seed'] + resume)
+    rng = np.random.default_rng(config['seed'] + resume)
 
     # Where is training to take place?
     device = (
@@ -658,7 +821,7 @@ if __name__ == '__main__':
         raise SystemExit(f"upgrade_encoding is split or cumulative, not {config['upgrade_encoding']}")
     if (config['upgrade_l2'] > 0 or config['upgrade_flip_weight'] > 0) and config['upgrade_encoding'] != 'cumulative':
         raise SystemExit('upgrade_l2 and upgrade_flip_weight need upgrade_encoding=cumulative')
-    if config['init_from']:
+    if config['init_from'] and not resume:
         saved = torch.jit.load(f"{project_dir}/{config['init_from']}", map_location = 'cpu').state_dict()
         state = model.state_dict()
 
@@ -689,6 +852,11 @@ if __name__ == '__main__':
     data_dir = f"{project_dir}/data/{config['data_dir_name']}"
     ft_train = BinDataset(f'{data_dir}/finetuning/train/train.bin')
     ft_test = BinDataset(f'{data_dir}/finetuning/test/test.bin')
+    if config['min_ascension'] > 0:
+        if ASC_COL is None:
+            raise SystemExit('min_ascension needs a data folder with the ascension column')
+        ft_train.keep_min_ascension(config['min_ascension'])
+        print(f"min_ascension {config['min_ascension']}: training on {len(ft_train.keep)} of {len(ft_train)} finetuning rows")
     ft_eval = EvalSet(ft_test, config['ft_eval_rows'], 100)
 
     ft_base_rate = float(read_rows(ft_train, 1000000, 2)[:, -1].mean())
@@ -702,6 +870,41 @@ if __name__ == '__main__':
             raise SystemExit('upgrade_flip_mode needs upgrade_flip_weight > 0')
         FLIP_INFO.update(upgrade_flip_stats(ft_train, model, device))
         print(f"Flip statistics: {int((FLIP_INFO['rows_with'] < 1000).sum())} of {len(FLIP_INFO['rows_with'])} upgraded columns have under 1000 training rows")
+
+    if config['copy_flip_weight'] > 0 or config['cap_marginal_weight'] > 0:
+        if config['upgrade_flip_mode'] == 'rows' or config['upgrade_encoding'] != 'cumulative':
+            raise SystemExit('copy_flip_weight and cap_marginal_weight need the cumulative encoding and upgrade_flip_mode synthetic or inv_freq')
+        if config['copy_flip_every'] < 1 or config['cap_marginal_every'] < 1:
+            raise SystemExit('copy_flip_every and cap_marginal_every are 1 or more')
+        FLIP_INFO.update(copy_flip_info(model, project_dir, config['copy_caps_path'], device))
+        print(f"Copy flip: {int(FLIP_INFO['capped'].sum())} capped cards, mean cap {float(FLIP_INFO['cap'][FLIP_INFO['capped'] > 0].mean()):.2f}")
+    if config['hard_cap_all'] or config['hard_cap_cards']:
+        if config['upgrade_encoding'] != 'cumulative':
+            raise SystemExit('hard caps need upgrade_encoding=cumulative')
+        print(f'Hard cap on {set_hard_caps(model, project_dir, config)} cards (hard_cap_all {config["hard_cap_all"]}, hard_cap_cards {config["hard_cap_cards"]})')
+    if config['lower_asc_weight'] != 1 and ASC_INPUT_IDX is None:
+        raise SystemExit('lower_asc_weight needs extra_features with asc')
+
+    # The weight average is copied after the hard caps are set so it carries them (before 2026-11-09 it was copied first and ran uncapped)
+    ema = None
+    if config['ema_decay'] > 0:
+        ema = copy.deepcopy(model)
+        for p_ in ema.parameters():
+            p_.requires_grad_(False)
+
+    out_dir_resume = f'{out_dir}/finetuning_epoch_{resume - 1}'
+    if resume:
+        for net, path in [(model, f'{out_dir_resume}.pth')] + ([(ema, f'{out_dir_resume}_ema.pth')] if ema is not None else []):
+            saved = torch.jit.load(path, map_location = 'cpu').state_dict()
+            state = net.state_dict()
+            state.update({k: v for k, v in saved.items() if k != 'input_cap'}) # the cap comes from this run's settings
+            net.load_state_dict(state)
+        if os.path.exists(f'{out_dir_resume}_opt.pt'):
+            optimizer.load_state_dict(torch.load(f'{out_dir_resume}_opt.pt', map_location = 'cpu', weights_only = False))
+            print(f'Resumed from epoch {resume} with the optimizer state')
+        else:
+            print(f'Resumed from epoch {resume}, no optimizer state saved: momentum starts empty')
+
 
     data_stats = {}
     for d in dict.fromkeys(config['stages'] + ['finetuning']):
@@ -717,12 +920,20 @@ if __name__ == '__main__':
         json.dump({'config': config, 'n_params': n_params, 'device': device, 'torch': torch.__version__, 'git_commit': git_commit(project_dir),
                    'started': time(), 'data': data_stats, 'ft_eval_rows': len(ft_eval.y)}, f, indent = 2)
 
-    baselines = run_baselines(ft_train, ft_eval, ft_base_rate, out_dir) if config['baselines'] else {}
+    if (resume or config['reuse_baselines']) and os.path.exists(f'{out_dir}/baselines.json'):
+        with open(f'{out_dir}/baselines.json') as f:
+            baselines = json.load(f)
+    else:
+        baselines = run_baselines(ft_train, ft_eval, ft_base_rate, out_dir) if config['baselines'] else {}
 
     metric_rows = []
     segment_rows = []
     calibration_rows = []
-    global_epoch = 0
+    global_epoch = resume
+    if resume:
+        for rows, name in [(metric_rows, 'metrics'), (segment_rows, 'segments'), (calibration_rows, 'calibration')]:
+            old = pd.read_csv(f'{out_dir}/{name}.csv')
+            rows += old[old['epoch'] < resume].to_dict('records')
     run_start = time()
 
     for destination in config['stages']:
@@ -735,13 +946,13 @@ if __name__ == '__main__':
         own_eval = ft_eval if destination == 'finetuning' else EvalSet(testing_data, config['eval_rows'], 300)
         own_base_rate = ft_base_rate if destination == 'finetuning' else float(read_rows(training_data, 500000, 4)[:, -1].mean())
 
-        for t in range(config['epochs'][destination]):
+        for t in range(resume, config['epochs'][destination]):
             print(f"{destination} epoch {t + 1}/{config['epochs'][destination]}\n-------------------------------")
             epoch_start = time()
 
             row = {'stage': destination, 'epoch': t, 'global_epoch': global_epoch}
             row.update(train_epoch(model, training_data, optimizer, loss_fn, config, device, rng, t, config['epochs'][destination],
-                                   config['stage_head_weights'].get(destination, config['head_weights'])))
+                                   config['stage_head_weights'].get(destination, config['head_weights']), ema))
             row['epoch_seconds'] = time() - epoch_start
             row['rows_per_second'] = min(len(training_data), config['max_train_rows'] or len(training_data)) / row['epoch_seconds']
 
@@ -774,6 +985,14 @@ if __name__ == '__main__':
                     row[f'ft_auc_vs_{name}'] = row['ft_auc'] - base['auc']
                     row[f'ft_log_loss_vs_{name}'] = row['ft_log_loss'] - base['log_loss']
 
+            if ema is not None:
+                p_ema = predict(ema, ft_test, ft_eval.idx, device)
+                m_ema, _ = compute_metrics(ft_eval.y, p_ema[:, HEART], ft_base_rate)
+                row.update({f'ema_ft_{k}': v for k, v in m_ema.items()})
+                row.update(head_metrics(ft_eval, p_ema, 'ema_ft_'))
+                torch.jit.script(ema).save(f'{out_dir}/{destination}_epoch_{t}_ema.pth')
+                print(f"  ema: log_loss {row['ema_ft_log_loss']:.5f}, auc {row['ema_ft_auc']:.4f}")
+
             metric_rows.append(row)
 
             # Save out the model
@@ -791,6 +1010,11 @@ if __name__ == '__main__':
             pd.DataFrame(calibration_rows).to_csv(f'{out_dir}/calibration.csv', index = False)
 
             global_epoch += 1
+
+            torch.save(optimizer.state_dict(), f'{out_dir}/{destination}_epoch_{t}_opt.pt')
+            if config['stop_epoch'] and t + 1 >= config['stop_epoch'] and t + 1 < config['epochs'][destination]:
+                print(f'Stopped after {t + 1} epochs (stop_epoch), resume with resume_epoch={t + 1}')
+                sys.exit(0)
 
     save_learning_curves(metrics, out_dir)
 
@@ -841,5 +1065,5 @@ if __name__ == '__main__':
     # Move the top performing finetuned model to production
     if config['save_production'] and final_stage == 'finetuning':
         shutil.copy(
-            f"{out_dir}/finetuning_epoch_{int(best_row['epoch'])}.pth",
+            f"{out_dir}/finetuning_epoch_{int(best_row['epoch'])}{'_ema' if config['ema_production'] and ema is not None else ''}.pth",
             f'{project_dir}/model_objects/production/{version}.pth')

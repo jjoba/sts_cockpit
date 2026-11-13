@@ -1,0 +1,204 @@
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:629: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 3,473,536 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+baseline constant_base_rate: log_loss 0.0920, auc 0.5000, avg_precision 0.0183
+baseline character_floor_lookup: log_loss 0.0744, auc 0.8252, avg_precision 0.1639
+baseline logistic_regression: log_loss 0.0589, auc 0.8982, avg_precision 0.3946
+Training on destination: finetuning
+finetuning epoch 1/10
+-------------------------------
+  batch 20000/277854, running loss 0.24396, heart 0.06569
+  batch 40000/277854, running loss 0.23732, heart 0.06093
+  batch 60000/277854, running loss 0.23390, heart 0.05888
+  batch 80000/277854, running loss 0.23191, heart 0.05788
+  batch 100000/277854, running loss 0.23027, heart 0.05704
+  batch 120000/277854, running loss 0.22907, heart 0.05638
+  batch 140000/277854, running loss 0.22806, heart 0.05588
+  batch 160000/277854, running loss 0.22730, heart 0.05543
+  batch 180000/277854, running loss 0.22662, heart 0.05513
+  batch 200000/277854, running loss 0.22602, heart 0.05487
+  batch 220000/277854, running loss 0.22551, heart 0.05458
+  batch 240000/277854, running loss 0.22505, heart 0.05436
+  batch 260000/277854, running loss 0.22465, heart 0.05415
+  train loss 0.05398 | finetuning test: log_loss 0.06158, auc 0.9147, avg_precision 0.4274, ece 0.01336 | 40.9 min
+finetuning epoch 2/10
+-------------------------------
+  batch 20000/277854, running loss 0.21859, heart 0.05108
+  batch 40000/277854, running loss 0.21817, heart 0.05126
+  batch 60000/277854, running loss 0.21826, heart 0.05132
+  batch 80000/277854, running loss 0.21814, heart 0.05115
+  batch 100000/277854, running loss 0.21813, heart 0.05117
+  batch 120000/277854, running loss 0.21800, heart 0.05112
+  batch 140000/277854, running loss 0.21782, heart 0.05106
+  batch 160000/277854, running loss 0.21775, heart 0.05105
+  batch 180000/277854, running loss 0.21766, heart 0.05101
+  batch 200000/277854, running loss 0.21758, heart 0.05097
+  batch 220000/277854, running loss 0.21757, heart 0.05103
+  batch 240000/277854, running loss 0.21744, heart 0.05095
+  batch 260000/277854, running loss 0.21730, heart 0.05088
+  train loss 0.05083 | finetuning test: log_loss 0.05495, auc 0.9194, avg_precision 0.4500, ece 0.00435 | 40.7 min
+finetuning epoch 3/10
+-------------------------------
+  batch 20000/277854, running loss 0.21586, heart 0.05039
+  batch 40000/277854, running loss 0.21564, heart 0.05019
+  batch 60000/277854, running loss 0.21555, heart 0.05042
+  batch 80000/277854, running loss 0.21544, heart 0.05031
+  batch 100000/277854, running loss 0.21534, heart 0.05031
+  batch 120000/277854, running loss 0.21529, heart 0.05015
+  batch 140000/277854, running loss 0.21521, heart 0.05015
+  batch 160000/277854, running loss 0.21514, heart 0.05014
+  batch 180000/277854, running loss 0.21503, heart 0.05013
+  batch 200000/277854, running loss 0.21495, heart 0.05014
+  batch 220000/277854, running loss 0.21485, heart 0.05012
+  batch 240000/277854, running loss 0.21483, heart 0.05007
+  batch 260000/277854, running loss 0.21478, heart 0.05005
+  train loss 0.05003 | finetuning test: log_loss 0.05387, auc 0.9219, avg_precision 0.4574, ece 0.00143 | 40.7 min
+finetuning epoch 4/10
+-------------------------------
+  batch 20000/277854, running loss 0.21370, heart 0.04942
+  batch 40000/277854, running loss 0.21363, heart 0.04952
+  batch 60000/277854, running loss 0.21372, heart 0.04968
+  batch 80000/277854, running loss 0.21361, heart 0.04961
+  batch 100000/277854, running loss 0.21347, heart 0.04957
+  batch 120000/277854, running loss 0.21362, heart 0.04962
+  batch 140000/277854, running loss 0.21353, heart 0.04960
+  batch 160000/277854, running loss 0.21348, heart 0.04958
+  batch 180000/277854, running loss 0.21340, heart 0.04952
+  batch 200000/277854, running loss 0.21340, heart 0.04955
+  batch 220000/277854, running loss 0.21336, heart 0.04950
+  batch 240000/277854, running loss 0.21334, heart 0.04951
+  batch 260000/277854, running loss 0.21325, heart 0.04951
+  train loss 0.04949 | finetuning test: log_loss 0.05311, auc 0.9243, avg_precision 0.4668, ece 0.00125 | 40.8 min
+finetuning epoch 5/10
+-------------------------------
+  batch 20000/277854, running loss 0.21203, heart 0.04884
+  batch 40000/277854, running loss 0.21206, heart 0.04910
+  batch 60000/277854, running loss 0.21224, heart 0.04927
+  batch 80000/277854, running loss 0.21219, heart 0.04923
+  batch 100000/277854, running loss 0.21221, heart 0.04918
+  batch 120000/277854, running loss 0.21213, heart 0.04925
+  batch 140000/277854, running loss 0.21209, heart 0.04924
+  batch 160000/277854, running loss 0.21201, heart 0.04917
+  batch 180000/277854, running loss 0.21196, heart 0.04911
+  batch 200000/277854, running loss 0.21193, heart 0.04907
+  batch 220000/277854, running loss 0.21189, heart 0.04905
+  batch 240000/277854, running loss 0.21191, heart 0.04904
+  batch 260000/277854, running loss 0.21197, heart 0.04907
+  train loss 0.04907 | finetuning test: log_loss 0.05369, auc 0.9235, avg_precision 0.4644, ece 0.00274 | 40.7 min
+finetuning epoch 6/10
+-------------------------------
+  batch 20000/277854, running loss 0.21132, heart 0.04850
+  batch 40000/277854, running loss 0.21109, heart 0.04850
+  batch 60000/277854, running loss 0.21112, heart 0.04851
+  batch 80000/277854, running loss 0.21112, heart 0.04873
+  batch 100000/277854, running loss 0.21102, heart 0.04870
+  batch 120000/277854, running loss 0.21097, heart 0.04864
+  batch 140000/277854, running loss 0.21099, heart 0.04868
+  batch 160000/277854, running loss 0.21101, heart 0.04868
+  batch 180000/277854, running loss 0.21096, heart 0.04868
+  batch 200000/277854, running loss 0.21103, heart 0.04870
+  batch 220000/277854, running loss 0.21102, heart 0.04869
+  batch 240000/277854, running loss 0.21100, heart 0.04870
+  batch 260000/277854, running loss 0.21093, heart 0.04869
+  train loss 0.04870 | finetuning test: log_loss 0.05266, auc 0.9258, avg_precision 0.4741, ece 0.00129 | 40.7 min
+finetuning epoch 7/10
+-------------------------------
+  batch 20000/277854, running loss 0.21058, heart 0.04852
+  batch 40000/277854, running loss 0.21037, heart 0.04854
+  batch 60000/277854, running loss 0.21020, heart 0.04848
+  batch 80000/277854, running loss 0.21037, heart 0.04861
+  batch 100000/277854, running loss 0.21039, heart 0.04858
+  batch 120000/277854, running loss 0.21037, heart 0.04850
+  batch 140000/277854, running loss 0.21036, heart 0.04852
+  batch 160000/277854, running loss 0.21030, heart 0.04854
+  batch 180000/277854, running loss 0.21024, heart 0.04854
+  batch 200000/277854, running loss 0.21022, heart 0.04849
+  batch 220000/277854, running loss 0.21016, heart 0.04844
+  batch 240000/277854, running loss 0.21016, heart 0.04842
+  batch 260000/277854, running loss 0.21010, heart 0.04838
+  train loss 0.04836 | finetuning test: log_loss 0.05256, auc 0.9263, avg_precision 0.4781, ece 0.00179 | 40.6 min
+finetuning epoch 8/10
+-------------------------------
+  batch 20000/277854, running loss 0.20948, heart 0.04809
+  batch 40000/277854, running loss 0.20952, heart 0.04819
+  batch 60000/277854, running loss 0.20963, heart 0.04821
+  batch 80000/277854, running loss 0.20971, heart 0.04837
+  batch 100000/277854, running loss 0.20961, heart 0.04839
+  batch 120000/277854, running loss 0.20956, heart 0.04828
+  batch 140000/277854, running loss 0.20948, heart 0.04820
+  batch 160000/277854, running loss 0.20938, heart 0.04821
+  batch 180000/277854, running loss 0.20939, heart 0.04824
+  batch 200000/277854, running loss 0.20932, heart 0.04821
+  batch 220000/277854, running loss 0.20935, heart 0.04816
+  batch 240000/277854, running loss 0.20933, heart 0.04811
+  batch 260000/277854, running loss 0.20931, heart 0.04813
+  train loss 0.04812 | finetuning test: log_loss 0.05227, auc 0.9267, avg_precision 0.4806, ece 0.00044 | 40.7 min
+finetuning epoch 9/10
+-------------------------------
+  batch 20000/277854, running loss 0.20925, heart 0.04771
+  batch 40000/277854, running loss 0.20875, heart 0.04772
+  batch 60000/277854, running loss 0.20872, heart 0.04765
+  batch 80000/277854, running loss 0.20864, heart 0.04774/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+
+  batch 100000/277854, running loss 0.20855, heart 0.04769
+  batch 120000/277854, running loss 0.20877, heart 0.04782
+  batch 140000/277854, running loss 0.20878, heart 0.04785
+  batch 160000/277854, running loss 0.20878, heart 0.04787
+  batch 180000/277854, running loss 0.20881, heart 0.04790
+  batch 200000/277854, running loss 0.20878, heart 0.04791
+  batch 220000/277854, running loss 0.20878, heart 0.04789
+  batch 240000/277854, running loss 0.20870, heart 0.04790
+  batch 260000/277854, running loss 0.20869, heart 0.04790
+  train loss 0.04791 | finetuning test: log_loss 0.05215, auc 0.9273, avg_precision 0.4815, ece 0.00071 | 40.7 min
+finetuning epoch 10/10
+-------------------------------
+  batch 20000/277854, running loss 0.20824, heart 0.04752
+  batch 40000/277854, running loss 0.20809, heart 0.04770
+  batch 60000/277854, running loss 0.20821, heart 0.04777
+  batch 80000/277854, running loss 0.20823, heart 0.04777
+  batch 100000/277854, running loss 0.20824, heart 0.04784
+  batch 120000/277854, running loss 0.20838, heart 0.04792
+  batch 140000/277854, running loss 0.20837, heart 0.04786
+  batch 160000/277854, running loss 0.20826, heart 0.04779
+  batch 180000/277854, running loss 0.20835, heart 0.04775
+  batch 200000/277854, running loss 0.20836, heart 0.04772
+  batch 220000/277854, running loss 0.20835, heart 0.04773
+  batch 240000/277854, running loss 0.20829, heart 0.04774
+  batch 260000/277854, running loss 0.20826, heart 0.04775
+  train loss 0.04778 | finetuning test: log_loss 0.05210, auc 0.9274, avg_precision 0.4824, ece 0.00076 | 40.0 min
+Best finetuning epoch was 9 by log_loss
+ epoch  ft_log_loss   ft_auc  ft_avg_precision  ft_lift_top_decile   ft_ece
+     0     0.061582 0.914728          0.427358            7.676724 0.013355
+     1     0.054949 0.919445          0.449986            7.808621 0.004346
+     2     0.053873 0.921881          0.457371            7.870259 0.001433
+     3     0.053109 0.924286          0.466802            7.893534 0.001249
+     4     0.053691 0.923506          0.464398            7.880603 0.002742
+     5     0.052657 0.925821          0.474133            7.930603 0.001291
+     6     0.052563 0.926275          0.478124            7.934914 0.001791
+     7     0.052275 0.926720          0.480569            7.931034 0.000441
+     8     0.052153 0.927271          0.481452            7.951724 0.000714
+     9     0.052097 0.927395          0.482385            7.950431 0.000755
+Results table in outstanding_experiments.md refreshed

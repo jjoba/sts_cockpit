@@ -1,0 +1,205 @@
+1266342 test rows, Heart rate 0.0183
+start of run {'ironclad': {'max_hp': 75, 'hp_pct': 100, 'gold': 99, 'rows': 37023}, 'the_silent': {'max_hp': 66, 'hp_pct': 100, 'gold': 99, 'rows': 31698}, 'defect': {'max_hp': 71, 'hp_pct': 100, 'gold': 99, 'rows': 23008}, 'watcher': {'max_hp': 68, 'hp_pct': 100, 'gold': 99, 'rows': 10752}}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v21_alpha_beta_mt {'log_loss': 0.0525, 'auc': 0.92511}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v21_beta_act3_mt {'log_loss': 0.05311, 'auc': 0.92284}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v21_beta_mt {'log_loss': 0.05284, 'auc': 0.92406}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v21_ft_mt {'log_loss': 0.0535, 'auc': 0.92134}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v21_ft_st {'log_loss': 0.05403, 'auc': 0.91878}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v22_alpha_beta_mt_cum {'log_loss': 0.05225, 'auc': 0.92571}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v22_beta_act3_mt_cum {'log_loss': 0.05277, 'auc': 0.92383}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v22_beta_mt_cum {'log_loss': 0.05253, 'auc': 0.92493}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v22_ft_mt_cum {'log_loss': 0.05321, 'auc': 0.92217}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v22_ft_mt_cum_flip1 {'log_loss': 0.05331, 'auc': 0.92163}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v22_ft_mt_cum_flip5 {'log_loss': 0.05341, 'auc': 0.92127}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v22_ft_mt_cum_ul2_1e5 {'log_loss': 0.05319, 'auc': 0.92229}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v22_ft_st_cum {'log_loss': 0.05374, 'auc': 0.91971}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v24_alpha_beta_mt_hp_gold {'log_loss': 0.05145, 'auc': 0.92854}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v24_ft_mt_gold {'log_loss': 0.0529, 'auc': 0.92322}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v24_ft_mt_hp {'log_loss': 0.05284, 'auc': 0.92287}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v24_ft_mt_hp_gold {'log_loss': 0.05241, 'auc': 0.92516}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v24_ft_mt_hp_gold_noflip {'log_loss': 0.05231, 'auc': 0.92553}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_alpha_beta_mt_hp_gold_flip_every4_b256_ep40 {'log_loss': 0.05198, 'auc': 0.92662}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic {'log_loss': 0.05139, 'auc': 0.9288}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_flip_synthetic {'log_loss': 0.05335, 'auc': 0.92109}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_flip_synthetic_b256 {'log_loss': 0.05359, 'auc': 0.92032}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_flip_synthetic_b256_ep40 {'log_loss': 0.05299, 'auc': 0.92257}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_hp_gold_flip_every4 {'log_loss': 0.05245, 'auc': 0.92505}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_hp_gold_flip_every4_b256 {'log_loss': 0.05266, 'auc': 0.92454}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_hp_gold_flip_every4_b256_ep40 {'log_loss': 0.05194, 'auc': 0.92682}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_hp_gold_flip_every4_b256_ep60 {'log_loss': 0.05198, 'auc': 0.92655}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_hp_gold_flip_every4_b256_lr06 {'log_loss': 0.05315, 'auc': 0.92186}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_hp_gold_flip_every4_b256_lr24 {'log_loss': 0.0526, 'auc': 0.92493}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_hp_gold_flip_inv_freq {'log_loss': 0.05237, 'auc': 0.92539}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_hp_gold_flip_rows8 {'log_loss': 0.05244, 'auc': 0.92511}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_hp_gold_flip_rows8_b256 {'log_loss': 0.05272, 'auc': 0.92433}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_hp_gold_flip_synthetic {'log_loss': 0.05242, 'auc': 0.92525}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v25_ft_mt_hp_gold_no_act1 {'log_loss': 0.05246, 'auc': 0.92517}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_copyflip {'log_loss': 0.05156, 'auc': 0.9289}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_final {'log_loss': 0.05089, 'auc': 0.93072}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_final_ft {'log_loss': 0.05089, 'auc': 0.93072}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_final_pre2 {'log_loss': 0.05082, 'auc': 0.93139}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_final_pre4 {'log_loss': 0.05089, 'auc': 0.93101}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep10 {'log_loss': 0.05208, 'auc': 0.92743}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_b64_ep20c {'log_loss': 0.05157, 'auc': 0.92895}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep10 {'log_loss': 0.05209, 'auc': 0.92723}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_copyflip_b64_ep20c {'log_loss': 0.05156, 'auc': 0.9289}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_every4_b256_ep20 {'log_loss': 0.05648, 'auc': 0.91696}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20 {'log_loss': 0.05175, 'auc': 0.92879}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_hc6_b64_ep20 {'log_loss': 0.05128, 'auc': 0.92996}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_hc6_b64_ep20_ema {'log_loss': 0.05129, 'auc': 0.92996}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_hc6_d6_b64_ep20 {'log_loss': 0.05143, 'auc': 0.92973}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_hc6_w1394_b64_ep20 {'log_loss': 0.05119, 'auc': 0.93042}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_hcall_b64_ep20 {'log_loss': 0.05187, 'auc': 0.92777}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_hcall_b64_ep20_ema {'log_loss': 0.05207, 'auc': 0.9276}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep10 {'log_loss': 0.0521, 'auc': 0.9274}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_lowasc025_b64_ep20c {'log_loss': 0.05158, 'auc': 0.92883}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_mom_hc6_b64_ep20 {'log_loss': 0.0513, 'auc': 0.92984}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_asc_a0_mom_hc6_b64_ep20_ema {'log_loss': 0.05132, 'auc': 0.92983}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_every4_b256_ep40 {'log_loss': 0.05489, 'auc': 0.91882}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40 {'log_loss': 0.05203, 'auc': 0.92738}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_every4_b256_ep40 {'log_loss': 0.05508, 'auc': 0.91649}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40 {'log_loss': 0.05212, 'auc': 0.92632}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_hardcap6 {'log_loss': 0.05128, 'auc': 0.92996}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_hardcap6_d6 {'log_loss': 0.05143, 'auc': 0.92973}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_hardcap6_ema {'log_loss': 0.05129, 'auc': 0.92996}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_hardcap6_momentum {'log_loss': 0.0513, 'auc': 0.92984}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_hardcap6_momentum_ema {'log_loss': 0.05132, 'auc': 0.92983}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_hardcap6_w15 {'log_loss': 0.05119, 'auc': 0.93042}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_hardcap_all {'log_loss': 0.05187, 'auc': 0.92777}
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+fnn_v26_hardcap_all_ema {'log_loss': 0.05207, 'auc': 0.9276}
+metrics for 67 models
+nice python3 ui/server/build_metrics.py  216.23s user 7.80s system 51% cpu 7:18.26 total

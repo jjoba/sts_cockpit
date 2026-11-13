@@ -53,6 +53,12 @@ HEART_MIN_FLOOR = 55
 # Destinations to write, comma separated in the DESTINATIONS env var (default all), e.g. DESTINATIONS=finetuning skips the alpha / beta runs entirely
 DESTINATIONS = os.environ.get('DESTINATIONS', 'finetuning,pre_training_beta,pre_training_alpha').split(',')
 
+# Lowest ascension that goes to finetuning (default 20: A0 to A19 are beta pretraining). Lower values (e.g. 0) put those runs in finetuning too, with the
+# ascension columns telling them apart (run_state.py). Their rows go to the train split only, so the finetuning test set stays the A20 runs of the A20 only build,
+# and they contribute LOWER_ASC_FLOORS rows each (the A20 runs keep 5) to keep the file at a size that can be trained on
+FINETUNE_MIN_ASCENSION = int(os.environ.get('FINETUNE_MIN_ASCENSION', 20))
+LOWER_ASC_FLOORS = int(os.environ.get('LOWER_ASC_FLOORS', 1))
+
 FLOORS_PER_RUN = {'finetuning': 5, 'pre_training_beta': 1, 'pre_training_alpha': 1}
 
 # Runs whose replayed final deck differs from the logged final deck by more than this many cards are dropped
@@ -77,7 +83,7 @@ N_FEATURE_COLS = 929
 N_TRAIN_COLS = N_FEATURE_COLS + len(EXTRA_COLS) + len(LABEL_COLS)
 
 # Folder under data/ the training files go to. The v24 layout has the extra columns, so it never writes over data/training_data (the 929 column layout)
-TRAINING_DIR = os.environ.get('TRAINING_DIR', 'training_data_v24')
+TRAINING_DIR = os.environ.get('TRAINING_DIR', 'training_data_v26')
 
 # Floor a run is on once it has beaten each boss (bosses are fought on floors 16, 33 and 50, which is where deaths pile up in the data)
 # beat_act3_boss is the FIRST act 3 boss, the only one below A20. A20 has a second act 3 boss (floor 51) which is its own milestone, beat_act3_second_boss,
@@ -191,7 +197,7 @@ def process_runs(gzip_file, data_dir, master_card_list, master_relic_list):
       destination = 'pre_training_alpha'
 
     if destination == 'finetuning':
-        if current_run['event']['ascension_level'] < 20:
+        if current_run['event']['ascension_level'] < FINETUNE_MIN_ASCENSION:
             destination = 'pre_training_beta'
 
     if destination in ('finetuning', 'pre_training_beta') and is_modded(current_run['event']):
@@ -205,7 +211,10 @@ def process_runs(gzip_file, data_dir, master_card_list, master_relic_list):
 
     # Rebuild deck & relics at sampled floors
     rng = random.Random(current_run['event']['play_id'])
-    replay = replay_run(current_run['event'], card_set, relic_set, FLOORS_PER_RUN[destination], rng)
+    n_floors = FLOORS_PER_RUN[destination]
+    if destination == 'finetuning' and current_run['event']['ascension_level'] < 20:
+      n_floors = LOWER_ASC_FLOORS
+    replay = replay_run(current_run['event'], card_set, relic_set, n_floors, rng)
 
     if replay is None:
       stats[f'{destination}_dropped_not_replayable'] += 1
@@ -328,8 +337,11 @@ def process_runs(gzip_file, data_dir, master_card_list, master_relic_list):
     # Floor is capped so endless runs can't wrap around int8
     temp_data = temp_data.assign(floor = temp_data['floor'].clip(upper = 127))
 
-    test_ids = [run_id for run_id in run_ids if is_test_run(run_id)]
-    train_ids = [run_id for run_id in run_ids if not is_test_run(run_id)]
+    # Finetuning runs below A20 (FINETUNE_MIN_ASCENSION) are train only, so the test file holds the same A20 runs whatever the minimum is
+    below_a20 = set(temp_data.loc[temp_data['ascension'] < 20, 'id']) if u_d == 'finetuning' else set()
+    test_ids = [run_id for run_id in run_ids if is_test_run(run_id) and run_id not in below_a20]
+    test_set = set(test_ids)
+    train_ids = [run_id for run_id in run_ids if run_id not in test_set]
 
     train = temp_data[temp_data['id'].isin(train_ids)].drop('id', axis = 1).astype('int8')
     test = temp_data[temp_data['id'].isin(test_ids)].drop('id', axis = 1).astype('int8')
@@ -342,7 +354,7 @@ def process_runs(gzip_file, data_dir, master_card_list, master_relic_list):
 if __name__ == '__main__':
   # NOTE: N_TRAIN_COLS = number of cols when accounting for cards, relics, character, floor, and the label cols
 
-  num_cores = multiprocessing.cpu_count() - 1
+  num_cores = int(os.environ.get('NUM_CORES', multiprocessing.cpu_count() - 1)) # NUM_CORES keeps the machine usable for other jobs
   
   # Directory where all data is stored in raw, compressed format
   data_dir = os.getcwd() + '/data'
@@ -379,6 +391,10 @@ if __name__ == '__main__':
   # Optional first argument limits the number of zips processed, for trial runs
   if len(sys.argv) > 1:
     file_list = sorted(file_list)[:int(sys.argv[1])]
+
+  # ZIP_STRIDE=8 takes every 8th zip, a sample spread over the whole dump (for a subsampled alpha stage)
+  if os.environ.get('ZIP_STRIDE'):
+    file_list = sorted(file_list)[::int(os.environ['ZIP_STRIDE'])]
 
   k = 0
   total_stats = Counter()

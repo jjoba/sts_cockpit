@@ -1,0 +1,19 @@
+Cleaning Up Old Files
+0.0% Complete
+non gzip file found: STS Data/_summary.csv
+{'pre_training_alpha_runs': 142496, 'residual_0': 102859, 'pre_training_alpha_runs_kept': 102859, 'pre_training_alpha_rows': 102859, 'pre_training_alpha_dropped_not_replayable': 13011, 'residual_1': 14928, 'pre_training_alpha_dropped_residual': 26626, 'residual_7+': 976, 'modded_moved_to_alpha': 5403, 'residual_2-3': 8443, 'residual_4-6': 2279}
+1/4 zips: 0.1 GB written so far, projected total 0 GB
+1 min elapsed, projected total 5 min
+25.0% Complete
+{'pre_training_alpha_runs': 2499700, 'residual_0': 1720808, 'pre_training_alpha_runs_kept': 1720808, 'pre_training_alpha_rows': 1720808, 'pre_training_alpha_dropped_not_replayable': 186336, 'residual_1': 295597, 'pre_training_alpha_dropped_residual': 592556, 'residual_7+': 12052, 'modded_moved_to_alpha': 5835, 'residual_2-3': 238763, 'residual_4-6': 46144}
+2/4 zips: 1.6 GB written so far, projected total 3 GB
+7 min elapsed, projected total 13 min
+50.0% Complete
+{'pre_training_alpha_runs': 5067485, 'residual_0': 3470469, 'pre_training_alpha_runs_kept': 3470469, 'pre_training_alpha_rows': 3470469, 'pre_training_alpha_dropped_not_replayable': 371640, 'residual_1': 606626, 'pre_training_alpha_dropped_residual': 1225376, 'residual_7+': 24873, 'modded_moved_to_alpha': 5868, 'residual_2-3': 497333, 'residual_4-6': 96544}
+3/4 zips: 3.3 GB written so far, projected total 4 GB
+13 min elapsed, projected total 17 min
+75.0% Complete
+{'pre_training_alpha_runs': 7612786, 'residual_0': 5192173, 'pre_training_alpha_runs_kept': 5192173, 'pre_training_alpha_rows': 5192173, 'pre_training_alpha_dropped_not_replayable': 544685, 'residual_1': 923442, 'pre_training_alpha_dropped_residual': 1875928, 'residual_7+': 40137, 'modded_moved_to_alpha': 5876, 'residual_2-3': 761879, 'residual_4-6': 150470}
+4/4 zips: 4.9 GB written so far, projected total 5 GB
+18 min elapsed, projected total 18 min
+aggregating files

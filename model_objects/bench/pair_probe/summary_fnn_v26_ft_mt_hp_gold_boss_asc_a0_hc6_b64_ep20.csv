@@ -1,0 +1,10 @@
+terms,variant,test_rows,offset_log_loss,gain,block_mean_gain,block_se,gain_over_se
+listed,fit on train,171245,0.164102,0.000157,0.000158,0.0001,1.58
+listed,null (shuffled columns),171245,0.164102,-3.8e-05,-3.8e-05,4.1e-05,-0.92
+listed,"fit on test 60%, scored on last 40%",68500,0.166391,-3.9e-05,-3.8e-05,3.7e-05,-1.05
+pairs,fit on train,171245,0.164102,0.000669,0.000671,0.00018,3.72
+pairs,null (shuffled columns),171245,0.164102,-0.000103,-0.000103,9e-05,-1.14
+pairs,"fit on test 60%, scored on last 40%",68500,0.166391,-0.000429,-0.000434,0.000174,-2.5
+triples,fit on train,171245,0.164102,0.000326,0.000326,0.000157,2.08
+triples,null (shuffled columns),171245,0.164102,-7.4e-05,-7.4e-05,9.9e-05,-0.75
+triples,"fit on test 60%, scored on last 40%",68500,0.166391,-0.000826,-0.000833,0.000312,-2.67

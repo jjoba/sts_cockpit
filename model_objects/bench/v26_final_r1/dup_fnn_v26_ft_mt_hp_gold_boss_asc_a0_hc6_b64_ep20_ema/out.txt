@@ -1,0 +1,93 @@
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Shockwave training rows by copies [4905170, 150566, 4604, 176, 3, 0, 0, 0, 0]
+observed Heart rate by copies [0.0167, 0.0754, 0.2111, 0.3807, 0.3333, 0.0, 0.0, 0.0, 0.0] [4905170, 150566, 4604, 176, 3, 0, 0, 0, 0]
+observed act1 boss rate by copies [0.2907, 0.3799, 0.4518, 0.2667, 0.0, 0.0, 0.0, 0.0, 0.0] [4068774, 78814, 664, 15, 0, 0, 0, 0, 0]
+
+Shockwave, Ironclad decks without it (n=1776): mean predicted probability after adding k plain copies
+         act1   act2  act3  act3b  heart
+copies                                  
+0       40.20   8.19  4.17   2.97   1.36
+1       44.57  11.07  5.99   4.46   2.13
+2       46.20  13.38  7.61   5.80   2.90
+3       45.09  14.46  8.52   6.58   3.46
+4       41.73  14.32  8.65   6.72   3.71
+5       36.78  13.30  8.18   6.39   3.69
+6       30.93  11.77  7.37   5.78   3.48
+7       24.99  10.12  6.45   5.07   3.18
+8       19.58   8.55  5.55   4.39   2.85
+9       15.02   7.16  4.74   3.77   2.53
+10      11.34   5.96  4.02   3.21   2.22
+marginal (points) of the kth copy
+        act1  act2  act3  act3b  heart
+copies                                
+1       4.37  2.88  1.82   1.49   0.77
+2       1.63  2.31  1.62   1.34   0.77
+3      -1.11  1.08  0.91   0.78   0.56
+4      -3.36 -0.14  0.13   0.15   0.25
+5      -4.95 -1.02 -0.46  -0.33  -0.02
+6      -5.86 -1.53 -0.81  -0.61  -0.21
+7      -5.94 -1.65 -0.92  -0.70  -0.30
+8      -5.41 -1.57 -0.90  -0.69  -0.33
+9      -4.56 -1.39 -0.81  -0.62  -0.32
+10     -3.68 -1.21 -0.72  -0.55  -0.31
+
+same with upgraded copies (marginal points)
+        act1  act2  act3  act3b  heart
+copies                                
+1       8.48  5.00  3.16   2.46   1.17
+2       4.80  4.79  3.44   2.73   1.42
+3       0.97  3.22  2.70   2.18   1.31
+4      -2.27  1.26  1.42   1.14   0.88
+5      -4.83 -0.55  0.07   0.03   0.31
+6      -6.16 -1.61 -0.79  -0.67  -0.12
+7      -6.41 -1.99 -1.14  -0.94  -0.34
+8      -6.04 -2.01 -1.21  -0.98  -0.44
+9      -5.28 -1.85 -1.15  -0.93  -0.46
+10     -4.44 -1.66 -1.06  -0.85  -0.46
+
+2 copies of Shockwave, k of them upgraded (probability %):
+    act1   act2   act3  act3b  heart
+0  46.20  13.38   7.61   5.80   2.90
+1  49.96  15.64   9.14   6.95   3.42
+2  53.47  17.98  10.76   8.16   3.95
+
+cards scanned 331
+
+heart: cards where the 4th plain copy still adds > 0.05 points and under 2,000 training rows have 3+ copies: 34 of 331
+              card  rows_with_1plus  rows_3plus  heart_marg_1  heart_marg_2  heart_marg_3  heart_marg_4  heart_marg_6  heart_marg_8
+    necronomicurse            16267           0          3.20          5.42          5.24          5.08          5.59          6.26
+        adrenaline            71647         449          0.72          0.91          0.98          0.91          0.48          0.03
+             vault            33635         275          1.46          1.58          1.33          0.86         -0.07         -0.48
+  masterofstrategy            14039           6          0.78          0.93          0.96          0.86          0.45          0.07
+searingblow_u4plus             8166           0          0.62          0.76          0.82          0.78          0.45          0.12
+        impervious            86302         427          0.89          1.02          0.91          0.63          0.06         -0.23
+        innerpeace            34036          45          0.86          0.89          0.79          0.61          0.22         -0.03
+          offering           106002         418          0.99          1.13          0.96          0.55         -0.24         -0.40
+        venomology            43861          73          0.46          0.53          0.55          0.51          0.30          0.08
+searingblow_u3plus            12934           0          0.60          0.74          0.68          0.47          0.04         -0.21
+   biasedcognition            58351         219          1.10          1.49          1.21          0.43         -0.65         -0.63
+              seek            49907         115          0.41          0.46          0.45          0.39          0.15         -0.07
+              skim            35399          49          0.47          0.54          0.51          0.37          0.04         -0.10
+      darkshackles             9246           4          0.37          0.39          0.39          0.36          0.27          0.15
+       wraithformv            42242         318          1.12          1.26          0.91          0.35         -0.32         -0.58
+heart: cards whose 6th copy still adds a positive amount: 22 of 331
+
+act1: cards where the 4th plain copy still adds > 0.05 points and under 2,000 training rows have 3+ copies: 42 of 331
+              card  rows_with_1plus  rows_3plus  act1_marg_1  act1_marg_2  act1_marg_3  act1_marg_4  act1_marg_6  act1_marg_8
+            injury           101025           0         9.66        15.97        10.66         6.06         1.38        -0.76
+searingblow_u4plus             8166           0         6.18         6.42         6.24         5.40         3.20         1.66
+searingblow_u3plus            12934           0         7.10         7.26         5.86         3.90         1.30        -0.10
+            j.a.x.             6269           0         4.34         4.21         3.85         3.33         1.87         0.38
+               ftl            74458         253         5.69         5.03         4.03         2.89         0.51        -1.23
+        glassknife            44934          83         6.87         6.72         5.02         2.53        -1.89        -4.60
+searingblow_u5plus             5046           0         2.48         2.47         2.43         2.40         2.27         1.77
+        brilliance            18834          60         8.31         6.06         3.89         2.24         0.36        -0.61
+        ripandtear            46230          60         6.00         4.92         3.55         2.21        -0.14        -1.69
+            lockon            50271          41         6.45         5.26         3.56         2.04        -0.25        -1.84
+        venomology            43861          73         5.21         4.59         3.42         1.97        -0.73        -2.74
+         coresurge            61811          98         4.10         3.63         2.88         1.90        -0.19        -1.86
+      flashofsteel            20386           9         3.49         2.91         2.33         1.69         0.29        -0.98
+     masterfulstab            56162         150         3.98         3.68         2.84         1.67        -0.86        -2.91
+       swiftstrike             5580           3         3.05         2.64         2.16         1.64         0.62        -0.41
+act1: cards whose 6th copy still adds a positive amount: 14 of 331

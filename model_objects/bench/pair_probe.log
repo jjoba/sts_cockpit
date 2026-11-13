@@ -1,0 +1,34 @@
+311 items, reading rows
+train rows 689401, test rows 171245  (17s)
+listed defect: 24 terms, lambda 300.0, validation gain 0.000014, strongest staticdischarge+electrodynamics +0.13, storm+electrodynamics -0.09, creativeai+heatsinks +0.07, defragment+loop +0.06, defragment+capacitor +0.05  (17s)
+listed ironclad: 36 terms, lambda 300.0, validation gain 0.000389, strongest corruption+deadbranch +0.29, barricade+entrench +0.18, corruption+fiendfire -0.14, whirlwind+chemicalx -0.13, heavyblade+inflame +0.12  (18s)
+listed the_silent: 30 terms, lambda 300.0, validation gain 0.000082, strongest kunai+infiniteblades +0.12, envenom+noxiousfumes +0.10, afterimage+infiniteblades +0.10, grandfinale+toolsofthetrade -0.09, bouncingflask+noxiousfumes +0.09  (18s)
+listed watcher: 21 terms, lambda 3000.0, validation gain -0.000064, strongest talktothehand+flurryofblows +0.02, fearnoevil+mentalfortress -0.02, likewater+mentalfortress -0.01, mentalfortress+devotion +0.01, adaptation+tantrum +0.01  (18s)
+{'terms': 'listed', 'variant': 'fit on train', 'test_rows': 171245, 'offset_log_loss': 0.164102, 'gain': 0.000157, 'block_mean_gain': 0.000158, 'block_se': 0.0001, 'gain_over_se': 1.58}
+{'terms': 'listed', 'variant': 'null (shuffled columns)', 'test_rows': 171245, 'offset_log_loss': 0.164102, 'gain': -3.8e-05, 'block_mean_gain': -3.8e-05, 'block_se': 4.1e-05, 'gain_over_se': -0.92}
+{'terms': 'listed', 'variant': 'fit on test 60%, scored on last 40%', 'test_rows': 68500, 'offset_log_loss': 0.166391, 'gain': -3.9e-05, 'block_mean_gain': -3.8e-05, 'block_se': 3.7e-05, 'gain_over_se': -1.05}
+pairs defect: 2031 terms, lambda 3000.0, validation gain 0.000220, strongest ascendersbane+dualcast -0.03, compiledriver+hologram +0.03, biasedcognition+chill +0.03, dualcast+zap -0.03, ascendersbane+zap -0.02  (37s)
+pairs ironclad: 2603 terms, lambda 3000.0, validation gain 0.000617, strongest barricade+entrench +0.05, clothesline+thunderclap +0.04, powerthrough+secondwind +0.04, battletrance+spotweakness -0.04, limitbreak+reaper +0.03  (72s)
+pairs the_silent: 2087 terms, lambda 3000.0, validation gain 0.000058, strongest neutralize+survivor -0.03, grandfinale+survivor -0.03, acrobatics+dash +0.02, backflip+footwork +0.02, grandfinale+prepared -0.02  (94s)
+pairs watcher: 1476 terms, lambda 3000.0, validation gain -0.000560, strongest talktothehand+tantrum +0.03, crushjoints+wallop +0.03, vault+wireheading +0.03, cutthroughfate+devaform +0.02, ragnarok+talktothehand +0.02  (101s)
+{'terms': 'pairs', 'variant': 'fit on train', 'test_rows': 171245, 'offset_log_loss': 0.164102, 'gain': 0.000669, 'block_mean_gain': 0.000671, 'block_se': 0.00018, 'gain_over_se': 3.72}
+{'terms': 'pairs', 'variant': 'null (shuffled columns)', 'test_rows': 171245, 'offset_log_loss': 0.164102, 'gain': -0.000103, 'block_mean_gain': -0.000103, 'block_se': 9e-05, 'gain_over_se': -1.14}
+{'terms': 'pairs', 'variant': 'fit on test 60%, scored on last 40%', 'test_rows': 68500, 'offset_log_loss': 0.166391, 'gain': -0.000429, 'block_mean_gain': -0.000434, 'block_se': 0.000174, 'gain_over_se': -2.5}
+triples defect: 4006 terms, lambda 3000.0, validation gain -0.000209, strongest ascendersbane+dualcast+zap -0.03, compiledriver+hologram+zap +0.02, ascendersbane+defend+dualcast -0.02, biasedcognition+chill+defragment +0.02, biasedcognition+chill+zap +0.02  (146s)
+triples ironclad: 4060 terms, lambda 3000.0, validation gain -0.000283, strongest demonform+reaper+shockwave +0.03, inflame+pommelstrike+truegrit -0.02, armaments+bash+defend -0.02, defend+limitbreak+reaper +0.02, ascendersbane+battletrance+spotweakness -0.02  (213s)
+triples the_silent: 4043 terms, lambda 3000.0, validation gain -0.000112, strongest ascendersbane+neutralize+survivor -0.03, catalyst+deadlypoison+footwork -0.02, backflip+neutralize+piercingwail -0.02, backflip+bladedance+defend +0.02, backflip+deflect+noxiousfumes -0.02  (262s)
+triples watcher: 3450 terms, lambda 3000.0, validation gain -0.001724, strongest crushjoints+vigilance+wallop +0.02, ascendersbane+crushjoints+wallop +0.02, crushjoints+defend+wallop +0.02, crushjoints+eruption+wallop +0.02, ascendersbane+talktothehand+tantrum +0.02  (280s)
+{'terms': 'triples', 'variant': 'fit on train', 'test_rows': 171245, 'offset_log_loss': 0.164102, 'gain': 0.000326, 'block_mean_gain': 0.000326, 'block_se': 0.000157, 'gain_over_se': 2.08}
+{'terms': 'triples', 'variant': 'null (shuffled columns)', 'test_rows': 171245, 'offset_log_loss': 0.164102, 'gain': -7.4e-05, 'block_mean_gain': -7.4e-05, 'block_se': 9.9e-05, 'gain_over_se': -0.75}
+{'terms': 'triples', 'variant': 'fit on test 60%, scored on last 40%', 'test_rows': 68500, 'offset_log_loss': 0.166391, 'gain': -0.000826, 'block_mean_gain': -0.000833, 'block_se': 0.000312, 'gain_over_se': -2.67}
+  terms                             variant  test_rows  offset_log_loss      gain  block_mean_gain  block_se  gain_over_se
+ listed                        fit on train     171245         0.164102  0.000157         0.000158  0.000100          1.58
+ listed             null (shuffled columns)     171245         0.164102 -0.000038        -0.000038  0.000041         -0.92
+ listed fit on test 60%, scored on last 40%      68500         0.166391 -0.000039        -0.000038  0.000037         -1.05
+  pairs                        fit on train     171245         0.164102  0.000669         0.000671  0.000180          3.72
+  pairs             null (shuffled columns)     171245         0.164102 -0.000103        -0.000103  0.000090         -1.14
+  pairs fit on test 60%, scored on last 40%      68500         0.166391 -0.000429        -0.000434  0.000174         -2.50
+triples                        fit on train     171245         0.164102  0.000326         0.000326  0.000157          2.08
+triples             null (shuffled columns)     171245         0.164102 -0.000074        -0.000074  0.000099         -0.75
+triples fit on test 60%, scored on last 40%      68500         0.166391 -0.000826        -0.000833  0.000312         -2.67
+done 281s

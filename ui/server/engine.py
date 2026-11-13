@@ -21,13 +21,14 @@ import os
 import re
 import sys
 import threading
+import time
 
 import numpy as np
 import pandas as pd
 import torch
 
 sys.path.insert(0, f"{os.getcwd()}/scripts")
-from run_state import EXTRA_GROUPS, NEUTRAL # the run state columns and the values used when a run has none
+from run_state import BOSS_ACTS, BOSS_VISIBLE_FROM, EXTRA_GROUPS, NEUTRAL, ascension_state, boss_state # the run state columns and the values used when a run has none
 
 ROOT = os.getcwd()
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,6 +36,35 @@ PROD = f'{ROOT}/model_objects/production'
 HEADS = ['act1_boss', 'act2_boss', 'act3_boss', 'act3_second_boss', 'heart']
 SEARING_EXTRA = [f'searingblow_u{n}plus' for n in range(2, 11)]
 CHARACTERS = ['ironclad', 'the_silent', 'defect', 'watcher']
+
+COPY_CAPS_PATH = f'{HERE}/data/copy_caps.json'
+COPY_CAPS = json.load(open(COPY_CAPS_PATH))['caps'] if os.path.exists(COPY_CAPS_PATH) else {} # {card column: [max copies, max upgraded copies]} the training data covers (build_copy_support.py)
+
+def clamp_copies(cards, caps = None):
+    '''
+    Returns (cards, clamped): the deck with the copies the training data does not cover left out, and {column: [copies held, copies counted]} for the cards that were cut.
+    The models extrapolate the effect of a duplicate linearly where no deck had one (a 4th Shockwave or Corruption can score as a big gain), so a card counts for at most the
+    copies in the data and an upgrade for at most the upgraded copies in the data: an upgraded copy beyond the cap counts as plain, a copy beyond the total cap is dropped
+    (plain ones first). The extra copy is scored as no benefit, not as a harm.
+    '''
+    caps = COPY_CAPS if caps is None else caps
+    out, clamped = dict(cards), {}
+    for col, (max_total, max_up) in caps.items():
+        plain, up = cards.get(col, 0), cards.get(col + '_u', 0)
+        if plain + up <= max_total and up <= max_up:
+            continue
+        new_up = min(up, max_up)
+        new_plain = plain + (up - new_up)
+        over = new_plain + new_up - max_total
+        if over > 0:
+            cut = min(over, new_plain)
+            new_plain -= cut
+            new_up -= over - cut
+        out[col] = new_plain
+        if col + '_u' in cards or new_up:
+            out[col + '_u'] = new_up
+        clamped[col] = [plain + up, new_plain + new_up]
+    return out, clamped
 
 DEVICE = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
 
@@ -66,6 +96,7 @@ class Net:
         self.base_idx = sd['base_idx'].to(DEVICE) if 'base_idx' in sd else None
         self.up_idx = sd['up_idx'].to(DEVICE) if 'up_idx' in sd else None
         self.scale = sd['input_scale'].to(DEVICE) if 'input_scale' in sd else None
+        self.cap = sd['input_cap'].to(DEVICE) if 'input_cap' in sd else None
         sd = {k: v for k, v in sd.items() if k.startswith('linear_relu_stack')}
         keys = sorted({k.rsplit('.', 1)[0] for k in sd}, key = lambda s: int(s.split('.')[-1]))
         self.layers = [(sd[k + '.weight'].to(DEVICE), sd[k + '.bias'].to(DEVICE)) for k in keys]
@@ -79,6 +110,8 @@ class Net:
             x = torch.as_tensor(X[i:i + batch], dtype = torch.float32).to(DEVICE)
             if self.base_idx is not None:
                 x = x.index_add(1, self.base_idx, x.index_select(1, self.up_idx))
+                if self.cap is not None:
+                    x = torch.minimum(x, self.cap)
             if self.scale is not None:
                 x = x * self.scale
             for j, (W, b) in enumerate(self.layers):
@@ -100,13 +133,18 @@ def extra_columns(row):
     groups = _json_list(row.get('extra_features')) or []
     return [c for g in groups for c in EXTRA_GROUPS[g]]
 
+def name_extras(name):
+    '''Run state columns of a model without an experiments row (still training), from the input groups its name carries (_hp, _gold, _boss, _asc).'''
+    tokens = set(name.split('_'))
+    return [c for g in ('hp', 'gold', 'boss', 'asc') if g in tokens for c in EXTRA_GROUPS[g]]
+
 def describe(name, net_shape, experiments):
     '''Registry entry for one model file, from its weights (input / output width) and the experiments log (how it was trained).'''
     n_in, n_out = net_shape
     row = experiments.get(name, {})
     stages = _json_list(row.get('stages'))
     hw = _json_list(row.get('head_weights'))
-    extras = extra_columns(row)
+    extras = extra_columns(row) if row else name_extras(name) # a model still in training has no experiments row yet: its inputs are in its name
     legacy = n_in == 863
     if n_out == 5 and hw is not None:
         heads = [h for h, w in zip(HEADS, hw) if w > 0] # a head with weight 0 was never trained, its output means nothing
@@ -115,7 +153,7 @@ def describe(name, net_shape, experiments):
     else:
         heads = ['heart']
     supported = (n_in == 929 + len(extras) and (extras or n_in in LAYOUTS)) or n_in in LAYOUTS and not extras or (legacy and name in LEGACY['models'])
-    enc = row.get('upgrade_encoding') if isinstance(row.get('upgrade_encoding'), str) else ('split' if n_in == 929 else None)
+    enc = row.get('upgrade_encoding') if isinstance(row.get('upgrade_encoding'), str) else ('cumulative' if not row and model_version(name) >= 22 else 'split' if n_in == 929 else None)
     flip_w = row.get('upgrade_flip_weight')
     flip = None
     if enc == 'cumulative' and isinstance(flip_w, (int, float)) and not pd.isna(flip_w) and flip_w > 0:
@@ -128,12 +166,27 @@ def describe(name, net_shape, experiments):
         'floor_input': not legacy, 'target': 'win' if legacy else 'heart',
         'layout_note': (f"Input layout rebuilt from git history: {LEGACY_LABEL.get(LEGACY['models'][name]['layout'], LEGACY['models'][name]['layout'])}, chosen by held-out AUC (gap {LEGACY['models'][name]['auc_gap_vs_other']:.3f} over the other candidate)") if legacy and name in LEGACY['models'] else None,
         'heads': heads,
-        'extras': extras, 'uses_hp': 'hp_pct' in extras, 'uses_gold': 'gold_25' in extras,
+        'extras': extras, 'uses_hp': 'hp_pct' in extras, 'uses_gold': 'gold_25' in extras, 'uses_boss': 'boss_hexaghost' in extras, 'uses_asc': 'ascension' in extras,
         'stages': [x.replace('pre_training_', '') for x in stages] if stages else None,
         'upgrade_encoding': enc, 'upgrade_flip': flip,
         'train_minutes': None if row.get('train_minutes') is None or pd.isna(row.get('train_minutes')) else round(float(row['train_minutes'])),
         'git_commit': row.get('git_commit') if isinstance(row.get('git_commit'), str) else None,
     }
+
+def boss_variants(state):
+    '''The boss settings a state is scored under, as a list of {act: name}. An act whose boss is visible at the state's floor (BOSS_VISIBLE_FROM) and not chosen counts each of
+    its three bosses equally; the player sees the act 3 boss as the first one, the A20 second boss is not an input (it is one of the other two, the heads already average
+    over it). One unknown act is three scorings, two are nine, three use a Latin square of nine (every pair of bosses once) rather than all 27.'''
+    chosen = dict(state.get('boss') or {})
+    floor = state.get('floor') or 1
+    unknown = [(act, names) for act, _, names in BOSS_ACTS if chosen.get(act) not in names and floor >= BOSS_VISIBLE_FROM[act]]
+    if not unknown:
+        return [chosen]
+    if len(unknown) < 3:
+        combos = [[i, j][:len(unknown)] for i in range(3) for j in (range(3) if len(unknown) == 2 else [0])]
+    else:
+        combos = [[i, j, (i + j) % 3] for i in range(3) for j in range(3)]
+    return [{**chosen, **{act: names[k] for (act, names), k in zip(unknown, combo)}} for combo in combos]
 
 def run_state_values(state):
     '''The integer run state columns for one state, by the rules of run_state.py: HP as a percentage of max HP, max HP (1 to 127), gold in units of 25 (up to 3000).'''
@@ -145,6 +198,29 @@ def run_state_values(state):
             out['hp_pct'] = int(round(100 * min(max(hp, 0), max_hp) / max_hp))
     if isinstance(gold, (int, float)):
         out['gold_25'] = int(min(max(gold, 0), 3000) // 25)
+    # state['boss'] = {'act1': 'Hexaghost', 'act2': 'Champ', 'act3': ...} with the bosses the player can see; a missing one is unknown (all zeros), and an act's boss
+    # only counts from the floor its map is first seen, as in the training rows (run_state.BOSS_VISIBLE_FROM)
+    out.update(boss_state(state.get('boss'), state.get('floor') or 1))
+    out.update(ascension_state(state.get('ascension', 20))) # the cockpit default is A20
+    return out
+
+DEV = f'{ROOT}/model_objects/dev'
+SHOW_TRAINING = False # True lists runs still in training (their newest epoch checkpoint) next to the finished models
+TRAINING_FRESH_SECONDS = 3 * 3600 # a dev checkpoint counts as a model in training while its newest epoch file is younger than this
+
+def training_checkpoints(finished):
+    '''{model name: (path of the newest epoch file, epoch number)} for runs in model_objects/dev that are still going: no file in production, no experiments row, a
+    checkpoint written recently. Epoch files are written one per epoch as the run goes (train_model.py).'''
+    out = {}
+    now = time.time()
+    for d in glob.glob(f'{DEV}/fnn_v*'):
+        name = os.path.basename(d)
+        files = [(int(m.group(1)), f) for f in glob.glob(f'{d}/finetuning_epoch_*.pth') if (m := re.search(r'finetuning_epoch_(\d+)\.pth$', f))]
+        if name in finished or not files:
+            continue
+        epoch, path = max(files)
+        if now - os.stat(path).st_mtime < TRAINING_FRESH_SECONDS:
+            out[name] = (path, epoch)
     return out
 
 class Engine:
@@ -152,14 +228,20 @@ class Engine:
         self.lock = threading.Lock()
         self.nets = {}
         self.index = {}
-        self.experiments = _experiments()
         self.registry = {}
+        self.cache_path = f'{HERE}/data/shapes_cache.json'
+        self.refresh()
+
+    def refresh(self):
+        '''(Re)reads the model directory and the experiments log, so a model that finishes training, or a new epoch of one that is training, shows up without a restart.'''
+        self.experiments = _experiments()
         # Reading a model's layer sizes means opening the file, so they are cached by file size and time (the cache is rebuilt for any file that changed)
-        cache_path = f'{HERE}/data/shapes_cache.json'
-        cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
-        fresh = {}
-        for path in sorted(glob.glob(f'{PROD}/*.pth')):
-            name = os.path.basename(path)[:-4]
+        cache = json.load(open(self.cache_path)) if os.path.exists(self.cache_path) else {}
+        fresh, registry = {}, {}
+        files = {os.path.basename(p)[:-4]: (p, None) for p in sorted(glob.glob(f'{PROD}/*.pth'))}
+        training = training_checkpoints(set(files) | set(self.experiments)) if SHOW_TRAINING else {}
+        files.update({n: (p, e) for n, (p, e) in training.items()})
+        for name, (path, epoch) in files.items():
             st = os.stat(path)
             key = f'{st.st_size}_{int(st.st_mtime)}'
             try:
@@ -170,26 +252,32 @@ class Engine:
                     ws = [v.shape for k, v in sd.items() if v.ndim == 2 and k.startswith('linear_relu_stack')]
                     shape = (int(ws[0][1]), int(ws[-1][0]))
                 fresh[name] = {'key': key, 'shape': list(shape)}
-                self.registry[name] = describe(name, shape, self.experiments)
+                registry[name] = {**describe(name, shape, self.experiments), 'path': path, 'stamp': key, 'training_epoch': epoch}
             except Exception as e:
-                self.registry[name] = {'id': name, 'version': model_version(name), 'supported': False, 'reason': f'Could not read the file: {e}'.splitlines()[0][:120], 'heads': ['heart']}
+                registry[name] = {'id': name, 'version': model_version(name), 'supported': False, 'reason': f'Could not read the file: {e}'.splitlines()[0][:120], 'heads': ['heart']}
+        with self.lock:
+            self.registry = registry
+            for name in list(self.nets):
+                if name not in registry or self.nets[name][0] != registry[name].get('stamp'):
+                    del self.nets[name]
+                    self.index.pop(name, None)
         if fresh != cache:
-            json.dump(fresh, open(cache_path, 'w'))
+            json.dump(fresh, open(self.cache_path, 'w'))
 
     def net(self, name):
+        info = self.registry.get(name)
+        if info is None or not info['supported']:
+            raise ValueError(f'model {name} is not available')
         if name not in self.nets:
-            info = self.registry.get(name)
-            if info is None or not info['supported']:
-                raise ValueError(f'model {name} is not available')
             if len(self.nets) >= 3: # keep a few loaded, they are 14 MB each
                 self.nets.pop(next(iter(self.nets)))
-            self.nets[name] = Net(f'{PROD}/{name}.pth')
-        return self.nets[name]
+            self.nets[name] = (info['stamp'], Net(info['path']))
+        return self.nets[name][1]
 
-    def predict(self, name, character, states):
+    def predict(self, name, character, states, clamp = True):
         '''
         states: [{floor: int, cards: {column: count}, relics: [column]}]. Returns an array (len(states), n_heads) of probabilities, columns in HEADS order for 5 head models
-        (a single Heart column for older ones).
+        (a single Heart column for older ones). With clamp (default) each deck is scored with copies beyond the training data left out, see clamp_copies.
         '''
         if character not in CHARACTERS:
             raise ValueError(f'unknown character {character}')
@@ -203,17 +291,23 @@ class Engine:
                         idx.setdefault(c, []).append(i)
                 self.index[name] = (len(cols), idx)
             width, idx = self.index[name]
-            X = np.zeros((len(states), width), dtype = np.float32)
+            uses_boss = 'boss_guardian' in idx
+            rows, owner = [], []
+            for r, s in enumerate(states):
+                for b in (boss_variants(s) if uses_boss else [None]):
+                    rows.append({**s, 'boss': b} if uses_boss else s)
+                    owner.append(r)
+            X = np.zeros((len(rows), width), dtype = np.float32)
             for i in idx[character]:
                 X[:, i] = 1
-            for r, s in enumerate(states):
+            for r, s in enumerate(rows):
                 for i in idx.get('floor', []):
                     X[r, i] = s['floor']
                 if idx.keys() & set(NEUTRAL):
                     for col, v in run_state_values(s).items():
                         for i in idx.get(col, []):
                             X[r, i] = v
-                for col, n in s['cards'].items():
+                for col, n in (clamp_copies(s['cards'])[0] if clamp else s['cards']).items():
                     if col not in COLS_929:
                         raise ValueError(f'unknown card column {col}')
                     for i in idx.get(col, []): # a column the model does not have (Searing Blow levels above +1 in v17-v19, cards the old lists lacked) is left out
@@ -224,4 +318,9 @@ class Engine:
                     for i in idx.get(col, []):
                         X[r, i] += 1
             z = net.logits(X)
-        return 1 / (1 + np.exp(-z))
+        p = 1 / (1 + np.exp(-z))
+        if len(rows) == len(states):
+            return p
+        total, count = np.zeros((len(states), p.shape[1])), np.bincount(owner, minlength = len(states))
+        np.add.at(total, owner, p)
+        return total / count[:, None] # unknown bosses count equally

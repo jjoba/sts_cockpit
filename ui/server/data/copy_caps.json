@@ -1,0 +1,1253 @@
+{
+"min_rows": 1000,
+"caps": {
+"accuracy": [
+2,
+2
+],
+"acrobatics": [
+2,
+2
+],
+"adaptation": [
+2,
+2
+],
+"adrenaline": [
+2,
+1
+],
+"afterimage": [
+2,
+1
+],
+"aggregate": [
+1,
+1
+],
+"allforone": [
+2,
+1
+],
+"alloutattack": [
+2,
+1
+],
+"alpha": [
+1,
+1
+],
+"amplify": [
+1,
+1
+],
+"anger": [
+2,
+1
+],
+"apotheosis": [
+1,
+1
+],
+"armaments": [
+2,
+2
+],
+"athousandcuts": [
+2,
+1
+],
+"autoshields": [
+1,
+1
+],
+"backflip": [
+3,
+2
+],
+"backstab": [
+2,
+1
+],
+"balllightning": [
+3,
+2
+],
+"bandageup": [
+1,
+1
+],
+"bane": [
+2,
+1
+],
+"barrage": [
+2,
+1
+],
+"barricade": [
+1,
+1
+],
+"battlehymn": [
+1,
+1
+],
+"battletrance": [
+2,
+1
+],
+"beamcell": [
+2,
+1
+],
+"berserk": [
+1,
+1
+],
+"biasedcognition": [
+2,
+1
+],
+"bladedance": [
+3,
+2
+],
+"blasphemy": [
+1,
+1
+],
+"blind": [
+1,
+1
+],
+"blizzard": [
+2,
+1
+],
+"bloodforblood": [
+2,
+1
+],
+"bloodletting": [
+1,
+1
+],
+"bludgeon": [
+2,
+1
+],
+"blur": [
+2,
+1
+],
+"bodyslam": [
+2,
+2
+],
+"bootsequence": [
+2,
+1
+],
+"bouncingflask": [
+2,
+2
+],
+"bowlingbash": [
+2,
+1
+],
+"brilliance": [
+1,
+1
+],
+"brutality": [
+1,
+1
+],
+"buffer": [
+2,
+1
+],
+"bullettime": [
+1,
+1
+],
+"burningpact": [
+2,
+1
+],
+"burst": [
+2,
+1
+],
+"calculatedgamble": [
+2,
+1
+],
+"caltrops": [
+2,
+1
+],
+"capacitor": [
+2,
+2
+],
+"carnage": [
+2,
+1
+],
+"carvereality": [
+2,
+1
+],
+"catalyst": [
+3,
+2
+],
+"chaos": [
+2,
+1
+],
+"chill": [
+2,
+1
+],
+"choke": [
+1,
+1
+],
+"chrysalis": [
+1,
+1
+],
+"clash": [
+2,
+1
+],
+"clearthemind": [
+2,
+1
+],
+"cleave": [
+2,
+1
+],
+"cloakanddagger": [
+3,
+2
+],
+"clothesline": [
+2,
+1
+],
+"coldsnap": [
+3,
+2
+],
+"collect": [
+1,
+1
+],
+"combust": [
+2,
+1
+],
+"compiledriver": [
+2,
+1
+],
+"concentrate": [
+1,
+1
+],
+"conclude": [
+1,
+1
+],
+"conjureblade": [
+1,
+1
+],
+"consecrate": [
+2,
+1
+],
+"consume": [
+1,
+1
+],
+"coolheaded": [
+3,
+2
+],
+"coresurge": [
+2,
+1
+],
+"corpseexplosion": [
+2,
+1
+],
+"corruption": [
+1,
+1
+],
+"creativeai": [
+1,
+1
+],
+"crescendo": [
+1,
+1
+],
+"cripplingpoison": [
+2,
+2
+],
+"crushjoints": [
+2,
+1
+],
+"cutthroughfate": [
+2,
+1
+],
+"daggerspray": [
+2,
+2
+],
+"daggerthrow": [
+2,
+1
+],
+"darkembrace": [
+2,
+1
+],
+"darkness": [
+2,
+1
+],
+"darkshackles": [
+1,
+1
+],
+"dash": [
+2,
+1
+],
+"deadlypoison": [
+3,
+2
+],
+"deceivereality": [
+2,
+1
+],
+"deepbreath": [
+1,
+1
+],
+"deflect": [
+2,
+1
+],
+"defragment": [
+3,
+3
+],
+"demonform": [
+2,
+1
+],
+"deusexmachina": [
+1,
+1
+],
+"devaform": [
+1,
+1
+],
+"devotion": [
+2,
+1
+],
+"diediedie": [
+2,
+1
+],
+"disarm": [
+2,
+2
+],
+"discovery": [
+1,
+1
+],
+"distraction": [
+1,
+1
+],
+"dodgeandroll": [
+2,
+1
+],
+"doomandgloom": [
+2,
+1
+],
+"doppelganger": [
+1,
+1
+],
+"doubleenergy": [
+1,
+1
+],
+"doubletap": [
+2,
+1
+],
+"dramaticentrance": [
+1,
+1
+],
+"dropkick": [
+2,
+1
+],
+"dualwield": [
+1,
+1
+],
+"echoform": [
+2,
+1
+],
+"electrodynamics": [
+2,
+1
+],
+"emptybody": [
+2,
+1
+],
+"emptyfist": [
+2,
+1
+],
+"emptymind": [
+1,
+1
+],
+"endlessagony": [
+2,
+1
+],
+"enlightenment": [
+1,
+1
+],
+"entrench": [
+2,
+1
+],
+"envenom": [
+2,
+1
+],
+"escapeplan": [
+2,
+1
+],
+"establishment": [
+1,
+1
+],
+"evaluate": [
+2,
+1
+],
+"eviscerate": [
+2,
+1
+],
+"evolve": [
+2,
+1
+],
+"exhume": [
+2,
+1
+],
+"expertise": [
+1,
+1
+],
+"fasting": [
+1,
+1
+],
+"fearnoevil": [
+2,
+1
+],
+"feed": [
+2,
+1
+],
+"feelnopain": [
+3,
+2
+],
+"fiendfire": [
+2,
+1
+],
+"finesse": [
+1,
+1
+],
+"finisher": [
+2,
+1
+],
+"firebreathing": [
+2,
+2
+],
+"fission": [
+2,
+1
+],
+"flamebarrier": [
+2,
+2
+],
+"flashofsteel": [
+1,
+1
+],
+"flechettes": [
+1,
+1
+],
+"flex": [
+3,
+2
+],
+"flurryofblows": [
+3,
+2
+],
+"flyingknee": [
+2,
+1
+],
+"flyingsleeves": [
+2,
+1
+],
+"followup": [
+2,
+1
+],
+"footwork": [
+3,
+2
+],
+"forcefield": [
+2,
+1
+],
+"foreigninfluence": [
+2,
+1
+],
+"forethought": [
+1,
+1
+],
+"ftl": [
+2,
+1
+],
+"fusion": [
+1,
+1
+],
+"gash": [
+4,
+2
+],
+"geneticalgorithm": [
+2,
+1
+],
+"ghostlyarmor": [
+2,
+1
+],
+"glacier": [
+2,
+1
+],
+"glassknife": [
+2,
+1
+],
+"gofortheeyes": [
+2,
+1
+],
+"goodinstincts": [
+1,
+1
+],
+"grandfinale": [
+1,
+1
+],
+"halt": [
+2,
+1
+],
+"handofgreed": [
+1,
+1
+],
+"havoc": [
+2,
+1
+],
+"headbutt": [
+2,
+1
+],
+"heatsinks": [
+2,
+1
+],
+"heavyblade": [
+2,
+2
+],
+"heelhook": [
+2,
+1
+],
+"helloworld": [
+1,
+1
+],
+"hemokinesis": [
+2,
+1
+],
+"hologram": [
+2,
+2
+],
+"hyperbeam": [
+1,
+1
+],
+"immolate": [
+2,
+1
+],
+"impatience": [
+1,
+1
+],
+"impervious": [
+2,
+1
+],
+"indignation": [
+1,
+1
+],
+"infernalblade": [
+2,
+1
+],
+"infiniteblades": [
+2,
+1
+],
+"inflame": [
+3,
+2
+],
+"innerpeace": [
+2,
+1
+],
+"intimidate": [
+2,
+1
+],
+"ironwave": [
+3,
+2
+],
+"jackofalltrades": [
+1,
+1
+],
+"judgement": [
+1,
+1
+],
+"juggernaut": [
+2,
+1
+],
+"justlucky": [
+2,
+1
+],
+"leap": [
+2,
+1
+],
+"legsweep": [
+2,
+1
+],
+"lessonlearned": [
+1,
+1
+],
+"likewater": [
+2,
+1
+],
+"limitbreak": [
+2,
+2
+],
+"loop": [
+2,
+2
+],
+"machinelearning": [
+1,
+1
+],
+"madness": [
+2,
+1
+],
+"magnetism": [
+1,
+1
+],
+"malaise": [
+2,
+1
+],
+"masterfulstab": [
+2,
+1
+],
+"masterofstrategy": [
+1,
+1
+],
+"masterreality": [
+1,
+1
+],
+"mayhem": [
+1,
+1
+],
+"meditate": [
+2,
+1
+],
+"melter": [
+2,
+1
+],
+"mentalfortress": [
+2,
+1
+],
+"metallicize": [
+3,
+2
+],
+"metamorphosis": [
+1,
+1
+],
+"meteorstrike": [
+1,
+1
+],
+"mindblast": [
+1,
+1
+],
+"multi-cast": [
+1,
+1
+],
+"nightterror": [
+1,
+1
+],
+"nirvana": [
+1,
+1
+],
+"noxiousfumes": [
+3,
+2
+],
+"offering": [
+2,
+2
+],
+"omniscience": [
+2,
+1
+],
+"outmaneuver": [
+1,
+1
+],
+"panacea": [
+1,
+1
+],
+"panache": [
+1,
+1
+],
+"panicbutton": [
+1,
+1
+],
+"pathtovictory": [
+2,
+2
+],
+"perfectedstrike": [
+4,
+3
+],
+"perseverance": [
+1,
+1
+],
+"phantasmalkiller": [
+1,
+1
+],
+"piercingwail": [
+3,
+2
+],
+"poisonedstab": [
+3,
+2
+],
+"pommelstrike": [
+3,
+2
+],
+"powerthrough": [
+2,
+1
+],
+"pray": [
+1,
+1
+],
+"predator": [
+2,
+1
+],
+"prepared": [
+2,
+1
+],
+"prostrate": [
+2,
+2
+],
+"protect": [
+2,
+1
+],
+"pummel": [
+2,
+1
+],
+"purity": [
+1,
+1
+],
+"quickslash": [
+2,
+1
+],
+"rage": [
+2,
+1
+],
+"ragnarok": [
+2,
+1
+],
+"rampage": [
+2,
+1
+],
+"reachheaven": [
+1,
+1
+],
+"reaper": [
+2,
+1
+],
+"reboot": [
+1,
+1
+],
+"rebound": [
+2,
+1
+],
+"recklesscharge": [
+2,
+1
+],
+"recycle": [
+1,
+1
+],
+"redo": [
+2,
+1
+],
+"reflex": [
+2,
+1
+],
+"reinforcedbody": [
+2,
+1
+],
+"reprogram": [
+1,
+1
+],
+"riddlewithholes": [
+2,
+1
+],
+"ripandtear": [
+2,
+1
+],
+"rupture": [
+2,
+1
+],
+"sadisticnature": [
+1,
+1
+],
+"sanctity": [
+1,
+1
+],
+"sandsoftime": [
+2,
+1
+],
+"sashwhip": [
+2,
+1
+],
+"scrape": [
+2,
+1
+],
+"scrawl": [
+2,
+1
+],
+"searingblow": [
+1,
+1
+],
+"secondwind": [
+2,
+1
+],
+"secrettechnique": [
+1,
+1
+],
+"secretweapon": [
+1,
+1
+],
+"seeingred": [
+2,
+1
+],
+"seek": [
+2,
+1
+],
+"selfrepair": [
+2,
+1
+],
+"sentinel": [
+2,
+1
+],
+"setup": [
+1,
+1
+],
+"seversoul": [
+1,
+1
+],
+"shockwave": [
+2,
+1
+],
+"shrugitoff": [
+4,
+2
+],
+"signaturemove": [
+1,
+1
+],
+"skewer": [
+2,
+1
+],
+"skim": [
+2,
+1
+],
+"slice": [
+2,
+1
+],
+"spiritshield": [
+1,
+1
+],
+"spotweakness": [
+2,
+2
+],
+"stack": [
+2,
+1
+],
+"staticdischarge": [
+2,
+2
+],
+"storm": [
+2,
+1
+],
+"stormofsteel": [
+1,
+1
+],
+"streamline": [
+2,
+2
+],
+"study": [
+1,
+1
+],
+"suckerpunch": [
+2,
+1
+],
+"sunder": [
+2,
+1
+],
+"sweepingbeam": [
+2,
+1
+],
+"swiftstrike": [
+1,
+1
+],
+"swivel": [
+1,
+1
+],
+"swordboomerang": [
+2,
+2
+],
+"tactician": [
+2,
+1
+],
+"talktothehand": [
+3,
+2
+],
+"tantrum": [
+2,
+1
+],
+"tempest": [
+2,
+1
+],
+"terror": [
+1,
+1
+],
+"thebomb": [
+1,
+1
+],
+"thinkingahead": [
+1,
+1
+],
+"thirdeye": [
+2,
+1
+],
+"thunderclap": [
+2,
+1
+],
+"thunderstrike": [
+1,
+1
+],
+"toolsofthetrade": [
+1,
+1
+],
+"transmutation": [
+1,
+1
+],
+"trip": [
+1,
+1
+],
+"truegrit": [
+2,
+2
+],
+"turbo": [
+2,
+1
+],
+"twinstrike": [
+3,
+2
+],
+"unload": [
+1,
+1
+],
+"uppercut": [
+2,
+2
+],
+"vault": [
+2,
+1
+],
+"vengeance": [
+1,
+1
+],
+"venomology": [
+2,
+1
+],
+"violence": [
+1,
+1
+],
+"wallop": [
+2,
+2
+],
+"warcry": [
+2,
+1
+],
+"waveofthehand": [
+1,
+1
+],
+"weave": [
+1,
+1
+],
+"welllaidplans": [
+2,
+1
+],
+"wheelkick": [
+2,
+1
+],
+"whirlwind": [
+2,
+2
+],
+"whitenoise": [
+2,
+1
+],
+"wildstrike": [
+3,
+2
+],
+"windmillstrike": [
+1,
+1
+],
+"wish": [
+1,
+1
+],
+"worship": [
+2,
+1
+],
+"wraithformv": [
+2,
+2
+],
+"wreathofflame": [
+1,
+1
+]
+}
+}

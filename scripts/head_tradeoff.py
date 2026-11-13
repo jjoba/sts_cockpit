@@ -29,8 +29,8 @@ N_PER_ACT = 60000
 sigmoid = ib.sigmoid
 
 def run_picks(nets, out_dir):
-    X = np.load(f'{ib.ROOT}/data/bench/decisions_v24_X.npy', mmap_mode = 'r')
-    M = np.load(f'{ib.ROOT}/data/bench/decisions_v24_M.npy')
+    X = np.load(f'{ib.ROOT}/data/bench/decisions_{ib.DECISIONS_TAG}_X.npy', mmap_mode = 'r')
+    M = np.load(f'{ib.ROOT}/data/bench/decisions_{ib.DECISIONS_TAG}_M.npy')
     picked, offered, floor = M[:, 0].astype(int), M[:, 1:6].astype(int), M[:, 7].astype(int)
     rng = np.random.default_rng(0)
     acts = {'act1 (floors 1-16)': (1, 16, 0), 'act2 (17-33)': (17, 33, 1), 'act3 (34+)': (34, 60, 2)}
@@ -73,8 +73,8 @@ def run_picks(nets, out_dir):
 def run_blend(nets, out_dir):
     # Decision rules that mix the nearest boss head and the Heart head: score = (1 - lam) * log P(nearest boss) + lam * log P(Heart) for each option.
     # lam is fixed (the frontier between the two), rises with the floor inside the act (floor weighted), or follows how likely the deck is to beat the boss (threshold)
-    X = np.load(f'{ib.ROOT}/data/bench/decisions_v24_X.npy', mmap_mode = 'r')
-    M = np.load(f'{ib.ROOT}/data/bench/decisions_v24_M.npy')
+    X = np.load(f'{ib.ROOT}/data/bench/decisions_{ib.DECISIONS_TAG}_X.npy', mmap_mode = 'r')
+    M = np.load(f'{ib.ROOT}/data/bench/decisions_{ib.DECISIONS_TAG}_M.npy')
     picked, offered, floor = M[:, 0].astype(int), M[:, 1:6].astype(int), M[:, 7].astype(int)
     rng = np.random.default_rng(0)
     rows = []

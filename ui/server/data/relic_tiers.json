@@ -1,0 +1,142 @@
+{
+ "Tiny House": {
+  "tier": "hidden",
+  "why": "value is in the deck changes: use the planner, a one-relic score omits them; observed / expected off by +42% on its picks; models differ by 0.40 logit"
+ },
+ "Empty Cage": {
+  "tier": "hidden",
+  "why": "value is in the deck changes: use the planner, a one-relic score omits them; observed / expected off by +46% on its picks"
+ },
+ "Calling Bell": {
+  "tier": "hidden",
+  "why": "value is in the deck changes: use the planner, a one-relic score omits them; observed / expected off by +114% on its picks; models differ by 0.59 logit"
+ },
+ "Astrolabe": {
+  "tier": "hidden",
+  "why": "value is in the deck changes: use the planner, a one-relic score omits them; observed / expected off by +91% on its picks; models differ by 0.35 logit"
+ },
+ "Pandora's Box": {
+  "tier": "hidden",
+  "why": "value is in the deck changes: use the planner, a one-relic score omits them; observed / expected off by +85% on its picks; matched check disagrees in sign (MH +0.53\u00b10.03, model -0.32)"
+ },
+ "Frozen Core": {
+  "tier": "hidden",
+  "why": "observed / expected off by -28% on its picks; matched check disagrees in sign (MH -0.38\u00b10.07, model +0.19)"
+ },
+ "Holy Water": {
+  "tier": "hidden",
+  "why": "observed / expected off by -24% on its picks; models differ by 0.31 logit; matched check disagrees in sign (MH -0.35\u00b10.09, model +0.00)"
+ },
+ "Lizard Tail": {
+  "tier": "hidden",
+  "why": "only 26 picks; observed / expected off by -41% on its picks; models differ by 0.63 logit"
+ },
+ "Orrery": {
+  "tier": "hidden",
+  "why": "only 32 picks; models differ by 0.72 logit"
+ },
+ "White Beast Statue": {
+  "tier": "hidden",
+  "why": "only 17 picks; observed / expected off by -30% on its picks; models differ by 0.52 logit"
+ },
+ "Eternal Feather": {
+  "tier": "hidden",
+  "why": "only 27 picks; models differ by 0.53 logit"
+ },
+ "Circlet": {
+  "tier": "hidden",
+  "why": "only 0 picks; models differ by 0.35 logit"
+ },
+ "Busted Crown": {
+  "tier": "reliable",
+  "why": "Calibrated on held-out picks and stable across models."
+ },
+ "Sozu": {
+  "tier": "reliable",
+  "why": "Calibrated on held-out picks and stable across models."
+ },
+ "Philosopher's Stone": {
+  "tier": "reliable",
+  "why": "Calibrated on held-out picks and stable across models."
+ },
+ "Sacred Bark": {
+  "tier": "reliable",
+  "why": "Calibrated on held-out picks and stable across models."
+ },
+ "Runic Dome": {
+  "tier": "reliable",
+  "why": "Calibrated on held-out picks and stable across models."
+ },
+ "Coffee Dripper": {
+  "tier": "reliable",
+  "why": "Calibrated on held-out picks and stable across models."
+ },
+ "Runic Pyramid": {
+  "tier": "reliable",
+  "why": "Calibrated on held-out picks and stable across models."
+ },
+ "Fusion Hammer": {
+  "tier": "reliable",
+  "why": "Calibrated on held-out picks and stable across models."
+ },
+ "Snecko Eye": {
+  "tier": "reliable",
+  "why": "Calibrated on held-out picks and stable across models."
+ },
+ "Inserter": {
+  "tier": "reliable",
+  "why": "Calibrated on held-out picks and stable across models."
+ },
+ "Nuclear Battery": {
+  "tier": "reliable",
+  "why": "Calibrated on held-out picks and stable across models."
+ },
+ "Violet Lotus": {
+  "tier": "reliable",
+  "why": "Calibrated on held-out picks and stable across models."
+ },
+ "Black Star": {
+  "tier": "shrunk",
+  "why": "sign flips across models"
+ },
+ "Slaver's Collar": {
+  "tier": "shrunk",
+  "why": "matched check disagrees in sign (MH -0.24\u00b10.03, model +0.12)"
+ },
+ "Velvet Choker": {
+  "tier": "shrunk",
+  "why": "observed / expected off by -10% on its picks"
+ },
+ "Cursed Key": {
+  "tier": "shrunk",
+  "why": "matched check disagrees in sign (MH -0.11\u00b10.03, model +0.30)"
+ },
+ "Ectoplasm": {
+  "tier": "shrunk",
+  "why": "models differ by 0.46 logit; sign flips across models"
+ },
+ "Mark of Pain": {
+  "tier": "shrunk",
+  "why": "sign flips across models; matched check disagrees in sign (MH -0.17\u00b10.05, model +0.33)"
+ },
+ "Runic Cube": {
+  "tier": "shrunk",
+  "why": "observed / expected off by +15% on its picks; sign flips across models"
+ },
+ "Black Blood": {
+  "tier": "shrunk",
+  "why": "observed / expected off by +13% on its picks"
+ },
+ "Wrist Blade": {
+  "tier": "shrunk",
+  "why": "observed / expected off by -11% on its picks; sign flips across models; matched check disagrees in sign (MH -0.24\u00b10.07, model +0.18)"
+ },
+ "Hovering Kite": {
+  "tier": "shrunk",
+  "why": "sign flips across models"
+ },
+ "Ring of the Serpent": {
+  "tier": "shrunk",
+  "why": "observed / expected off by -21% on its picks"
+ }
+}

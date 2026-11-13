@@ -1,0 +1,39 @@
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/interaction_bench.py:109: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:219.)
+  x = torch.as_tensor(np.asarray(X[i:i + batch]), dtype = torch.float32).to(device)
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/interaction_bench.py:575: RuntimeWarning: invalid value encountered in subtract
+  sg = np.sign(Sa[:, a] - Sa[:, b]) * np.sign(Sb[:, a] - Sb[:, b])
+Card picks
+Agreement between models on card and boss relic picks
+
+=== picks ===
+                                                model  agree_all  agree_heart_killers  agree_others  picks_a_card   decisions  cards_calibrated  mean_z2  share_abs_z_gt2  rms_rel_err
+                                          always skip     0.2465               0.4106        0.2431        0.0000         NaN               NaN      NaN              NaN          NaN
+                                    most popular card     0.4440               0.3807        0.4454        1.0000         NaN               NaN      NaN              NaN          NaN
+         fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic     0.4174               0.5526        0.4146        0.7513 250579.0000           91.0000   0.8695           0.0330       0.2457
+     fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40     0.4134               0.5370        0.4108        0.7559 250579.0000           91.0000   0.8819           0.0220       0.2385
+fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40     0.4092               0.5431        0.4065        0.7592 250579.0000           91.0000   0.8981           0.0220       0.2422
+
+=== agreement ===
+             kind                                                     a                                                     b  decisions  same_top_choice  mean_kendall_tau  identical_order  share_clear_top_both  same_top_choice_when_clear  skip_chosen_a  skip_chosen_b  spearman  pearson
+             card          fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic                                                player     332560           0.4174               NaN              NaN                   NaN                         NaN            NaN            NaN       NaN      NaN
+             card      fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40                                                player     332560           0.4134               NaN              NaN                   NaN                         NaN            NaN            NaN       NaN      NaN
+             card fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40                                                player     332560           0.4092               NaN              NaN                   NaN                         NaN            NaN            NaN       NaN      NaN
+             card          fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic      fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40     332560           0.8141            0.7879           0.5372                0.5912                      0.9603         0.2487         0.2441       NaN      NaN
+ card_item_effect          fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic      fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40        233              NaN               NaN              NaN                   NaN                         NaN            NaN            NaN    0.9889   0.9895
+             card          fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40     332560           0.7914            0.7615           0.4983                0.5839                      0.9395         0.2487         0.2408       NaN      NaN
+ card_item_effect          fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40        233              NaN               NaN              NaN                   NaN                         NaN            NaN            NaN    0.9876   0.9882
+             card      fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40 fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40     332560           0.8187            0.7915           0.5453                0.5882                      0.9620         0.2441         0.2408       NaN      NaN
+ card_item_effect      fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40 fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40        233              NaN               NaN              NaN                   NaN                         NaN            NaN            NaN    0.9948   0.9959
+            relic          fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic                                                player     130364           0.3453               NaN              NaN                   NaN                         NaN            NaN            NaN       NaN      NaN
+            relic      fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40                                                player     130364           0.3450               NaN              NaN                   NaN                         NaN            NaN            NaN       NaN      NaN
+            relic fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40                                                player     130364           0.3500               NaN              NaN                   NaN                         NaN            NaN            NaN       NaN      NaN
+            relic          fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic      fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40     130364           0.8847            0.8415           0.7870                0.8080                      0.9555         0.0000         0.0000       NaN      NaN
+relic_item_effect          fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic      fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40         30              NaN               NaN              NaN                   NaN                         NaN            NaN            NaN    0.9729   0.9898
+            relic          fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40     130364           0.8750            0.8239           0.7655                0.8050                      0.9480         0.0000         0.0000       NaN      NaN
+relic_item_effect          fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40         30              NaN               NaN              NaN                   NaN                         NaN            NaN            NaN    0.9537   0.9851
+            relic      fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40 fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40     130364           0.9101            0.8730           0.8243                0.8136                      0.9766         0.0000         0.0000       NaN      NaN
+relic_item_effect      fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40 fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40         30              NaN               NaN              NaN                   NaN                         NaN            NaN            NaN    0.9849   0.9961
+
+Written to /Users/johnjoba/local_git_repos/sts_cockpit/model_objects/bench/v26_fix

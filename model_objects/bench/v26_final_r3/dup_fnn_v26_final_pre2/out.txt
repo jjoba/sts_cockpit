@@ -1,0 +1,81 @@
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Shockwave training rows by copies [4905170, 150566, 4604, 176, 3, 0, 0, 0, 0]
+observed Heart rate by copies [0.0167, 0.0754, 0.2111, 0.3807, 0.3333, 0.0, 0.0, 0.0, 0.0] [4905170, 150566, 4604, 176, 3, 0, 0, 0, 0]
+observed act1 boss rate by copies [0.2907, 0.3799, 0.4518, 0.2667, 0.0, 0.0, 0.0, 0.0, 0.0] [4068774, 78814, 664, 15, 0, 0, 0, 0, 0]
+
+Shockwave, Ironclad decks without it (n=1776): mean predicted probability after adding k plain copies
+         act1   act2  act3  act3b  heart
+copies                                  
+0       39.21   8.17  4.13   3.00   1.41
+1       43.39  11.18  6.09   4.58   2.21
+2       44.18  12.98  7.31   5.48   2.75
+3       41.35  12.71  7.13   5.17   2.71
+4       35.75  11.00  6.05   4.20   2.29
+5       28.74   8.85  4.80   3.22   1.82
+6       21.63   6.91  3.75   2.46   1.44
+7       15.34   5.33  2.94   1.90   1.16
+8       10.38   4.07  2.31   1.48   0.94
+9        6.83   3.09  1.84   1.18   0.77
+10       4.42   2.37  1.50   0.95   0.65
+marginal (points) of the kth copy
+        act1  act2  act3  act3b  heart
+copies                                
+1       4.18  3.02  1.96   1.58   0.80
+2       0.79  1.80  1.22   0.90   0.54
+3      -2.83 -0.27 -0.18  -0.31  -0.04
+4      -5.60 -1.71 -1.08  -0.97  -0.42
+5      -7.01 -2.14 -1.25  -0.98  -0.47
+6      -7.11 -1.95 -1.05  -0.76  -0.38
+7      -6.29 -1.58 -0.81  -0.56  -0.29
+8      -4.95 -1.25 -0.63  -0.42  -0.22
+9      -3.56 -0.98 -0.47  -0.30  -0.16
+10     -2.40 -0.72 -0.35  -0.23  -0.13
+
+same with upgraded copies (marginal points)
+        act1  act2  act3  act3b  heart
+copies                                
+1       8.71  5.23  3.35   2.57   1.25
+2       3.74  3.71  2.52   1.75   0.98
+3      -1.27  0.61  0.48  -0.01   0.18
+4      -5.15 -1.89 -1.16  -1.18  -0.45
+5      -7.68 -3.10 -1.81  -1.44  -0.65
+6      -8.51 -3.04 -1.68  -1.18  -0.58
+7      -7.66 -2.46 -1.32  -0.88  -0.46
+8      -6.09 -1.85 -0.99  -0.63  -0.35
+9      -4.55 -1.37 -0.75  -0.45  -0.26
+10     -3.27 -1.01 -0.56  -0.34  -0.20
+
+2 copies of Shockwave, k of them upgraded (probability %):
+    act1   act2   act3  act3b  heart
+0  44.18  12.98   7.31   5.48   2.75
+1  48.23  15.11   8.69   6.45   3.22
+2  51.66  17.11  10.00   7.33   3.64
+
+cards scanned 331
+
+heart: cards where the 4th plain copy still adds > 0.05 points and under 2,000 training rows have 3+ copies: 10 of 331
+              card  rows_with_1plus  rows_3plus  heart_marg_1  heart_marg_2  heart_marg_3  heart_marg_4  heart_marg_6  heart_marg_8
+    necronomicurse            16267           0          4.15          5.52          6.81          8.86         10.86          9.39
+searingblow_u4plus             8166           0          0.68          0.90          1.04          0.94          0.18         -0.32
+  masterofstrategy            14039           6          0.86          0.89          0.66          0.32         -0.23         -0.37
+      darkshackles             9246           4          0.45          0.44          0.40          0.32          0.10         -0.08
+searingblow_u5plus             5046           0          0.29          0.30          0.30          0.25          0.09         -0.07
+      ritualdagger            16916           0          0.14          0.13          0.13          0.11          0.03         -0.04
+              seek            49907         115          0.41          0.37          0.26          0.11         -0.11         -0.16
+       omniscience            20808         218          0.58          0.41          0.18          0.10         -0.13         -0.38
+searingblow_u3plus            12934           0          0.63          0.73          0.54          0.09         -0.51         -0.46
+        venomology            43861          73          0.54          0.50          0.32          0.07         -0.23         -0.25
+heart: cards whose 6th copy still adds a positive amount: 6 of 331
+
+act1: cards where the 4th plain copy still adds > 0.05 points and under 2,000 training rows have 3+ copies: 8 of 331
+              card  rows_with_1plus  rows_3plus  act1_marg_1  act1_marg_2  act1_marg_3  act1_marg_4  act1_marg_6  act1_marg_8
+searingblow_u4plus             8166           0         6.32         7.14         7.23         6.43         4.24         2.82
+searingblow_u5plus             5046           0         2.74         2.99         3.13         3.16         2.77         2.09
+searingblow_u3plus            12934           0         7.42         7.20         5.33         3.06         0.51        -0.89
+            injury           101025           0        15.82        15.77         7.23         2.95        -0.80        -2.55
+            j.a.x.             6269           0         3.75         3.53         3.11         2.45         0.53        -1.11
+      ritualdagger            16916           0         1.49         1.51         1.36         1.10         0.16        -1.00
+            lockon            50271          41         6.03         4.46         2.75         1.10        -2.05        -4.49
+         discovery            14022           0         4.50         3.26         1.83         0.31        -2.40        -4.03
+act1: cards whose 6th copy still adds a positive amount: 8 of 331

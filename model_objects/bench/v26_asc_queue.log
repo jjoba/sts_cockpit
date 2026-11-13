@@ -1,0 +1,20 @@
+QUEUE waiting for data build 23:23
+QUEUE data ready 23:40
+QUEUE DONE a20 view
+QUEUE START fnn_v26_ft_mt_hp_gold_boss_asc_a0_every4_b256_ep20 23:41
+QUEUE DONE decision arrays 00:06
+QUEUE resumed, waiting for the A0 training 06:58
+QUEUE resumed, waiting for the A0 training 07:17
+QUEUE waiting for the A0 training 07:29
+QUEUE START fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40 07:51
+QUEUE DONE fnn_v26_ft_mt_hp_gold_fixrecipe_every4_b256_ep40 08:45
+QUEUE START fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40 08:45
+QUEUE DONE fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40 09:55
+QUEUE DONE rescore
+QUEUE EVAL 09:55
+QUEUE FAILED interaction_bench
+QUEUE ALL DONE 10:00
+QUEUE START fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20 10:27
+QUEUE DONE fnn_v26_ft_mt_hp_gold_boss_asc_a0_fixrecipe_every4_b256_ep20 21:01
+QUEUE EVAL 21:01
+QUEUE ALL DONE 21:07

@@ -18,6 +18,8 @@ import pandas as pd
 ROOT = os.getcwd()
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, f'{ROOT}/scripts')
+sys.path.insert(0, HERE)
+import rarity
 from name_utils import SEARING_BLOW_COLUMNS
 
 def nk(s):
@@ -45,7 +47,7 @@ TABLE = {
     },
     'Defect': {
         'attack': 'All for One, Ball Lightning, Barrage, Beam Cell, Blizzard, Bullseye, Claw, Cold Snap, Compile Driver, Core Surge, Doom and Gloom, FTL, Go for the Eyes, Hyperbeam, Melter, Meteor Strike, Rebound, Rip and Tear, Scrape, Streamline, Sunder, Sweeping Beam, Thunder Strike',
-        'skill': 'Aggregate, Amplify, Auto-Shields, Boot Sequence, Chaos, Charge Battery, Chill, Coolheaded, Consume, Darkness, Double Energy, Dualcast, Equilibrium, Fission, Force Field, Fusion, Genetic Algorithm, Glacier, Hologram, Leap, Multi-Cast, Recursion, Recycle, Reinforced Body, Reprogram, Reboot, Seek, Skim, Stack, Steam Barrier, Tempest, Turbo, White Noise, Zap',
+        'skill': 'Aggregate, Amplify, Auto-Shields, Boot Sequence, Chaos, Charge Battery, Chill, Consume, Coolheaded, Darkness, Double Energy, Dualcast, Equilibrium, Fission, Force Field, Fusion, Genetic Algorithm, Glacier, Hologram, Leap, Multi-Cast, Overclock, Reboot, Recursion, Recycle, Reinforced Body, Reprogram, Seek, Skim, Stack, Steam Barrier, Tempest, Turbo, White Noise, Zap',
         'power': 'Biased Cognition, Buffer, Capacitor, Creative AI, Defragment, Echo Form, Electrodynamics, Heatsinks, Hello World, Loop, Machine Learning, Self Repair, Static Discharge, Storm',
     },
     'Watcher': {
@@ -94,7 +96,7 @@ def main():
                     print('duplicate', name, col)
                     continue
                 seen.add(col)
-                cards.append({'name': name, 'column': col, 'owner': owner, 'type': typ, 'upgradable': col in have_up})
+                cards.append({'name': name, 'column': col, 'owner': owner, 'type': typ, 'upgradable': col in have_up, 'rarity': rarity.card_rarity(name)})
     left = [c for c in card_cols if c not in seen]
     if unmatched or left:
         print('NAMES WITH NO COLUMN:', unmatched)
@@ -104,7 +106,7 @@ def main():
     # Columns the table does not cover are old or beta card names that are still in the data. They are kept (so the model columns are all accounted for)
     # but marked legacy, and the UI neither offers nor accepts them
     for c in left:
-        cards.append({'name': c, 'column': c, 'owner': 'legacy', 'type': 'unknown', 'upgradable': c in have_up})
+        cards.append({'name': c, 'column': c, 'owner': 'legacy', 'type': 'unknown', 'upgradable': c in have_up, 'rarity': None})
     cards.sort(key = lambda c: c['name'].lower())
     json.dump(cards, open(f'{HERE}/data/cards.json', 'w'), indent = 1)
     print(len(cards), 'cards written;', len(left), 'columns without a hand-written name')
@@ -120,7 +122,7 @@ def build_relics():
     missing, extra = [k for k in keys if k not in display], [k for k in display if k not in keys]
     if missing or extra:
         raise SystemExit(f'relic names do not match the master list: missing {missing}, extra {extra}')
-    relics = sorted(({'name': display[k], 'column': k, 'owner': owner.get(k, 'shared')} for k in keys), key = lambda r: r['name'].lower())
+    relics = sorted(({'name': display[k], 'column': k, 'owner': owner.get(k, 'shared'), 'rarity': rarity.relic_rarity(display[k])} for k in keys), key = lambda r: r['name'].lower())
     json.dump(relics, open(f'{HERE}/data/relics.json', 'w'), indent = 1)
     print(len(relics), 'relics written')
 

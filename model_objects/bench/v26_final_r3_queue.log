@@ -1,0 +1,9 @@
+QUEUE START 19:06
+QUEUE pretrain epoch 1 done 19:24
+QUEUE pretrain epoch 2 done 19:38
+QUEUE pretrain epoch 3 done 19:55
+QUEUE pretrain epoch 4 done 20:13
+QUEUE DONE fnn_v26_final_ft 08:30
+QUEUE DONE fnn_v26_final_pre2 09:01
+QUEUE DONE fnn_v26_final_pre4 09:30
+QUEUE ALL DONE 09:30

@@ -6,8 +6,10 @@ STS Cockpit UI server. Serves the web app in ui/web and a small JSON API on top 
 
 Only the standard library plus the packages the cockpit already needs.
 
+    GET  /api/models    the model registry again (re-reads the model directory: finished models, new epochs of one in training)
     GET  /api/catalog   cards, relics, starting states and the model registry (with held-out metrics and the default model)
-    POST /api/predict   {model, character, states: [{floor, cards: {column: count}, relics: [column], hp, max_hp, gold}]} -> {heads, probs: [[...]]}
+    POST /api/predict   {model, character, clampCopies (default true: copies beyond the training data count for nothing), states: [{floor, cards: {column: count}, relics: [column], hp, max_hp, gold, boss: {act1, act2, act3}}]} -> {heads, probs: [[...]]}
+                        (boss is optional and only read by models with the boss input group: boss names as the game logs them, a missing one is unknown)
                         hp, max_hp and gold are used by the models that take run state (v24 and later), the others ignore them
 '''
 
@@ -37,6 +39,9 @@ CARDS, RELICS = load('cards'), load('relics')
 METRICS_FILE = json.load(open(f'{HERE}/data/metrics.json')) if os.path.exists(f'{HERE}/data/metrics.json') else {'test_set': None, 'models': {}}
 METRICS = METRICS_FILE.get('models', METRICS_FILE if 'test_set' not in METRICS_FILE else {}) # an older metrics.json is a plain {model: metrics}
 EVENTS = json.load(open(f'{HERE}/data/events.json')) if os.path.exists(f'{HERE}/data/events.json') else []
+RELIC_TIERS = json.load(open(f'{HERE}/data/relic_tiers.json')) if os.path.exists(f'{HERE}/data/relic_tiers.json') else {}
+NEOW = json.load(open(f'{HERE}/data/neow.json')) if os.path.exists(f'{HERE}/data/neow.json') else None
+LAMENT = json.load(open(f'{HERE}/data/lament.json')) if os.path.exists(f'{HERE}/data/lament.json') else None
 START_RUN = json.load(open(f'{HERE}/data/start_run_state.json')) if os.path.exists(f'{HERE}/data/start_run_state.json') else {}
 
 # Saved run states, one JSON file each, so a run can be picked up again later (gitignored)
@@ -78,6 +83,7 @@ def save_delete(sid):
 # The recipes that are results in their own right (the tables in outstanding_experiments.md). Every other model is an experiment variant (batch size, learning rate, flip
 # sampling, ...) and the model directory hides those until asked.
 FEATURED = {
+    'fnn_v26_final_pre2', 'fnn_v26_final_pre4', 'fnn_v26_final', 'fnn_v26_hardcap6_w15', 'fnn_v26_hardcap6', 'fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40',
     'fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic', 'fnn_v25_ft_mt_hp_gold_flip_synthetic', 'fnn_v25_ft_mt_flip_synthetic',
     'fnn_v24_alpha_beta_mt_hp_gold', 'fnn_v24_ft_mt_hp_gold', 'fnn_v24_ft_mt_hp', 'fnn_v24_ft_mt_gold', 'fnn_v24_ft_mt_hp_gold_noflip',
     'fnn_v22_alpha_beta_mt_cum', 'fnn_v22_beta_mt_cum', 'fnn_v22_beta_act3_mt_cum', 'fnn_v22_ft_mt_cum', 'fnn_v22_ft_st_cum', 'fnn_v22_ft_mt_cum_flip1',
@@ -98,15 +104,20 @@ def starting_states():
 
 def default_model(models):
     '''Highest version number, then best AUC, among runnable models with held-out metrics (so v22 first, then its best variant).'''
-    ok = [m for m in models if m['supported'] and m.get('metrics')]
+    ok = [m for m in models if m['supported'] and m.get('metrics') and m.get('training_epoch') is None] # a model still training is not a default
     return max(ok, key = lambda m: (m['version'], m['metrics']['auc']))['id'] if ok else None
 
-def catalog():
+def model_list():
+    ENGINE.refresh() # picks up models that finished training and new epochs of one that is training
     models = []
     for name, info in sorted(ENGINE.registry.items(), key = lambda kv: (-kv[1]['version'], kv[0])):
-        models.append({**info, 'metrics': METRICS.get(name), 'featured': name in FEATURED or info['version'] < 21})
+        models.append({**{k: v for k, v in info.items() if k not in ('path', 'stamp')}, 'metrics': METRICS.get(name), 'featured': name in FEATURED or info['version'] < 21})
+    return models
+
+def catalog():
+    models = model_list()
     return {'cards': CARDS, 'relics': RELICS, 'start': starting_states(), 'characters': engine.CHARACTERS, 'models': models,
-            'defaultModel': default_model(models), 'device': engine.DEVICE, 'heads': engine.HEADS, 'startRun': START_RUN, 'testSet': METRICS_FILE.get('test_set'), 'events': EVENTS}
+            'defaultModel': default_model(models), 'device': engine.DEVICE, 'heads': engine.HEADS, 'startRun': START_RUN, 'testSet': METRICS_FILE.get('test_set'), 'events': EVENTS, 'neow': NEOW, 'lament': LAMENT, 'relicTiers': RELIC_TIERS, 'copyCaps': engine.COPY_CAPS}
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
@@ -124,6 +135,9 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split('?')[0]
         if path == '/api/catalog':
             return self.send_json(catalog())
+        if path == '/api/models':
+            models = model_list()
+            return self.send_json({'models': models, 'defaultModel': default_model(models)})
         if path == '/api/saves':
             return self.send_json({'saves': saves_list()})
         rel = 'index.html' if path in ('/', '') else path.lstrip('/')
@@ -152,7 +166,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({'error': 'not found'}, 404)
         try:
             req = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))))
-            probs = ENGINE.predict(req['model'], req['character'], req['states'])
+            probs = ENGINE.predict(req['model'], req['character'], req['states'], req.get('clampCopies', True))
             info = ENGINE.registry[req['model']]
             self.send_json({'heads': engine.HEADS if probs.shape[1] == 5 else ['heart'], 'probs': probs.round(6).tolist(), 'valid': info['heads']})
         except (ValueError, KeyError) as e:
@@ -166,7 +180,11 @@ def main():
     for a in sys.argv[1:]:
         if a.startswith('port='):
             port = int(a[5:])
-    server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
+    try:
+        server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
+    except OSError:
+        raise SystemExit(f'Port {port} is already in use, most likely by another copy of this server: open http://127.0.0.1:{port} or stop it first. '
+                         f'To run a second copy use: python ui/server/app.py port={port + 1}')
     print(f'STS Cockpit UI on http://127.0.0.1:{port}  (models run on {engine.DEVICE})')
     try:
         server.serve_forever()
