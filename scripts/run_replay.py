@@ -271,7 +271,7 @@ def infer_unlogged(event, start_deck, card_events, relic_floors, floor_reached, 
 
     return extra, sum(over.values()) + sum(under.values())
 
-def replay_run(event, card_set, relic_set, n_floors, rng):
+def replay_run(event, card_set, relic_set, n_floors, rng, spread = False):
     '''
         Returns None if the run cannot be replayed, otherwise (rows, residual) where
         rows = list of (floor, {card: qty}, [relics]) for up to n_floors floors sampled from 1..floor_reached, cards as model columns (see expand_searing_blow)
@@ -303,7 +303,13 @@ def replay_run(event, card_set, relic_set, n_floors, rng):
     card_events = sorted(card_events + extra, key = lambda x: (x[0], x[1]))
 
     deck = Counter(start_deck)
-    sampled_floors = sorted(rng.sample(range(1, floor_reached + 1), min(n_floors, floor_reached)))
+    if spread and 1 < n_floors < floor_reached:
+        # one floor from each of n_floors consecutive slices of the run (early, middle, late), so every run covers all its acts
+        edges = [1 + (floor_reached * k) // n_floors for k in range(n_floors + 1)]
+        sampled_floors = [rng.randint(edges[k], max(edges[k], edges[k + 1] - 1)) for k in range(n_floors)]
+        sampled_floors = sorted(set(sampled_floors))
+    else:
+        sampled_floors = sorted(rng.sample(range(1, floor_reached + 1), min(n_floors, floor_reached)))
 
     rows = []
     i = 0

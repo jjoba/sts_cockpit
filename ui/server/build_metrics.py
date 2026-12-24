@@ -74,4 +74,5 @@ def main():
               open(f'{HERE}/data/metrics.json', 'w'), indent = 1)
     print('metrics for', len(out), 'models')
 
-main()
+if __name__ == "__main__":
+    main()

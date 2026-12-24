@@ -1,0 +1,61 @@
+== held-out rows of the slice: 70,233 (thin decks, lowest 15 percent per floor: 12,889) act 2 head ==
+model                all ll  all auc  all ece  thin ll  thin auc  thin ece
+additive_slice       0.4493   0.7827   0.0113   0.4575    0.7847    0.0136
+fnn_v26_final        0.4062   0.8293   0.0101   0.3830    0.8545    0.0092
+UI_ensemble          0.4061   0.8296   0.0095   0.3848    0.8529    0.0107
+
+== bug report deck: removing one copy, change of act 2 probability in points (additive base 21.7%, UI ensemble 20.9%) ==
+          card  additive_pts  add_lo  add_hi    coef  UI_ensemble_pts  fnn_v26_final_pts  mean_all_pts
+ ascendersbane         20.36   -7.64   54.61   -0.97             3.34               0.33         -1.96
+        bash_u          6.44    5.24    7.67   -0.35            -2.04             -10.74         -0.55
+    corruption         -4.46   -4.93   -3.97    0.29             4.81              -3.54          4.31
+        defend          2.78    2.44    3.14   -0.16             3.74              12.13          1.36
+      evolve_u          0.24   -0.25    0.73   -0.01            25.40              27.25         19.33
+flamebarrier_u          1.67    1.28    2.07   -0.10            25.95              31.09         19.88
+  juggernaut_u          1.18    0.54    1.83   -0.07            12.65              19.95         14.01
+  limitbreak_u         -4.17   -4.54   -3.79    0.27            21.70              28.73         18.69
+    secondwind         -1.85   -2.34   -1.34    0.11            15.73              16.46         10.48
+        strike          2.51    2.33    2.70   -0.14            -9.33             -19.92         -6.45
+      strike_u          2.51    2.33    2.70   -0.14            -9.82             -20.99         -6.89
+
+== card effects on thin rows of the slice: mean removal effect on the act 2 head, additive vs networks (cards in 300+ thin rows) ==
+cards: 40; sign agreement additive vs UI ensemble 0.75; corr 0.70; mean |effect| additive 2.31 pts, UI ensemble 3.54 pts, fnn_v26_final 3.80 pts
+         card  rows  additive  fnn_v26_final  UI_ensemble  sign_agree
+ascendersbane  4000     16.17          -1.58         0.32        True
+         bash  3826      5.27           1.69         1.82        True
+       defend  3662      2.27           3.81         3.80        True
+       evolve   463      0.21          -4.07        -3.81       False
+ flamebarrier   377      1.45          -1.16        -0.74       False
+   limitbreak   518     -3.91          -7.69        -7.37        True
+   secondwind   368     -1.87          -6.80        -6.44        True
+       strike  3450      2.03           3.25         3.30        True
+
+== deck size within floor: data vs removal effect of a non basic card (act 2 head, points) ==
+ deck size quintile (0 = thinnest)  mean deck size  data act2 win rate  additive removal pts  UI ensemble removal pts
+                                 0          15.052               0.249                 0.143                   -2.538
+                                 1          17.997               0.236                 0.263                   -2.244
+                                 2          19.732               0.243                 0.097                   -2.222
+                                 3          21.408               0.231                 0.153                   -1.865
+                                 4          24.093               0.230                -0.022                   -1.552
+
+== empirical (real rows, slice test + train sample): MH odds ratio for holding the card, strata floor x deck size band of 3 ==
+        card  rows with  act2 win with  win without  MH log OR      lo      hi
+flamebarrier      65198          0.257        0.234     -0.011  -0.032   0.010
+  juggernaut      27012          0.211        0.241     -0.175  -0.206  -0.143
+      evolve      49434          0.258        0.235      0.033   0.010   0.056
+  limitbreak      51060          0.265        0.234      0.161   0.138   0.183
+  corruption      30970          0.313        0.231      0.384   0.358   0.411
+  secondwind      34487          0.302        0.231      0.258   0.232   0.284
+        bash     345934          0.236        0.330     -0.280  -0.331  -0.228
+     inflame      93831          0.259        0.231      0.077   0.059   0.095
+   demonform      60080          0.262        0.233      0.196   0.175   0.217
+  feelnopain      55025          0.290        0.229      0.205   0.183   0.226
+
+Strike count (all, stratified the same way, win rate by number of Strikes held):
+  0 Strikes:  31,389 rows, act 2 win 0.330, mean deck size 19.2, mean floor 24.3
+  1 Strikes:  15,089 rows, act 2 win 0.295, mean deck size 17.8, mean floor 24.5
+  2 Strikes:  34,138 rows, act 2 win 0.272, mean deck size 18.2, mean floor 24.0
+  3 Strikes:  62,698 rows, act 2 win 0.256, mean deck size 18.8, mean floor 23.4
+  4 Strikes:  92,730 rows, act 2 win 0.225, mean deck size 19.7, mean floor 22.4
+  5 Strikes: 117,519 rows, act 2 win 0.198, mean deck size 20.9, mean floor 22.0
+  6 Strikes:       2 rows, act 2 win 0.000, mean deck size 21.5, mean floor 29.0

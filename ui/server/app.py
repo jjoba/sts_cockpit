@@ -83,6 +83,7 @@ def save_delete(sid):
 # The recipes that are results in their own right (the tables in outstanding_experiments.md). Every other model is an experiment variant (batch size, learning rate, flip
 # sampling, ...) and the model directory hides those until asked.
 FEATURED = {
+    engine.ENSEMBLE_ID,
     'fnn_v26_final_pre2', 'fnn_v26_final_pre4', 'fnn_v26_final', 'fnn_v26_hardcap6_w15', 'fnn_v26_hardcap6', 'fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40',
     'fnn_v25_alpha_beta_mt_hp_gold_flip_synthetic', 'fnn_v25_ft_mt_hp_gold_flip_synthetic', 'fnn_v25_ft_mt_flip_synthetic',
     'fnn_v24_alpha_beta_mt_hp_gold', 'fnn_v24_ft_mt_hp_gold', 'fnn_v24_ft_mt_hp', 'fnn_v24_ft_mt_gold', 'fnn_v24_ft_mt_hp_gold_noflip',
@@ -104,13 +105,13 @@ def starting_states():
 
 def default_model(models):
     '''Highest version number, then best AUC, among runnable models with held-out metrics (so v22 first, then its best variant).'''
-    ok = [m for m in models if m['supported'] and m.get('metrics') and m.get('training_epoch') is None] # a model still training is not a default
+    ok = [m for m in models if m['supported'] and m.get('metrics') and m.get('training_epoch') is None and not m.get('ensemble')] # a model still training is not a default, and the averaging option is chosen on purpose
     return max(ok, key = lambda m: (m['version'], m['metrics']['auc']))['id'] if ok else None
 
 def model_list():
     ENGINE.refresh() # picks up models that finished training and new epochs of one that is training
     models = []
-    for name, info in sorted(ENGINE.registry.items(), key = lambda kv: (-kv[1]['version'], kv[0])):
+    for name, info in sorted(ENGINE.registry.items(), key = lambda kv: (-kv[1]['version'], kv[0] != engine.ENSEMBLE_ID, kv[0])):
         models.append({**{k: v for k, v in info.items() if k not in ('path', 'stamp')}, 'metrics': METRICS.get(name), 'featured': name in FEATURED or info['version'] < 21})
     return models
 
@@ -166,9 +167,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({'error': 'not found'}, 404)
         try:
             req = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))))
-            probs = ENGINE.predict(req['model'], req['character'], req['states'], req.get('clampCopies', True))
+            if req['model'] == engine.ENSEMBLE_ID: # the average, plus each member's own numbers (members x states x heads) so the page can flag a disagreement
+                members = ENGINE.predict_members(req['character'], req['states'], req.get('clampCopies', True))
+                probs = members.mean(axis = 0)
+                extra = {'members': members.round(5).tolist()}
+            else:
+                probs, extra = ENGINE.predict(req['model'], req['character'], req['states'], req.get('clampCopies', True)), {}
             info = ENGINE.registry[req['model']]
-            self.send_json({'heads': engine.HEADS if probs.shape[1] == 5 else ['heart'], 'probs': probs.round(6).tolist(), 'valid': info['heads']})
+            self.send_json({'heads': engine.HEADS if probs.shape[1] == 5 else ['heart'], 'probs': probs.round(6).tolist(), 'valid': info['heads'], **extra})
         except (ValueError, KeyError) as e:
             self.send_json({'error': str(e)}, 400)
         except Exception as e:

@@ -1,0 +1,147 @@
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 173,685 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+Training on destination: finetuning
+finetuning epoch 1/10
+-------------------------------
+  batch 20000/276866, running loss 0.29481, heart 0.07714
+  batch 40000/276866, running loss 0.29315, heart 0.07651
+  batch 60000/276866, running loss 0.29237, heart 0.07638
+  batch 80000/276866, running loss 0.29197, heart 0.07640
+  batch 100000/276866, running loss 0.29166, heart 0.07638
+  batch 120000/276866, running loss 0.29142, heart 0.07628
+  batch 140000/276866, running loss 0.29124, heart 0.07624
+  batch 160000/276866, running loss 0.29106, heart 0.07617
+  batch 180000/276866, running loss 0.29093, heart 0.07607
+  batch 200000/276866, running loss 0.29083, heart 0.07604
+  batch 220000/276866, running loss 0.29076, heart 0.07604
+  batch 240000/276866, running loss 0.29071, heart 0.07603
+  batch 260000/276866, running loss 0.29061, heart 0.07600
+  train loss 0.07602 | finetuning test: log_loss 0.14023, auc 0.8810, avg_precision 0.4887, ece 0.00887 | 81.6 min
+Stopped after 1 epochs (stop_epoch), resume with resume_epoch=1
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 173,685 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+Resumed from epoch 1 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 2/10
+-------------------------------
+  batch 20000/276789, running loss 0.28946, heart 0.07598
+  batch 40000/276789, running loss 0.29016, heart 0.07635
+  batch 60000/276789, running loss 0.28994, heart 0.07595
+  batch 80000/276789, running loss 0.28966, heart 0.07592
+  batch 100000/276789, running loss 0.28965, heart 0.07587
+  batch 120000/276789, running loss 0.28960, heart 0.07578
+  batch 140000/276789, running loss 0.28962, heart 0.07579
+  batch 160000/276789, running loss 0.28949, heart 0.07571
+  batch 180000/276789, running loss 0.28942, heart 0.07560
+  batch 200000/276789, running loss 0.28945, heart 0.07564
+  batch 220000/276789, running loss 0.28948, heart 0.07568
+  batch 240000/276789, running loss 0.28944, heart 0.07566
+  batch 260000/276789, running loss 0.28939, heart 0.07561
+  train loss 0.07562 | finetuning test: log_loss 0.13905, auc 0.8819, avg_precision 0.4930, ece 0.00632 | 113.4 min
+Stopped after 2 epochs (stop_epoch), resume with resume_epoch=2
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 173,685 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+Resumed from epoch 2 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 3/10
+-------------------------------
+  batch 20000/276746, running loss 0.28932, heart 0.07557
+  batch 40000/276746, running loss 0.28911, heart 0.07551
+  batch 60000/276746, running loss 0.28896, heart 0.07538
+  batch 80000/276746, running loss 0.28889, heart 0.07540
+  batch 100000/276746, running loss 0.28869, heart 0.07529
+  batch 120000/276746, running loss 0.28870, heart 0.07524
+  batch 140000/276746, running loss 0.28867, heart 0.07519
+  batch 160000/276746, running loss 0.28867, heart 0.07519
+  batch 180000/276746, running loss 0.28859, heart 0.07521
+  batch 200000/276746, running loss 0.28858, heart 0.07525
+  batch 220000/276746, running loss 0.28852, heart 0.07519
+  batch 240000/276746, running loss 0.28851, heart 0.07520
+  batch 260000/276746, running loss 0.28846, heart 0.07516
+  train loss 0.07514 | finetuning test: log_loss 0.13584, auc 0.8886, avg_precision 0.5071, ece 0.00320 | 81.1 min
+Stopped after 3 epochs (stop_epoch), resume with resume_epoch=3
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 173,685 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+Resumed from epoch 3 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 4/10
+-------------------------------
+  batch 20000/276795, running loss 0.28794, heart 0.07481
+  batch 40000/276795, running loss 0.28760, heart 0.07484
+  batch 60000/276795, running loss 0.28774, heart 0.07491
+  batch 80000/276795, running loss 0.28780, heart 0.07488
+  batch 100000/276795, running loss 0.28774, heart 0.07489
+  batch 120000/276795, running loss 0.28765, heart 0.07480
+  batch 140000/276795, running loss 0.28755, heart 0.07470
+  batch 160000/276795, running loss 0.28737, heart 0.07462
+  batch 180000/276795, running loss 0.28728, heart 0.07453
+  batch 200000/276795, running loss 0.28713, heart 0.07444
+  batch 220000/276795, running loss 0.28704, heart 0.07438
+  batch 240000/276795, running loss 0.28695, heart 0.07430
+  batch 260000/276795, running loss 0.28686, heart 0.07426
+  train loss 0.07426 | finetuning test: log_loss 0.13774, auc 0.8878, avg_precision 0.4990, ece 0.00686 | 81.1 min
+Stopped after 4 epochs (stop_epoch), resume with resume_epoch=4
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 173,685 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+Resumed from epoch 4 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 5/10
+-------------------------------
+  batch 20000/276785, running loss 0.28579, heart 0.07406
+  batch 40000/276785, running loss 0.28590, heart 0.07403
+  batch 60000/276785, running loss 0.28569, heart 0.07391
+  batch 80000/276785, running loss 0.28564, heart 0.07376
+  batch 100000/276785, running loss 0.28561, heart 0.07378
+  batch 120000/276785, running loss 0.28547, heart 0.07369
+  batch 140000/276785, running loss 0.28544, heart 0.07373
+  batch 160000/276785, running loss 0.28543, heart 0.07378
+  batch 180000/276785, running loss 0.28539, heart 0.07376
+  batch 200000/276785, running loss 0.28529, heart 0.07368
+  batch 220000/276785, running loss 0.28521, heart 0.07360
+  batch 240000/276785, running loss 0.28509, heart 0.07354
+  batch 260000/276785, running loss 0.28504, heart 0.07355
+  train loss 0.07352 | finetuning test: log_loss 0.13669, auc 0.8894, avg_precision 0.5179, ece 0.01093 | 81.1 min
+Stopped after 5 epochs (stop_epoch), resume with resume_epoch=5
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 173,685 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+Resumed from epoch 5 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 6/10
+-------------------------------
+  batch 20000/276810, running loss 0.28393, heart 0.07368
+  batch 40000/276810, running loss 0.28353, heart 0.07313
+  batch 60000/276810, running loss 0.28371, heart 0.07323
+  batch 80000/276810, running loss 0.28359, heart 0.07312
+  batch 100000/276810, running loss 0.28348, heart 0.07317
+  batch 120000/276810, running loss 0.28335, heart 0.07305
+  batch 140000/276810, running loss 0.28318, heart 0.07289
+  batch 160000/276810, running loss 0.28314, heart 0.07287
+  batch 180000/276810, running loss 0.28306, heart 0.07285
+  batch 200000/276810, running loss 0.28295, heart 0.07275
+  batch 220000/276810, running loss 0.28283, heart 0.07267
+  batch 240000/276810, running loss 0.28272, heart 0.07256
+  batch 260000/276810, running loss 0.28262, heart 0.07254

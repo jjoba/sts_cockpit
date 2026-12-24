@@ -58,8 +58,19 @@ DESTINATIONS = os.environ.get('DESTINATIONS', 'finetuning,pre_training_beta,pre_
 # and they contribute LOWER_ASC_FLOORS rows each (the A20 runs keep 5) to keep the file at a size that can be trained on
 FINETUNE_MIN_ASCENSION = int(os.environ.get('FINETUNE_MIN_ASCENSION', 20))
 LOWER_ASC_FLOORS = int(os.environ.get('LOWER_ASC_FLOORS', 1))
+# LOWER_ASC_POOL=1 (v27b data, with ALL_FLOORS_A20=1): the LOWER_ASC_FLOORS rows of a run below A20 (spread over the run: one floor from each slice, LOWER_ASC_SPREAD=1) are flagged in the
+# pool file like the A20 rows, so the training loop draws a fresh sample of them every epoch (epoch_floor_rate) instead of repeating the same single floor of 12.7M runs every epoch
+LOWER_ASC_POOL = os.environ.get('LOWER_ASC_POOL', '0') == '1'
+LOWER_ASC_SPREAD = os.environ.get('LOWER_ASC_SPREAD', '0') == '1'
 
 FLOORS_PER_RUN = {'finetuning': 5, 'pre_training_beta': 1, 'pre_training_alpha': 1}
+
+# ALL_FLOORS_A20=1 (v27 data): finetuning runs at A20 write EVERY floor of the run (about 21 rows per run instead of 5) and flag their rows in a side file (train.pool / test.pool,
+# one byte per row, 1 = row of an all floor run). The training loop then draws a fresh uniform sample of those rows every epoch (train_model.py epoch_floor_rate, e.g. 0.25, which is
+# about floor_reached / 4 floors per run) so every floor of long runs is seen over the epochs and every row has the same weight. Runs below A20 keep LOWER_ASC_FLOORS rows (flag 0,
+# always used). The test split holds every floor of its runs, so held out metrics are over live states (floors weighted by how many runs reach them, not by 5 per run).
+ALL_FLOORS_A20 = os.environ.get('ALL_FLOORS_A20', '0') == '1'
+ALL_FLOORS = 127 # more floors than any run has: replay_run takes min(n_floors, floor_reached)
 
 # Runs whose replayed final deck differs from the logged final deck by more than this many cards are dropped
 # replay_stats.csv has the residual distribution to help tune this
@@ -130,20 +141,38 @@ def combine_and_clean(d, s, combine = True):
   temp_dir = f'{data_dir}/{TRAINING_DIR}/{d}/{s}'
   file_list = [f'{temp_dir}/{file_name}' for file_name in os.listdir(temp_dir)]
   output_file = f'{temp_dir}/{s}.bin'
+  pool_output = f'{temp_dir}/{s}.pool'
+
+  if combine is False:
+    # Cleanup of a destination folder before a build: every file goes, the old s.bin and s.pool included
+    for file_name in file_list:
+      os.remove(file_name)
+    return 0
 
   for file_name in file_list:
+    if file_name in (output_file, pool_output) or file_name.endswith('.pool'):
+      # a .pool side file is appended (or deleted) together with its .bin chunk below, so row i of s.pool is row i of s.bin
+      continue
 
     if combine is True:
       # Per file outputs are raw int8 rows N_TRAIN_COLS wide with no header, so a file that isn't a whole number of rows is bad
-      if os.path.getsize(file_name) % N_TRAIN_COLS == 0:
+      pool_file = file_name[:-4] + '.pool'
+      if os.path.getsize(file_name) % N_TRAIN_COLS == 0 and (not os.path.exists(pool_file) or os.path.getsize(pool_file) == os.path.getsize(file_name) // N_TRAIN_COLS):
         with open(file_name, 'rb') as fin, open(output_file, 'ab') as fout:
           shutil.copyfileobj(fin, fout, 64 * 1024 * 1024)
+        if os.path.exists(pool_file):
+          with open(pool_file, 'rb') as fin, open(pool_output, 'ab') as fout:
+            shutil.copyfileobj(fin, fout, 64 * 1024 * 1024)
 
       else:
         shutil.move(file_name, f'{os.getcwd()}/data/processing_failures/incorrect_columns_{d}_{int(time())}.bin')
+        if os.path.exists(pool_file):
+          os.remove(pool_file)
         continue
 
     os.remove(file_name)
+    if os.path.exists(file_name[:-4] + '.pool'):
+      os.remove(file_name[:-4] + '.pool')
 
   return 0
 
@@ -214,7 +243,13 @@ def process_runs(gzip_file, data_dir, master_card_list, master_relic_list):
     n_floors = FLOORS_PER_RUN[destination]
     if destination == 'finetuning' and current_run['event']['ascension_level'] < 20:
       n_floors = LOWER_ASC_FLOORS
-    replay = replay_run(current_run['event'], card_set, relic_set, n_floors, rng)
+    pooled = int(ALL_FLOORS_A20 and destination == 'finetuning' and current_run['event']['ascension_level'] >= 20)
+    if pooled:
+      n_floors = ALL_FLOORS
+    lower = destination == 'finetuning' and current_run['event']['ascension_level'] < 20
+    if lower and LOWER_ASC_POOL and ALL_FLOORS_A20:
+      pooled = 1
+    replay = replay_run(current_run['event'], card_set, relic_set, n_floors, rng, spread = LOWER_ASC_SPREAD and lower)
 
     if replay is None:
       stats[f'{destination}_dropped_not_replayable'] += 1
@@ -241,6 +276,7 @@ def process_runs(gzip_file, data_dir, master_card_list, master_relic_list):
       modeling_data.update(dict(zip(LABEL_COLS, run_labels(current_run['event'], floor))))
       modeling_data['destination'] = destination
       modeling_data['id'] = current_run['event']['play_id']
+      modeling_data['pool'] = pooled
 
       model_data_storage.append(modeling_data)
 
@@ -257,6 +293,7 @@ def process_runs(gzip_file, data_dir, master_card_list, master_relic_list):
 
   # Add on remaining needed columns
   dummy_row['id'] = 'dummy_row'
+  dummy_row['pool'] = 0
   dummy_row['character'] = 'unknown' # Setting to unknown to ensure every file has it
   dummy_row.update({label: 1 for label in LABEL_COLS})
   dummy_row['floor'] = 0
@@ -302,15 +339,15 @@ def process_runs(gzip_file, data_dir, master_card_list, master_relic_list):
 
   # Explicit column order so every file matches starting_decks.csv and the model input
   item_cols = [RENAMES.get(c, c) for c in list(card_dict) + list(relic_dict)]
-  model_data_storage = model_data_storage[item_cols + ['floor'] + character_cols + EXTRA_COLS + ['id', 'destination'] + LABEL_COLS]
+  model_data_storage = model_data_storage[item_cols + ['floor'] + character_cols + EXTRA_COLS + ['id', 'destination', 'pool'] + LABEL_COLS]
 
   # Double checks we have the correct number of columns -- this error tends to occur with pre train alpha
   # As of now I can't figure out why this occurs, but only seems to happen with a large minority of files
   # Root cause is NOT incorrect character names or victory column issues
   # Until then issue is handled by writing out file as a processing error and NOT write out
   
-  # destination and id are still attached at this point
-  if model_data_storage.shape[1] != N_TRAIN_COLS + 2:
+  # destination, id and pool are still attached at this point
+  if model_data_storage.shape[1] != N_TRAIN_COLS + 3:
     failure_path = f'{os.getcwd()}/data/processing_failures/incorrect_col_count_failure_{int(time())}.csv'
     model_data_storage.to_csv(failure_path, index = False, )
     return stats
@@ -343,11 +380,17 @@ def process_runs(gzip_file, data_dir, master_card_list, master_relic_list):
     test_set = set(test_ids)
     train_ids = [run_id for run_id in run_ids if run_id not in test_set]
 
-    train = temp_data[temp_data['id'].isin(train_ids)].drop('id', axis = 1).astype('int8')
-    test = temp_data[temp_data['id'].isin(test_ids)].drop('id', axis = 1).astype('int8')
+    train = temp_data[temp_data['id'].isin(train_ids)]
+    test = temp_data[temp_data['id'].isin(test_ids)]
+    train_pool, test_pool = train['pool'].to_numpy().astype('int8'), test['pool'].to_numpy().astype('int8')
+    train = train.drop(['id', 'pool'], axis = 1).astype('int8')
+    test = test.drop(['id', 'pool'], axis = 1).astype('int8')
 
     train.to_numpy().tofile(f'{data_dir}/{TRAINING_DIR}/{u_d}/train/{time_stamp}.bin')
     test.to_numpy().tofile(f'{data_dir}/{TRAINING_DIR}/{u_d}/test/{time_stamp}.bin')
+    if ALL_FLOORS_A20:
+      train_pool.tofile(f'{data_dir}/{TRAINING_DIR}/{u_d}/train/{time_stamp}.pool')
+      test_pool.tofile(f'{data_dir}/{TRAINING_DIR}/{u_d}/test/{time_stamp}.pool')
 
   return stats
 

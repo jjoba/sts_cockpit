@@ -1,0 +1,32 @@
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Initialised from model_objects/dev/fnn_v27b_stpre4_alpha_2/pre_training_alpha_epoch_0.pth
+Model has 175,605 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+Training on destination: pre_training_alpha
+pre_training_alpha epoch 1/1
+-------------------------------
+  batch 20000/225000, running loss 0.22662, heart 0.03119
+  batch 40000/225000, running loss 0.22617, heart 0.03139
+  batch 60000/225000, running loss 0.22619, heart 0.03151
+  batch 80000/225000, running loss 0.22635, heart 0.03146
+  batch 100000/225000, running loss 0.22644, heart 0.03147
+  batch 120000/225000, running loss 0.22637, heart 0.03153
+  batch 140000/225000, running loss 0.22639, heart 0.03153
+  batch 160000/225000, running loss 0.22635, heart 0.03150
+  batch 180000/225000, running loss 0.22635, heart 0.03154
+  batch 200000/225000, running loss 0.22635, heart 0.03152
+  batch 220000/225000, running loss 0.22637, heart 0.03154
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.03151 | finetuning test: log_loss 0.15769, auc 0.8719, avg_precision 0.4562, ece 0.02081 | 99.1 min
+Best pre_training_alpha epoch was 0 by log_loss
+ epoch  ft_log_loss  ft_auc  ft_avg_precision  ft_lift_top_decile   ft_ece
+     0      0.15769 0.87193          0.456157             6.34609 0.020814

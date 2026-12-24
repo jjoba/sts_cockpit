@@ -1,0 +1,127 @@
+== metrics per stratum (Heart head, and the act head of the next boss), threshold 0.5 ==
+ stratum                               group  head  rows  log_loss    auc    ece  brier  precision  recall     f1  avg_precision
+ control fnn_v27b_ctrl_hp_gold_boss_asc_ep10 heart 30000    0.1272 0.9111 0.0026 0.0342     0.7030  0.3321 0.4511         0.5368
+ control fnn_v27b_ctrl_hp_gold_boss_asc_ep10   act 30000    0.5536 0.7842 0.0076 0.1882     0.7191  0.6353 0.6746         0.7767
+ control              fnn_v27_fm32_adam_ep10 heart 30000    0.1308 0.9034 0.0051 0.0348     0.7015  0.3166 0.4363         0.5298
+ control              fnn_v27_fm32_adam_ep10   act 30000    0.5608 0.7787 0.0093 0.1907     0.7138  0.6337 0.6714         0.7695
+ control   fnn_v27b_ds_hp_gold_boss_asc_ep10 heart 30000    0.1269 0.9124 0.0029 0.0342     0.7086  0.3321 0.4522         0.5425
+ control   fnn_v27b_ds_hp_gold_boss_asc_ep10   act 30000    0.5507 0.7866 0.0070 0.1871     0.7155  0.6492 0.6807         0.7803
+ control   fnn_v27b_st_hp_gold_boss_asc_ep10 heart 30000    0.1258 0.9127 0.0021 0.0338     0.7119  0.3420 0.4621         0.5506
+ control   fnn_v27b_st_hp_gold_boss_asc_ep10   act 30000    0.5469 0.7901 0.0069 0.1856     0.7207  0.6508 0.6840         0.7846
+ control                  fnn_v26_final_pre2 heart 30000    0.1336 0.9087 0.0148 0.0346     0.7362  0.3153 0.4415         0.5398
+ control                  fnn_v26_final_pre2   act 30000    0.5996 0.7853 0.1261 0.2061     0.8167  0.4375 0.5698         0.7797
+ control                       fnn_v26_final heart 30000    0.1342 0.9078 0.0147 0.0346     0.7313  0.3091 0.4346         0.5384
+ control                       fnn_v26_final   act 30000    0.5995 0.7848 0.1250 0.2061     0.8126  0.4414 0.5720         0.7794
+ control                         UI_ensemble heart 30000    0.1336 0.9085 0.0154 0.0346     0.7462  0.3085 0.4365         0.5393
+ control                         UI_ensemble   act 30000    0.6004 0.7846 0.1273 0.2066     0.8171  0.4357 0.5683         0.7790
+ control                            mean_all heart 30000    0.1270 0.9127 0.0088 0.0340     0.7403  0.3203 0.4471         0.5475
+ control                            mean_all   act 30000    0.5588 0.7896 0.0642 0.1908     0.7778  0.5209 0.6240         0.7830
+    thin fnn_v27b_ctrl_hp_gold_boss_asc_ep10 heart 30000    0.1523 0.9221 0.0033 0.0421     0.7470  0.4687 0.5760         0.6575
+    thin fnn_v27b_ctrl_hp_gold_boss_asc_ep10   act 30000    0.5233 0.8097 0.0054 0.1767     0.7386  0.6660 0.7004         0.8121
+    thin              fnn_v27_fm32_adam_ep10 heart 30000    0.1580 0.9129 0.0092 0.0431     0.7713  0.4183 0.5424         0.6466
+    thin              fnn_v27_fm32_adam_ep10   act 30000    0.5507 0.7870 0.0075 0.1868     0.7277  0.6375 0.6796         0.7855
+    thin   fnn_v27b_ds_hp_gold_boss_asc_ep10 heart 30000    0.1517 0.9236 0.0042 0.0419     0.7580  0.4589 0.5717         0.6581
+    thin   fnn_v27b_ds_hp_gold_boss_asc_ep10   act 30000    0.5243 0.8095 0.0057 0.1768     0.7386  0.6707 0.7030         0.8118
+    thin   fnn_v27b_st_hp_gold_boss_asc_ep10 heart 30000    0.1499 0.9248 0.0037 0.0414     0.7535  0.4763 0.5837         0.6683
+    thin   fnn_v27b_st_hp_gold_boss_asc_ep10   act 30000    0.5197 0.8133 0.0042 0.1751     0.7422  0.6729 0.7059         0.8149
+    thin                  fnn_v26_final_pre2 heart 30000    0.1615 0.9225 0.0221 0.0426     0.7803  0.4225 0.5482         0.6649
+    thin                  fnn_v26_final_pre2   act 30000    0.5591 0.8114 0.1105 0.1905     0.8378  0.4869 0.6159         0.8144
+    thin                       fnn_v26_final heart 30000    0.1621 0.9210 0.0221 0.0426     0.7836  0.4276 0.5533         0.6653
+    thin                       fnn_v26_final   act 30000    0.5595 0.8109 0.1096 0.1904     0.8375  0.4913 0.6193         0.8140
+    thin                         UI_ensemble heart 30000    0.1609 0.9222 0.0223 0.0426     0.7968  0.4166 0.5471         0.6658
+    thin                         UI_ensemble   act 30000    0.5596 0.8107 0.1111 0.1907     0.8393  0.4870 0.6164         0.8140
+    thin                            mean_all heart 30000    0.1518 0.9248 0.0137 0.0417     0.7900  0.4395 0.5647         0.6710
+    thin                            mean_all   act 30000    0.5276 0.8140 0.0551 0.1784     0.8006  0.5666 0.6636         0.8163
+atypical fnn_v27b_ctrl_hp_gold_boss_asc_ep10 heart 30000    0.1530 0.9223 0.0018 0.0438     0.6694  0.3772 0.4825         0.5719
+atypical fnn_v27b_ctrl_hp_gold_boss_asc_ep10   act 30000    0.5067 0.8284 0.0127 0.1693     0.7577  0.7308 0.7440         0.8351
+atypical              fnn_v27_fm32_adam_ep10 heart 30000    0.1599 0.9128 0.0063 0.0452     0.7001  0.3332 0.4515         0.5590
+atypical              fnn_v27_fm32_adam_ep10   act 30000    0.5155 0.8246 0.0199 0.1714     0.7522  0.7444 0.7483         0.8311
+atypical   fnn_v27b_ds_hp_gold_boss_asc_ep10 heart 30000    0.1509 0.9250 0.0035 0.0433     0.6815  0.3947 0.4999         0.5927
+atypical   fnn_v27b_ds_hp_gold_boss_asc_ep10   act 30000    0.5025 0.8309 0.0061 0.1678     0.7491  0.7544 0.7517         0.8385
+atypical   fnn_v27b_st_hp_gold_boss_asc_ep10 heart 30000    0.1491 0.9254 0.0034 0.0424     0.6977  0.4130 0.5189         0.6041
+atypical   fnn_v27b_st_hp_gold_boss_asc_ep10   act 30000    0.4972 0.8344 0.0098 0.1662     0.7503  0.7548 0.7525         0.8426
+atypical                  fnn_v26_final_pre2 heart 30000    0.1570 0.9232 0.0152 0.0439     0.7181  0.3483 0.4691         0.5846
+atypical                  fnn_v26_final_pre2   act 30000    0.5350 0.8332 0.1053 0.1804     0.8295  0.5809 0.6833         0.8415
+atypical                       fnn_v26_final heart 30000    0.1572 0.9227 0.0144 0.0439     0.7082  0.3575 0.4751         0.5823
+atypical                       fnn_v26_final   act 30000    0.5345 0.8326 0.1027 0.1802     0.8262  0.5828 0.6835         0.8402
+atypical                         UI_ensemble heart 30000    0.1551 0.9253 0.0157 0.0438     0.7223  0.3378 0.4603         0.5863
+atypical                         UI_ensemble   act 30000    0.5348 0.8333 0.1070 0.1807     0.8322  0.5758 0.6806         0.8410
+atypical                            mean_all heart 30000    0.1493 0.9279 0.0086 0.0428     0.7127  0.3575 0.4762         0.5968
+atypical                            mean_all   act 30000    0.5046 0.8365 0.0562 0.1690     0.7994  0.6661 0.7267         0.8437
+
+all 33 models, spread of the Heart log loss / ECE per stratum (min, median, max):
+  control   log_loss 0.1258 0.1322 0.1373   ece 0.0021 0.0098 0.0171   auc 0.9034 0.9087 0.9127
+  thin      log_loss 0.1499 0.1594 0.1662   ece 0.0033 0.0145 0.0238   auc 0.9129 0.9221 0.9248
+  atypical  log_loss 0.1491 0.1571 0.1611   ece 0.0018 0.0103 0.0174   auc 0.9128 0.9226 0.9254
+
+== removal effects on the act head (points of probability), valid slots only ==
+stratum    group                  median|d|  p90|d| share>10pts share>5pts   (UI_ensemble and mean_all are the mean prob of their members)
+control    UI_ensemble                 2.58    9.14      0.0829     0.2657
+control    mean_all                    2.54    8.95      0.0800     0.2590
+control    fnn_v26_final               2.48    9.70      0.0949     0.2729
+control    fnn_v26_final_pre2          2.50    9.62      0.0930     0.2696
+control    fnn_v27b_ctrl_hp_gold_boss_asc_ep10      2.59    9.47      0.0898     0.2718
+control    fnn_v27_fm32_adam_ep10      2.82   10.25      0.1051     0.2965
+control    fnn_v27b_ds_hp_gold_boss_asc_ep10      2.81   10.15      0.1032     0.2950
+control    fnn_v27b_st_hp_gold_boss_asc_ep10      2.62   10.00      0.1001     0.2943
+control    sd across 33 models         1.61    4.04
+thin       UI_ensemble                 2.95   11.15      0.1214     0.3292
+thin       mean_all                    2.89   10.98      0.1166     0.3125
+thin       fnn_v26_final               2.85   11.83      0.1319     0.3227
+thin       fnn_v26_final_pre2          2.80   11.92      0.1338     0.3237
+thin       fnn_v27b_ctrl_hp_gold_boss_asc_ep10      2.90   11.91      0.1320     0.3235
+thin       fnn_v27_fm32_adam_ep10      2.90   10.84      0.1153     0.3027
+thin       fnn_v27b_ds_hp_gold_boss_asc_ep10      3.28   12.09      0.1395     0.3518
+thin       fnn_v27b_st_hp_gold_boss_asc_ep10      3.03   12.36      0.1402     0.3433
+thin       sd across 33 models         1.88    4.63
+atypical   UI_ensemble                 2.04    7.88      0.0598     0.2127
+atypical   mean_all                    2.03    7.53      0.0546     0.1999
+atypical   fnn_v26_final               2.08    8.52      0.0714     0.2275
+atypical   fnn_v26_final_pre2          2.07    8.48      0.0715     0.2256
+atypical   fnn_v27b_ctrl_hp_gold_boss_asc_ep10      2.11    7.79      0.0581     0.2131
+atypical   fnn_v27_fm32_adam_ep10      2.41    9.37      0.0880     0.2651
+atypical   fnn_v27b_ds_hp_gold_boss_asc_ep10      2.16    7.96      0.0631     0.2197
+atypical   fnn_v27b_st_hp_gold_boss_asc_ep10      2.06    8.25      0.0676     0.2216
+atypical   sd across 33 models         1.47    3.51
+
+== rule violations (share of (row, target copy) pairs breaking the rule, tolerance 0.25 logits on the act head; models x rules) ==
+                             UI_ensemble  mean_all  fnn_v26_final  fnn_v27b_ctrl_hp_gold_boss_asc_ep10  fnn_v27_fm32_adam_ep10  fnn_v27b_ds_hp_gold_boss_asc_ep10  fnn_v27b_st_hp_gold_boss_asc_ep10  members_min  members_median  members_max
+rule                                                                                                                                                                                                                                          
+accuracy_no_shivs                 0.0631    0.0473         0.0591                               0.0778                  0.0640                             0.1163                             0.0404       0.0404          0.0621       0.1675
+catalyst_no_poison                0.3213    0.2998         0.3252                               0.3633                  0.2930                             0.4287                             0.2910       0.2822          0.3237       0.4287
+corruption_block_skills           0.0047    0.0009         0.0085                               0.0026                  0.0111                             0.0030                             0.0047       0.0021          0.0056       0.0111
+curse_removal                     0.1041    0.0849         0.0995                               0.0776                  0.0621                             0.0356                             0.0721       0.0356          0.0941       0.1114
+evolve_no_status                  0.2944    0.2874         0.3144                               0.2854                  0.3114                             0.3234                             0.2964       0.2754          0.3019       0.3234
+juggernaut_corruption_block       0.1834    0.1903         0.2140                               0.2633                  0.3008                             0.2170                             0.1992       0.1864          0.2155       0.3008
+limitbreak_no_strength            0.2945    0.2787         0.3152                               0.3350                  0.3202                             0.3765                             0.2490       0.2490          0.3073       0.3765
+limitbreak_with_strength          0.0173    0.0125         0.0278                               0.0115                  0.0086                             0.0067                             0.0240       0.0067          0.0197       0.0317
+pairs per rule: accuracy_no_shivs=1015, catalyst_no_poison=1024, corruption_block_skills=2342, curse_removal=1095, evolve_no_status=1002, juggernaut_corruption_block=1014, limitbreak_no_strength=1012, limitbreak_with_strength=1042
+
+== rules against the data: median effect of holding the card (logits), model minus data (bias), and share of pairs beyond 0.50 logits ==
+                             data_effect  UI_ensemble bias  UI_ensemble >2tol  fnn_v26_final bias  fnn_v26_final >2tol  rl_hp_gold_boss_asc_ep10 bias  rl_hp_gold_boss_asc_ep10 >2tol  fnn_v27_fm32_adam_ep10 bias  fnn_v27_fm32_adam_ep10 >2tol  ds_hp_gold_boss_asc_ep10 bias  ds_hp_gold_boss_asc_ep10 >2tol  st_hp_gold_boss_asc_ep10 bias  st_hp_gold_boss_asc_ep10 >2tol
+rule                                                                                                                                                                                                                                                                                                                                                                          
+limitbreak_no_strength            -0.266             0.345              0.120               0.327                0.157                          0.387                           0.146                        0.370                         0.122                          0.397                           0.150                          0.258                           0.121
+limitbreak_with_strength           0.047             0.400              0.004               0.439                0.005                          0.375                           0.000                        0.404                         0.000                          0.379                           0.002                          0.446                           0.009
+evolve_no_status                  -0.025             0.092              0.139               0.068                0.162                          0.077                           0.141                        0.078                         0.116                          0.122                           0.152                          0.071                           0.139
+corruption_block_skills            0.254            -0.062              0.000              -0.040                0.001                         -0.086                           0.000                        0.005                         0.000                         -0.116                           0.000                         -0.088                           0.000
+juggernaut_corruption_block       -0.023            -0.050              0.011              -0.037                0.021                         -0.120                           0.033                       -0.006                         0.107                         -0.048                           0.022                         -0.018                           0.004
+curse_removal                     -0.310            -0.055              0.073              -0.067                0.075                         -0.068                           0.036                       -0.094                         0.039                         -0.085                           0.017                         -0.095                           0.040
+accuracy_no_shivs                 -0.416             0.228              0.006               0.196                0.010                          0.320                           0.017                        0.269                         0.018                          0.276                           0.035                          0.161                           0.013
+catalyst_no_poison                -0.105             0.211              0.129               0.212                0.140                          0.257                           0.138                        0.230                         0.140                          0.294                           0.195                          0.197                           0.142
+curse_other_than_bane             -0.310               NaN                NaN                 NaN                  NaN                            NaN                             NaN                          NaN                           NaN                            NaN                             NaN                            NaN                             NaN
+(data effect needs the audit run first; Ascenders Bane excluded from curse_removal, juggernaut_corruption_block is data-unclear)
+
+== case study: Ironclad A20 floor 20 thin deck (act 2 head, points of probability from removing one copy) ==
+                UI_ensemble  fnn_v26_final  mean_all  fnn_v27b_ctrl_hp_gold_boss_asc_ep10  fnn_v27_fm32_adam_ep10  fnn_v27b_ds_hp_gold_boss_asc_ep10  fnn_v27b_st_hp_gold_boss_asc_ep10   sd_33
+base %                20.88          40.44     20.79                                14.67                   11.69                               8.53                              23.13   12.67
+ascendersbane          3.34           0.33      0.63                                -2.16                   -1.58                              -3.50                              -2.97   13.46
+bash_u                -2.04         -10.74     -0.62                                 5.41                    1.98                              -2.63                               7.36    5.63
+corruption             4.81          -3.54      3.65                                 7.02                    3.61                              -3.14                               6.59    4.23
+defend                 3.74          12.13      4.35                                 5.29                    1.94                               0.79                               3.31    4.01
+evolve_u              25.40          27.25     19.23                                 6.61                    0.06                               0.82                              41.34   13.08
+flamebarrier_u        25.95          31.09     20.26                                10.50                    0.03                              11.67                              31.93   10.86
+juggernaut_u          12.65          19.95      9.92                                 1.57                   -1.36                               6.19                              18.79    7.24
+limitbreak_u          21.70          28.73     18.40                                13.83                    0.12                              13.48                              28.50    8.09
+secondwind            15.73          16.46     11.39                                 1.33                    0.69                               8.25                              16.27    6.71
+strike                -9.33         -19.92     -7.29                                -0.26                    1.51                              -1.48                              -9.74    7.33
+strike_u              -9.82         -20.99     -7.78                                -0.60                    1.47                              -1.94                              -9.91    7.61

@@ -96,6 +96,18 @@ DEFAULT_CONFIG = {
     'n_hidden': 4,
     'hidden_width': N_FEATURES,
     'dropout': 0.5,
+    # mlp = the fully connected network above. fm = an interaction limited network (v27): an additive term per head over every input (cards, relics, floor, character, run state)
+    # plus a floor bias plus a low rank pairwise term, sum over factors f of lambda[head, f] * ((x V)_f^2 - (x^2 V^2)_f) / 2 with fm_rank factors shared by the heads.
+    # Every card pair interacts only through the rank fm_rank factor space, so it cannot fit a separate effect for each deck
+    'architecture': 'mlp',
+    'fm_rank': 32,
+    # fm only: a small residual MLP added to the FM logits (0 = none). Depth x width ReLU layers with dropout, the output layer starts at zero so training starts as the plain FM
+    'fm_mlp_width': 0,
+    'fm_mlp_depth': 2,
+    'fm_mlp_dropout': 0.3,
+    # architecture=set: a Set Transformer (v27). Cards and relics held are tokens (plain or upgraded column + count embedding), floor / character / run state is one context token.
+    # set_layers = 0 is a Deep Set (token MLP, mean pool). Output = additive linear term + floor bias + zero initialised set readout, per head
+    'set_dim': 64, 'set_layers': 2, 'set_heads': 4, 'set_dropout': 0.1, 'set_max_tokens': 72, 'set_size': False, # set_size: the readout also sees how many tokens (deck + relics) there are, mean pooling alone loses the set size
 
     # How upgraded cards enter the network: split = a copy is in either card (plain) or card_u (upgraded), cumulative = an upgraded copy is in BOTH, so card is
     # the total copies and card_u how many of them are upgraded (what Searing Blow's columns already do). The data and the cockpit inputs stay as they are,
@@ -112,6 +124,10 @@ DEFAULT_CONFIG = {
     # Finetuning rows from runs below this ascension are not trained on (0 = all). Data folders with lower ascension rows in finetuning come from process_data.py with
     # FINETUNE_MIN_ASCENSION (the test file stays A20), e.g. min_ascension=1 drops the A0 runs. Other stages are not filtered
     'min_ascension': 0,
+    # v27 data (process_data.py ALL_FLOORS_A20=1): the finetuning files hold EVERY floor of each A20 run and a train.pool side file flags those rows (the rest, runs below A20, are
+    # always used). With epoch_floor_rate > 0 every epoch trains on all unflagged rows plus a fresh uniform sample of this share of the flagged ones, so a run of last floor L
+    # contributes about rate * L floors (0.25 = L / 4) and every floor is seen over the epochs, with equal weights for every row. 0 = every row every epoch (the v26 behaviour)
+    'epoch_floor_rate': 0.0,
     # Loss weight of finetuning rows below A20 (1 = as A20 rows, 0.25 = a quarter as much). The row weights apply to every head's average, so the A20 rows count for
     # more of each batch's loss. Needs the ascension group as an input
     'lower_asc_weight': 1.0,
@@ -227,6 +243,10 @@ class BinDataset(Dataset):
     def __init__(self, file_path):
         self.data = np.memmap(file_path, dtype = np.int8, mode = 'r').reshape(-1, N_COLS)
         self.keep = None # row numbers trained on, None = every row (see min_ascension)
+        pool_path = os.path.splitext(file_path)[0] + '.pool' # one byte per row, 1 = row of an all floor run (see epoch_floor_rate), written by process_data.py ALL_FLOORS_A20=1
+        self.pool = np.memmap(pool_path, dtype = np.int8, mode = 'r') if os.path.exists(pool_path) else None
+        if self.pool is not None and len(self.pool) != len(self.data):
+            raise SystemExit(f'{pool_path} has {len(self.pool)} rows, {file_path} has {len(self.data)}')
 
     def keep_min_ascension(self, min_ascension):
         # Trains on the rows of runs at this ascension or above only (the ascension column of the data folder)
@@ -234,6 +254,21 @@ class BinDataset(Dataset):
 
     def __len__(self):
         return self.data.shape[0]
+
+    def epoch_rows(self, rate, rng, chunk = 4000000):
+        '''Row numbers (sorted) for one epoch: every unflagged row, a fresh Bernoulli(rate) sample of the flagged ones, within the min_ascension rows if that is set.'''
+        allowed = None
+        if self.keep is not None:
+            allowed = np.zeros(len(self), bool)
+            allowed[self.keep] = True
+        out = []
+        for lo in range(0, len(self), chunk):
+            pooled = np.asarray(self.pool[lo:lo + chunk]) > 0
+            take = ~pooled | (rng.random(len(pooled)) < rate)
+            if allowed is not None:
+                take &= allowed[lo:lo + chunk]
+            out.append(lo + np.flatnonzero(take))
+        return np.concatenate(out)
 
     def take(self, idx):
         # idx should be sorted, which keeps the reads close to sequential
@@ -288,6 +323,131 @@ class CumulativeUpgradeNetwork(NeuralNetwork):
         x = self.flatten(x)
         x = torch.minimum(x.index_add(1, self.base_idx, x.index_select(1, self.up_idx)), self.input_cap) * self.input_scale
         return self.linear_relu_stack(x)
+
+class FMStack(nn.Module):
+    # linear term + floor bias + low rank pairwise term. Called like the Sequential of the MLP: stack(x) is the probability, stack[:-1](x) the logits
+    def __init__(self, n_in, rank, floor_col = None, mlp_width = 0, mlp_depth = 2, mlp_dropout = 0.3):
+        super().__init__()
+        self.has_mlp = mlp_width > 0
+        if self.has_mlp:
+            layers, w = [], n_in
+            for _ in range(mlp_depth):
+                layers += [nn.Linear(w, mlp_width), nn.ReLU(), nn.Dropout(mlp_dropout)]
+                w = mlp_width
+            layers.append(nn.Linear(w, N_HEADS))
+            nn.init.zeros_(layers[-1].weight); nn.init.zeros_(layers[-1].bias)
+            self.mlp = nn.Sequential(*layers)
+        self.linear = nn.Linear(n_in, N_HEADS)
+        self.V = nn.Parameter(torch.randn(n_in, rank) * 0.1)
+        self.lam = nn.Parameter(torch.randn(N_HEADS, rank) * 0.1)
+        self.floor_bias = nn.Embedding(128, N_HEADS)
+        nn.init.zeros_(self.floor_bias.weight)
+        self.floor_col = FLOOR_COL if floor_col is None else floor_col
+
+    def logits(self, x):
+        xv = x @ self.V
+        pair = 0.5 * ((xv * xv - (x * x) @ (self.V * self.V)) @ self.lam.t())
+        floor = torch.clamp(x[:, self.floor_col].round().long(), 0, 127)
+        out = self.linear(x) + pair + self.floor_bias(floor)
+        if self.has_mlp:
+            out = out + self.mlp(x)
+        return out
+
+    def forward(self, x):
+        return torch.sigmoid(self.logits(x))
+
+    @torch.jit.unused
+    def __getitem__(self, i):
+        return self.logits
+
+class FMNetwork(CumulativeUpgradeNetwork):
+    def __init__(self, base_idx, up_idx, rank = 32, mlp_width = 0, mlp_depth = 2, mlp_dropout = 0.3):
+        super().__init__(base_idx, up_idx, 1, 1, 0.0)
+        self.linear_relu_stack = FMStack(len(INPUT_SCALE), rank, None, mlp_width, mlp_depth, mlp_dropout)
+
+class SetBlock(nn.Module):
+    def __init__(self, d, heads, dropout):
+        super().__init__()
+        self.heads = heads
+        self.ln1 = nn.LayerNorm(d); self.ln2 = nn.LayerNorm(d)
+        self.qkv = nn.Linear(d, 3 * d); self.proj = nn.Linear(d, d)
+        self.ff = nn.Sequential(nn.Linear(d, 2 * d), nn.GELU(), nn.Linear(2 * d, d))
+        self.drop = nn.Dropout(dropout)
+
+    def forward(self, h, bias):
+        b, n, d = h.shape
+        q, k, v = self.qkv(self.ln1(h)).reshape(b, n, 3, self.heads, d // self.heads).permute(2, 0, 3, 1, 4).unbind(0)
+        att = torch.softmax((q @ k.transpose(-1, -2)) * (float(d // self.heads) ** -0.5) + bias, dim = -1)
+        h = h + self.drop(self.proj((att @ v).transpose(1, 2).reshape(b, n, d)))
+        return h + self.drop(self.ff(self.ln2(h)))
+
+class SetStack(nn.Module):
+    # Called like the FM stack: stack(x) is the probability, stack[:-1](x) the logits
+    def __init__(self, n_in, d = 64, layers = 2, heads = 4, dropout = 0.1, max_tokens = 72, floor_col = None, size_feature = False):
+        super().__init__()
+        self.size_feature = size_feature
+        self.n_items = N_FEATURES - 5 # cards and relics, then floor and the four characters
+        self.k = max_tokens
+        self.floor_col = FLOOR_COL if floor_col is None else floor_col
+        self.item = nn.Embedding(self.n_items, d); self.count = nn.Embedding(10, d)
+        nn.init.normal_(self.item.weight, std = 0.1); nn.init.normal_(self.count.weight, std = 0.1)
+        self.ctx = nn.Linear(n_in - self.n_items - 1, d) # characters and the extras, the floor col has its own embedding
+        self.floor_emb = nn.Embedding(128, d); nn.init.normal_(self.floor_emb.weight, std = 0.1)
+        self.phi = nn.Sequential(nn.Linear(d, 2 * d), nn.GELU(), nn.Linear(2 * d, d))
+        self.blocks = nn.ModuleList([SetBlock(d, heads, dropout) for _ in range(layers)])
+        self.ln = nn.LayerNorm(d)
+        self.read = nn.Sequential(nn.Linear(2 * d + (2 if size_feature else 0), 2 * d), nn.GELU(), nn.Dropout(dropout), nn.Linear(2 * d, N_HEADS))
+        nn.init.zeros_(self.read[-1].weight); nn.init.zeros_(self.read[-1].bias)
+        self.linear = nn.Linear(n_in, N_HEADS)
+        self.floor_bias = nn.Embedding(128, N_HEADS); nn.init.zeros_(self.floor_bias.weight)
+
+    def logits(self, x):
+        outs = [] # evaluation passes huge batches and attention memory grows with the batch
+        for c in x.split(2048):
+            outs.append(self.chunk_logits(c))
+        return torch.cat(outs, 0)
+
+    def chunk_logits(self, x):
+        items = x[:, :self.n_items]
+        val, idx = torch.topk((items > 0).to(x.dtype), self.k, dim = 1)
+        cnt = torch.clamp(items.gather(1, idx).round().long(), 0, 9)
+        valid = val > 0
+        floor = torch.clamp(x[:, self.floor_col].round().long(), 0, 127)
+        rest = torch.cat([x[:, self.n_items + 1:], ], 1)
+        c = (self.ctx(rest) + self.floor_emb(floor)).unsqueeze(1)
+        t = self.phi(self.item(idx) + self.count(cnt))
+        h = torch.cat([c, t], 1)
+        ok = torch.cat([torch.ones_like(valid[:, :1]), valid], 1)
+        bias = ((~ok).to(x.dtype) * -1e4).unsqueeze(1).unsqueeze(1)
+        for blk in self.blocks:
+            h = blk(h, bias)
+        h = self.ln(h)
+        w = ok.to(x.dtype)[:, 1:].unsqueeze(-1)
+        pooled = (h[:, 1:] * w).sum(1) / torch.clamp(w.sum(1), min = 1.0)
+        r = torch.cat([h[:, 0], pooled], 1)
+        if self.size_feature:
+            n = w.sum(1)
+            r = torch.cat([r, n / 20.0, torch.log1p(n) / 3.0], 1)
+        out = self.linear(x) + self.floor_bias(floor) + self.read(r)
+        return out
+
+    def forward(self, x):
+        return torch.sigmoid(self.logits(x))
+
+    @torch.jit.unused
+    def __getitem__(self, i):
+        return self.logits
+
+class SetNetwork(CumulativeUpgradeNetwork):
+    def __init__(self, base_idx, up_idx, d = 64, layers = 2, heads = 4, dropout = 0.1, max_tokens = 72, size_feature = False):
+        super().__init__(base_idx, up_idx, 1, 1, 0.0)
+        self.linear_relu_stack = SetStack(len(INPUT_SCALE), d, layers, heads, dropout, max_tokens, None, size_feature)
+
+    @torch.jit.export
+    def raw_logits(self, x):
+        # logits from the raw (unscaled, un-accumulated) input, for the UI engine
+        x = torch.minimum(x.index_add(1, self.base_idx, x.index_select(1, self.up_idx)), self.input_cap) * self.input_scale
+        return self.linear_relu_stack.logits(x)
 
 FLIP_INFO = {} # set in main for the inv_freq and synthetic modes: 'inv' = 1 / training rows holding each upgraded column, 'allowed' = card may be added to a character's deck
 
@@ -634,7 +794,10 @@ def read_batches(dataset, perm, batch_size, prefetch):
 
 def train_epoch(model, dataset, optimizer, loss_fn, config, device, rng, epoch, n_epochs, head_weights, ema = None):
     model.train()
-    perm = (rng.permutation(len(dataset)) if dataset.keep is None else rng.permutation(dataset.keep))[:config['max_train_rows']]
+    if config['epoch_floor_rate'] > 0 and dataset.pool is not None:
+        perm = rng.permutation(dataset.epoch_rows(config['epoch_floor_rate'], rng))[:config['max_train_rows']]
+    else:
+        perm = (rng.permutation(len(dataset)) if dataset.keep is None else rng.permutation(dataset.keep))[:config['max_train_rows']]
     batch_size = config['batch_size']
 
     head_weights = torch.tensor(head_weights, dtype = torch.float32, device = device)
@@ -713,7 +876,7 @@ def train_epoch(model, dataset, optimizer, loss_fn, config, device, rng, epoch, 
     weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
     # train_loss_running is the Heart head's, comparable with single target runs. train_loss_total is what is optimized
     head_loss = (head_bce_sum / head_rows.clamp(min = 1)).cpu().numpy()
-    return {'train_loss_running': float(head_loss[HEART]), 'train_loss_total': float(loss_sum) / n_batches,
+    return {'epoch_rows': len(perm), 'train_loss_running': float(head_loss[HEART]), 'train_loss_total': float(loss_sum) / n_batches,
             **{f'train_loss_{name}': float(head_loss[h]) for h, name in enumerate(HEAD_NAMES[:HEART])}, 'grad_norm_mean': float(np.mean(grad_norms)), 'weight_norm': weight_norm}
 
 def parse_overrides(argv):
@@ -814,7 +977,12 @@ if __name__ == '__main__':
     if config['upgrade_encoding'] == 'cumulative':
         base_idx, up_idx = upgrade_column_pairs(project_dir)
         print(f'Cumulative upgrade encoding: {len(up_idx)} upgraded columns added onto their plain columns')
-        model = CumulativeUpgradeNetwork(base_idx, up_idx, config['n_hidden'], config['hidden_width'], config['dropout'])
+        if config['architecture'] == 'set':
+            model = SetNetwork(base_idx, up_idx, config['set_dim'], config['set_layers'], config['set_heads'], config['set_dropout'], config['set_max_tokens'], config['set_size'])
+        elif config['architecture'] == 'fm':
+            model = FMNetwork(base_idx, up_idx, config['fm_rank'], config['fm_mlp_width'], config['fm_mlp_depth'], config['fm_mlp_dropout'])
+        else:
+            model = CumulativeUpgradeNetwork(base_idx, up_idx, config['n_hidden'], config['hidden_width'], config['dropout'])
     elif config['upgrade_encoding'] == 'split':
         model = NeuralNetwork(config['n_hidden'], config['hidden_width'], config['dropout'])
     else:
@@ -939,8 +1107,9 @@ if __name__ == '__main__':
     for destination in config['stages']:
         print(f'Training on destination: {destination}')
 
-        training_data = BinDataset(f'{data_dir}/{destination}/train/train.bin')
-        testing_data = BinDataset(f'{data_dir}/{destination}/test/test.bin')
+        # Finetuning reuses the data set opened above, which carries the min_ascension row filter (a new BinDataset here would train on every row whatever min_ascension says)
+        training_data = ft_train if destination == 'finetuning' else BinDataset(f'{data_dir}/{destination}/train/train.bin')
+        testing_data = ft_test if destination == 'finetuning' else BinDataset(f'{data_dir}/{destination}/test/test.bin')
 
         train_eval = EvalSet(training_data, config['train_eval_rows'], 200)
         own_eval = ft_eval if destination == 'finetuning' else EvalSet(testing_data, config['eval_rows'], 300)
@@ -954,7 +1123,7 @@ if __name__ == '__main__':
             row.update(train_epoch(model, training_data, optimizer, loss_fn, config, device, rng, t, config['epochs'][destination],
                                    config['stage_head_weights'].get(destination, config['head_weights']), ema))
             row['epoch_seconds'] = time() - epoch_start
-            row['rows_per_second'] = min(len(training_data), config['max_train_rows'] or len(training_data)) / row['epoch_seconds']
+            row['rows_per_second'] = row['epoch_rows'] / row['epoch_seconds']
 
             # Same data the model trained on, in eval mode (no dropout): the gap to test shows over fitting
             m, _ = compute_metrics(train_eval.y, predict(model, training_data, train_eval.idx, device)[:, HEART], own_base_rate)

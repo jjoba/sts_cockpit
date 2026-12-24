@@ -1,0 +1,28 @@
+device mps
+pretrain rows
+finetune all-floor rows
+  21227 rows
+  50859 rows
+  84842 rows
+  107591 rows
+  148405 rows
+  172510 rows
+  210937 rows
+  233501 rows
+  263299 rows
+  297903 rows
+  320376 rows
+  361316 rows
+  382779 rows
+  422387 rows
+  445771 rows
+  472095 rows
+  507869 rows
+  531573 rows
+  569296 rows
+pretrain (400000, 1468) finetune train (381660, 1468) val (187636, 1468)
+parameters 1175162
+  pretrain ep 0 step 0/196 loss 0.7013 3s rss 280MB compressed 3535MB
+  pretrain ep 0 step 100/196 loss 0.6324 102s rss 136MB compressed 2363MB
+  pretrain epoch 0 every-state val log loss 0.6018  218s
+  pretrain ep 1 step 0/196 loss 0.5492 292s rss 12MB compressed 2761MB

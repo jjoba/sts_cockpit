@@ -1,0 +1,49 @@
+device mps
+pretrain rows
+finetune all-floor rows
+  12105 rows
+  26982 rows
+  43240 rows
+  55251 rows
+  74908 rows
+  86143 rows
+  106025 rows
+  116951 rows
+  132227 rows
+  147951 rows
+  159688 rows
+  178724 rows
+  189291 rows
+  209424 rows
+  219432 rows
+  234268 rows
+  252704 rows
+  263461 rows
+  281629 rows
+pretrain (200000, 1468) finetune train (189581, 1468) val (92048, 1468)
+parameters 1175162
+  pretrain ep 0 step 0/98 loss 0.7096 2s rss 1095MB compressed 3778MB
+  pretrain epoch 0 every-state val log loss 0.6063  99s
+  pretrain ep 1 step 0/98 loss 0.5857 1s rss 123MB compressed 2895MB
+  pretrain epoch 1 every-state val log loss 0.5835  98s
+  pretrain ep 2 step 0/98 loss 0.5585 2s rss 92MB compressed 2131MB
+  pretrain epoch 2 every-state val log loss 0.5775  100s
+  pretrain ep 3 step 0/98 loss 0.5270 1s rss 102MB compressed 1655MB
+  pretrain epoch 3 every-state val log loss 0.5672  96s
+  pretrain ep 4 step 0/98 loss 0.5464 1s rss 171MB compressed 1920MB
+  pretrain epoch 4 every-state val log loss 0.5742  94s
+  pretrain ep 5 step 0/98 loss 0.5126 1s rss 118MB compressed 1658MB
+  pretrain epoch 5 every-state val log loss 0.5773  98s
+  pretrain ep 6 step 0/98 loss 0.5147 2s rss 28MB compressed 1088MB
+  pretrain epoch 6 every-state val log loss 0.5651  118s
+  pretrain ep 7 step 0/98 loss 0.5173 2s rss 66MB compressed 916MB
+  pretrain epoch 7 every-state val log loss 0.5730  102s
+  pretrain ep 8 step 0/98 loss 0.4896 2s rss 31MB compressed 1014MB
+  pretrain epoch 8 every-state val log loss 0.5698  120s
+  pretrain ep 9 step 0/98 loss 0.5020 4s rss 27MB compressed 851MB
+  pretrain epoch 9 every-state val log loss 0.5753  200s
+  pretrain ep 10 step 0/98 loss 0.4811 21s rss 17MB compressed 1068MB
+  pretrain epoch 10 every-state val log loss 0.5813  377s
+  pretrain ep 11 step 0/98 loss 0.5234 3s rss 20MB compressed 1048MB
+  pretrain epoch 11 every-state val log loss 0.5802  279s
+  pretrain ep 12 step 0/98 loss 0.4872 53s rss 16MB compressed 1924MB

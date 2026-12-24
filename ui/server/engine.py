@@ -32,6 +32,7 @@ from run_state import BOSS_ACTS, BOSS_VISIBLE_FROM, EXTRA_GROUPS, NEUTRAL, ascen
 
 ROOT = os.getcwd()
 HERE = os.path.dirname(os.path.abspath(__file__))
+FLOOR_COL = 929 - 5 # floor is the fifth from last of the 929 feature columns (process_data.py)
 PROD = f'{ROOT}/model_objects/production'
 HEADS = ['act1_boss', 'act2_boss', 'act3_boss', 'act3_second_boss', 'heart']
 SEARING_EXTRA = [f'searingblow_u{n}plus' for n in range(2, 11)]
@@ -97,6 +98,21 @@ class Net:
         self.up_idx = sd['up_idx'].to(DEVICE) if 'up_idx' in sd else None
         self.scale = sd['input_scale'].to(DEVICE) if 'input_scale' in sd else None
         self.cap = sd['input_cap'].to(DEVICE) if 'input_cap' in sd else None
+        self.fm = None
+        self.script = None
+        if 'linear_relu_stack.item.weight' in sd: # set model (train_model.py SetNetwork): run the scripted module itself, raw_logits does the upgrade accumulation and scaling
+            self.script = torch.jit.load(path, map_location = DEVICE).eval()
+            self.n_in, self.n_out = int(sd['input_scale'].shape[0]), int(sd['linear_relu_stack.linear.weight'].shape[0])
+            self.layers = []
+            return
+        if 'linear_relu_stack.V' in sd: # interaction limited network (train_model.py FMStack): linear + floor bias + low rank pairwise term
+            g = lambda k: sd['linear_relu_stack.' + k].to(DEVICE)
+            self.fm = {'W': g('linear.weight'), 'b': g('linear.bias'), 'V': g('V'), 'lam': g('lam'), 'floor': g('floor_bias.weight')}
+            mk = sorted({k.split('.')[2] for k in sd if k.startswith('linear_relu_stack.mlp.')}, key = int) # optional residual MLP (fm_mlp_width): Linear layers, ReLU between
+            self.fm['mlp'] = [(g(f'mlp.{i}.weight'), g(f'mlp.{i}.bias')) for i in mk]
+            self.n_in, self.n_out = self.fm['W'].shape[1], self.fm['W'].shape[0]
+            self.layers = []
+            return
         sd = {k: v for k, v in sd.items() if k.startswith('linear_relu_stack')}
         keys = sorted({k.rsplit('.', 1)[0] for k in sd}, key = lambda s: int(s.split('.')[-1]))
         self.layers = [(sd[k + '.weight'].to(DEVICE), sd[k + '.bias'].to(DEVICE)) for k in keys]
@@ -108,12 +124,25 @@ class Net:
         out = []
         for i in range(0, len(X), batch):
             x = torch.as_tensor(X[i:i + batch], dtype = torch.float32).to(DEVICE)
+            if self.script is not None:
+                out.append(self.script.raw_logits(x).float().cpu())
+                continue
             if self.base_idx is not None:
                 x = x.index_add(1, self.base_idx, x.index_select(1, self.up_idx))
                 if self.cap is not None:
                     x = torch.minimum(x, self.cap)
             if self.scale is not None:
                 x = x * self.scale
+            if self.fm is not None:
+                f = self.fm
+                xv = x @ f['V']
+                pair = 0.5 * ((xv * xv - (x * x) @ (f['V'] * f['V'])) @ f['lam'].T)
+                z = x
+                for j, (Wm, bm) in enumerate(f['mlp']):
+                    z = z @ Wm.T + bm
+                    if j < len(f['mlp']) - 1:
+                        z = torch.relu(z)
+                x = x @ f['W'].T + f['b'] + pair + f['floor'][torch.clamp(x[:, FLOOR_COL].round().long(), 0, 127)] + (z if f['mlp'] else 0)
             for j, (W, b) in enumerate(self.layers):
                 x = x @ W.T + b
                 if j < len(self.layers) - 1:
@@ -122,7 +151,7 @@ class Net:
         return torch.cat(out).numpy().astype(np.float64)
 
 def model_version(name):
-    m = re.match(r'fnn_v(\d+)', name)
+    m = re.match(r'(?:fnn|ensemble)_v(\d+)', name)
     return int(m.group(1)) if m else 0
 
 def _json_list(value):
@@ -204,6 +233,11 @@ def run_state_values(state):
     out.update(ascension_state(state.get('ascension', 20))) # the cockpit default is A20
     return out
 
+# The averaging option: one entry in the model list that scores every state with each of these finished v26 models and averages the probabilities. The members are the
+# distinct recipes that are results in their own right (see FEATURED in app.py). The server also returns each member's own numbers so the page can say when they disagree.
+ENSEMBLE_ID = 'ensemble_v26'
+ENSEMBLE_MEMBERS = ['fnn_v26_final_pre2', 'fnn_v26_final_pre4', 'fnn_v26_final', 'fnn_v26_hardcap6_w15', 'fnn_v26_hardcap6', 'fnn_v26_ft_mt_hp_gold_boss_fixrecipe_every4_b256_ep40']
+
 DEV = f'{ROOT}/model_objects/dev'
 SHOW_TRAINING = False # True lists runs still in training (their newest epoch checkpoint) next to the finished models
 TRAINING_FRESH_SECONDS = 3 * 3600 # a dev checkpoint counts as a model in training while its newest epoch file is younger than this
@@ -249,12 +283,20 @@ class Engine:
                     shape = tuple(cache[name]['shape'])
                 else:
                     sd = torch.jit.load(path, map_location = 'cpu').state_dict()
-                    ws = [v.shape for k, v in sd.items() if v.ndim == 2 and k.startswith('linear_relu_stack')]
-                    shape = (int(ws[0][1]), int(ws[-1][0]))
+                    if 'linear_relu_stack.item.weight' in sd:
+                        shape = (int(sd['input_scale'].shape[0]), int(sd['linear_relu_stack.linear.weight'].shape[0]))
+                    elif 'linear_relu_stack.V' in sd:
+                        shape = (int(sd['linear_relu_stack.V'].shape[0]), int(sd['linear_relu_stack.lam'].shape[0]))
+                    else:
+                        ws = [v.shape for k, v in sd.items() if v.ndim == 2 and k.startswith('linear_relu_stack')]
+                        shape = (int(ws[0][1]), int(ws[-1][0]))
                 fresh[name] = {'key': key, 'shape': list(shape)}
                 registry[name] = {**describe(name, shape, self.experiments), 'path': path, 'stamp': key, 'training_epoch': epoch}
             except Exception as e:
                 registry[name] = {'id': name, 'version': model_version(name), 'supported': False, 'reason': f'Could not read the file: {e}'.splitlines()[0][:120], 'heads': ['heart']}
+        ens = self.ensemble_entry(registry)
+        if ens:
+            registry[ENSEMBLE_ID] = ens
         with self.lock:
             self.registry = registry
             for name in list(self.nets):
@@ -264,12 +306,24 @@ class Engine:
         if fresh != cache:
             json.dump(fresh, open(self.cache_path, 'w'))
 
+    def ensemble_entry(self, registry):
+        '''Registry entry for the averaging option, or None when a member is missing or cannot run.'''
+        mem = [registry.get(m) for m in ENSEMBLE_MEMBERS]
+        if not all(m and m.get('supported') and m.get('training_epoch') is None for m in mem):
+            return None
+        extras = [c for c in mem[0]['extras'] if any(c in m['extras'] for m in mem)] # read by at least one member (each member takes the columns it was trained on)
+        extras += [c for m in mem for c in m['extras'] if c not in extras]
+        heads = [h for h in HEADS if all(h in m['heads'] for m in mem)]
+        return {**{k: v for k, v in mem[0].items() if k not in ('path', 'stamp', 'git_commit', 'stages', 'train_minutes')},
+                'id': ENSEMBLE_ID, 'version': 26, 'heads': heads, 'extras': extras, 'ensemble': list(ENSEMBLE_MEMBERS), 'uses_hp': any(m['uses_hp'] for m in mem), 'uses_gold': any(m['uses_gold'] for m in mem), 'uses_boss': any(m['uses_boss'] for m in mem), 'uses_asc': any(m['uses_asc'] for m in mem), 'stages': None, 'train_minutes': None, 'git_commit': None,
+                'path': None, 'stamp': '|'.join(m['stamp'] for m in mem), 'training_epoch': None, 'layout_note': None, 'upgrade_flip': None}
+
     def net(self, name):
         info = self.registry.get(name)
         if info is None or not info['supported']:
             raise ValueError(f'model {name} is not available')
         if name not in self.nets:
-            if len(self.nets) >= 3: # keep a few loaded, they are 14 MB each
+            if len(self.nets) >= 8: # keep a few loaded, they are 14 MB each (the averaging option reads six)
                 self.nets.pop(next(iter(self.nets)))
             self.nets[name] = (info['stamp'], Net(info['path']))
         return self.nets[name][1]
@@ -279,6 +333,8 @@ class Engine:
         states: [{floor: int, cards: {column: count}, relics: [column]}]. Returns an array (len(states), n_heads) of probabilities, columns in HEADS order for 5 head models
         (a single Heart column for older ones). With clamp (default) each deck is scored with copies beyond the training data left out, see clamp_copies.
         '''
+        if name == ENSEMBLE_ID:
+            return self.predict_members(character, states, clamp).mean(axis = 0)
         if character not in CHARACTERS:
             raise ValueError(f'unknown character {character}')
         with self.lock:
@@ -324,3 +380,9 @@ class Engine:
         total, count = np.zeros((len(states), p.shape[1])), np.bincount(owner, minlength = len(states))
         np.add.at(total, owner, p)
         return total / count[:, None] # unknown bosses count equally
+
+    def predict_members(self, character, states, clamp = True):
+        '''Every member of the averaging option scored on the states: an array (members, states, heads).'''
+        if ENSEMBLE_ID not in self.registry:
+            raise ValueError(f'model {ENSEMBLE_ID} is not available')
+        return np.stack([self.predict(m, character, states, clamp) for m in ENSEMBLE_MEMBERS])

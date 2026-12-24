@@ -1,0 +1,49 @@
+device mps
+pretrain rows
+finetune all-floor rows
+  12241 rows
+  27815 rows
+  44061 rows
+  56383 rows
+  77203 rows
+  87570 rows
+  106395 rows
+  116940 rows
+  131280 rows
+  148736 rows
+  159864 rows
+  179756 rows
+  191232 rows
+  211684 rows
+  223245 rows
+  237537 rows
+  256302 rows
+  266596 rows
+  284532 rows
+pretrain (200000, 1468) finetune train (191321, 1468) val (93211, 1468)
+parameters 1175162
+  pretrain ep 0 step 0/98 loss 0.7038 3s rss 285MB compressed 3388MB
+  pretrain epoch 0 every-state val log loss 0.6017  104s
+  pretrain ep 1 step 0/98 loss 0.5584 1s rss 133MB compressed 2555MB
+  pretrain epoch 1 every-state val log loss 0.5847  100s
+  pretrain ep 2 step 0/98 loss 0.5445 1s rss 172MB compressed 2726MB
+  pretrain epoch 2 every-state val log loss 0.5923  99s
+  pretrain ep 3 step 0/98 loss 0.5111 1s rss 140MB compressed 2254MB
+  pretrain epoch 3 every-state val log loss 0.5764  99s
+  pretrain ep 4 step 0/98 loss 0.5334 1s rss 152MB compressed 2223MB
+  pretrain epoch 4 every-state val log loss 0.5872  100s
+  pretrain ep 5 step 0/98 loss 0.5047 1s rss 94MB compressed 1603MB
+  pretrain epoch 5 every-state val log loss 0.5853  98s
+  pretrain ep 6 step 0/98 loss 0.5069 1s rss 134MB compressed 1696MB
+  pretrain epoch 6 every-state val log loss 0.5849  97s
+  pretrain ep 7 step 0/98 loss 0.5132 1s rss 118MB compressed 1895MB
+  pretrain epoch 7 every-state val log loss 0.5929  98s
+  pretrain ep 8 step 0/98 loss 0.4832 1s rss 87MB compressed 1571MB
+  pretrain epoch 8 every-state val log loss 0.5983  102s
+  pretrain ep 9 step 0/98 loss 0.4940 1s rss 148MB compressed 1408MB
+  pretrain epoch 9 every-state val log loss 0.6022  112s
+set V6 seed 0 fliphard classifier pretrain: best epoch 3 every-state val 0.5764  1008s
+  finetune ep 0 step 0/94 loss 0.5809 1s rss 99MB compressed 1567MB
+  finetune epoch 0 every-state val log loss 0.5632  105s
+set V6 seed 0 fliphard classifier finetune (all floors): every-state val 0.5632  106s
+saved model_objects/leak/new3.pt

@@ -1,0 +1,23 @@
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 35,696 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+Training on destination: finetuning
+finetuning epoch 1/3
+-------------------------------
+  batch 20000/23437, running loss 0.36299, heart 0.08937
+  train loss 0.08827 | finetuning test: log_loss 0.14100, auc 0.8811, avg_precision 0.4816, ece 0.01215 | 3.6 min
+finetuning epoch 2/3
+-------------------------------
+  batch 20000/23437, running loss 0.30843, heart 0.07822
+  train loss 0.07766 | finetuning test: log_loss 0.14023, auc 0.8827, avg_precision 0.4880, ece 0.00777 | 3.6 min
+finetuning epoch 3/3
+-------------------------------
+  batch 20000/23437, running loss 0.29106, heart 0.07462
+  train loss 0.07453 | finetuning test: log_loss 0.13683, auc 0.8840, avg_precision 0.4913, ece 0.00306 | 3.6 min
+Best finetuning epoch was 2 by log_loss
+ epoch  ft_log_loss   ft_auc  ft_avg_precision  ft_lift_top_decile   ft_ece
+     0     0.140997 0.881098          0.481635            6.439625 0.012152
+     1     0.140227 0.882657          0.488035            6.524060 0.007768
+     2     0.136828 0.884050          0.491296            6.551263 0.003063

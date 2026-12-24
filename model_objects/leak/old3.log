@@ -1,0 +1,49 @@
+device mps
+pretrain rows
+finetune all-floor rows
+  11690 rows
+  25307 rows
+  41391 rows
+  51662 rows
+  70228 rows
+  81668 rows
+  102412 rows
+  112936 rows
+  127738 rows
+  143973 rows
+  154515 rows
+  175532 rows
+  187554 rows
+  206439 rows
+  219218 rows
+  233506 rows
+  253562 rows
+  264721 rows
+  283488 rows
+pretrain (200000, 1468) finetune train (189593, 1468) val (93895, 1468)
+parameters 1175162
+  pretrain ep 0 step 0/98 loss 0.7075 2s rss 959MB compressed 2667MB
+  pretrain epoch 0 every-state val log loss 0.6008  114s
+  pretrain ep 1 step 0/98 loss 0.5732 3s rss 107MB compressed 863MB
+  pretrain epoch 1 every-state val log loss 0.6039  158s
+  pretrain ep 2 step 0/98 loss 0.5515 2s rss 145MB compressed 873MB
+  pretrain epoch 2 every-state val log loss 0.5821  173s
+  pretrain ep 3 step 0/98 loss 0.5037 2s rss 115MB compressed 959MB
+  pretrain epoch 3 every-state val log loss 0.5776  188s
+  pretrain ep 4 step 0/98 loss 0.5369 4s rss 223MB compressed 1097MB
+  pretrain epoch 4 every-state val log loss 0.5877  170s
+  pretrain ep 5 step 0/98 loss 0.5026 2s rss 109MB compressed 1013MB
+  pretrain epoch 5 every-state val log loss 0.5855  158s
+  pretrain ep 6 step 0/98 loss 0.5086 2s rss 117MB compressed 1113MB
+  pretrain epoch 6 every-state val log loss 0.5852  151s
+  pretrain ep 7 step 0/98 loss 0.5103 2s rss 104MB compressed 792MB
+  pretrain epoch 7 every-state val log loss 0.5941  146s
+  pretrain ep 8 step 0/98 loss 0.4919 2s rss 116MB compressed 817MB
+  pretrain epoch 8 every-state val log loss 0.5902  157s
+  pretrain ep 9 step 0/98 loss 0.4955 2s rss 119MB compressed 958MB
+  pretrain epoch 9 every-state val log loss 0.5922  146s
+set V6 seed 0 fliphard classifier pretrain: best epoch 3 every-state val 0.5776  1563s
+  finetune ep 0 step 0/93 loss 0.5942 2s rss 117MB compressed 667MB
+  finetune epoch 0 every-state val log loss 0.5612  147s
+set V6 seed 0 fliphard classifier finetune (all floors): every-state val 0.5612  147s
+saved model_objects/leak/old3.pt

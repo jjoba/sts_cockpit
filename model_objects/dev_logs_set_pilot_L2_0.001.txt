@@ -1,0 +1,32 @@
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 175,349 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+Training on destination: finetuning
+finetuning epoch 1/3
+-------------------------------
+  batch 20000/23437, running loss 0.30017, heart 0.08201
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:871: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.08173 | finetuning test: log_loss 0.13368, auc 0.8903, avg_precision 0.5098, ece 0.00569 | 8.2 min
+finetuning epoch 2/3
+-------------------------------
+  batch 20000/23437, running loss 0.29221, heart 0.07850
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.07820 | finetuning test: log_loss 0.13215, auc 0.8934, avg_precision 0.5160, ece 0.00358 | 8.3 min
+finetuning epoch 3/3
+-------------------------------
+  batch 20000/23437, running loss 0.28942, heart 0.07830
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.07826 | finetuning test: log_loss 0.13140, auc 0.8952, avg_precision 0.5192, ece 0.00249 | 8.3 min
+Best finetuning epoch was 2 by log_loss
+ epoch  ft_log_loss   ft_auc  ft_avg_precision  ft_lift_top_decile   ft_ece
+     0     0.133683 0.890321          0.509828            6.637208 0.005691
+     1     0.132147 0.893447          0.516032            6.691840 0.003585
+     2     0.131404 0.895190          0.519205            6.707247 0.002494

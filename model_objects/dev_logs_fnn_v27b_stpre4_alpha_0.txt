@@ -1,0 +1,29 @@
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 175,605 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+Training on destination: pre_training_alpha
+pre_training_alpha epoch 1/1
+-------------------------------
+  batch 20000/225000, running loss 0.23736, heart 0.03336
+  batch 40000/225000, running loss 0.23494, heart 0.03283
+  batch 60000/225000, running loss 0.23391, heart 0.03269
+  batch 80000/225000, running loss 0.23324, heart 0.03249
+  batch 100000/225000, running loss 0.23268, heart 0.03239
+  batch 120000/225000, running loss 0.23213, heart 0.03236
+  batch 140000/225000, running loss 0.23171, heart 0.03229
+  batch 160000/225000, running loss 0.23131, heart 0.03220
+  batch 180000/225000, running loss 0.23102, heart 0.03222
+  batch 200000/225000, running loss 0.23077, heart 0.03218
+  batch 220000/225000, running loss 0.23055, heart 0.03217
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.03214 | finetuning test: log_loss 0.16285, auc 0.8641, avg_precision 0.4408, ece 0.02428 | 99.3 min
+Best pre_training_alpha epoch was 0 by log_loss
+ epoch  ft_log_loss  ft_auc  ft_avg_precision  ft_lift_top_decile   ft_ece
+     0     0.162848 0.86414          0.440754            6.208754 0.024275

@@ -1,0 +1,309 @@
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 175,605 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+Training on destination: finetuning
+finetuning epoch 1/10
+-------------------------------
+  batch 20000/225248, running loss 0.29966, heart 0.08189
+  batch 40000/225248, running loss 0.29607, heart 0.08045
+  batch 60000/225248, running loss 0.29404, heart 0.07990
+  batch 80000/225248, running loss 0.29285, heart 0.07953
+  batch 100000/225248, running loss 0.29185, heart 0.07917
+  batch 120000/225248, running loss 0.29105, heart 0.07893
+  batch 140000/225248, running loss 0.29043, heart 0.07870
+  batch 160000/225248, running loss 0.28993, heart 0.07851
+  batch 180000/225248, running loss 0.28945, heart 0.07838
+  batch 200000/225248, running loss 0.28903, heart 0.07821
+  batch 220000/225248, running loss 0.28863, heart 0.07805
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.07799 | finetuning test: log_loss 0.12898, auc 0.8995, avg_precision 0.5337, ece 0.00219 | 99.0 min
+Stopped after 1 epochs (stop_epoch), resume with resume_epoch=1
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 175,605 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Resumed from epoch 1 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 2/10
+-------------------------------
+  batch 20000/225072, running loss 0.28520, heart 0.07689
+  batch 40000/225072, running loss 0.28439, heart 0.07633
+  batch 60000/225072, running loss 0.28434, heart 0.07637
+  batch 80000/225072, running loss 0.28407, heart 0.07630
+  batch 100000/225072, running loss 0.28395, heart 0.07625
+  batch 120000/225072, running loss 0.28380, heart 0.07619
+  batch 140000/225072, running loss 0.28373, heart 0.07606
+  batch 160000/225072, running loss 0.28361, heart 0.07609
+  batch 180000/225072, running loss 0.28351, heart 0.07605
+  batch 200000/225072, running loss 0.28338, heart 0.07602
+  batch 220000/225072, running loss 0.28329, heart 0.07603
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.07604 | finetuning test: log_loss 0.12784, auc 0.9019, avg_precision 0.5406, ece 0.00233 | 98.8 min
+Stopped after 2 epochs (stop_epoch), resume with resume_epoch=2
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 175,605 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Resumed from epoch 2 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 3/10
+-------------------------------
+  batch 20000/225000, running loss 0.28242, heart 0.07587
+  batch 40000/225000, running loss 0.28225, heart 0.07559
+  batch 60000/225000, running loss 0.28224, heart 0.07579
+  batch 80000/225000, running loss 0.28211, heart 0.07571
+  batch 100000/225000, running loss 0.28205, heart 0.07570
+  batch 120000/225000, running loss 0.28192, heart 0.07565
+  batch 140000/225000, running loss 0.28188, heart 0.07563
+  batch 160000/225000, running loss 0.28177, heart 0.07557
+  batch 180000/225000, running loss 0.28164, heart 0.07550
+  batch 200000/225000, running loss 0.28156, heart 0.07542
+  batch 220000/225000, running loss 0.28145, heart 0.07539
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.07537 | finetuning test: log_loss 0.12733, auc 0.9039, avg_precision 0.5428, ece 0.00338 | 99.1 min
+Stopped after 3 epochs (stop_epoch), resume with resume_epoch=3
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 175,605 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Resumed from epoch 3 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 4/10
+-------------------------------
+  batch 20000/225057, running loss 0.28102, heart 0.07542
+  batch 40000/225057, running loss 0.28097, heart 0.07536
+  batch 60000/225057, running loss 0.28083, heart 0.07523
+  batch 80000/225057, running loss 0.28050, heart 0.07504
+  batch 100000/225057, running loss 0.28051, heart 0.07506
+  batch 120000/225057, running loss 0.28049, heart 0.07510
+  batch 140000/225057, running loss 0.28042, heart 0.07504
+  batch 160000/225057, running loss 0.28039, heart 0.07509
+  batch 180000/225057, running loss 0.28032, heart 0.07508
+  batch 200000/225057, running loss 0.28023, heart 0.07501
+  batch 220000/225057, running loss 0.28012, heart 0.07493
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.07491 | finetuning test: log_loss 0.12607, auc 0.9064, avg_precision 0.5498, ece 0.00365 | 98.7 min
+Stopped after 4 epochs (stop_epoch), resume with resume_epoch=4
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 175,605 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Resumed from epoch 4 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 5/10
+-------------------------------
+  batch 20000/225108, running loss 0.27881, heart 0.07444
+  batch 40000/225108, running loss 0.27873, heart 0.07428
+  batch 60000/225108, running loss 0.27856, heart 0.07430
+  batch 80000/225108, running loss 0.27852, heart 0.07418
+  batch 100000/225108, running loss 0.27866, heart 0.07424
+  batch 120000/225108, running loss 0.27865, heart 0.07435
+  batch 140000/225108, running loss 0.27873, heart 0.07436
+  batch 160000/225108, running loss 0.27877, heart 0.07441
+  batch 180000/225108, running loss 0.27872, heart 0.07437
+  batch 200000/225108, running loss 0.27871, heart 0.07439
+  batch 220000/225108, running loss 0.27864, heart 0.07437
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.07433 | finetuning test: log_loss 0.12578, auc 0.9080, avg_precision 0.5550, ece 0.00739 | 99.3 min
+Stopped after 5 epochs (stop_epoch), resume with resume_epoch=5
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 175,605 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Resumed from epoch 5 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 6/10
+-------------------------------
+  batch 20000/225076, running loss 0.27782, heart 0.07443
+  batch 40000/225076, running loss 0.27778, heart 0.07411
+  batch 60000/225076, running loss 0.27781, heart 0.07395
+  batch 80000/225076, running loss 0.27763, heart 0.07391
+  batch 100000/225076, running loss 0.27755, heart 0.07392
+  batch 120000/225076, running loss 0.27746, heart 0.07392
+  batch 140000/225076, running loss 0.27749, heart 0.07389
+  batch 160000/225076, running loss 0.27751, heart 0.07390
+  batch 180000/225076, running loss 0.27751, heart 0.07391
+  batch 200000/225076, running loss 0.27753, heart 0.07391
+  batch 220000/225076, running loss 0.27749, heart 0.07392
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.07388 | finetuning test: log_loss 0.12494, auc 0.9082, avg_precision 0.5573, ece 0.00385 | 99.0 min
+Stopped after 6 epochs (stop_epoch), resume with resume_epoch=6
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 175,605 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Resumed from epoch 6 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 7/10
+-------------------------------
+  batch 20000/225099, running loss 0.27703, heart 0.07345
+  batch 40000/225099, running loss 0.27737, heart 0.07360
+  batch 60000/225099, running loss 0.27694, heart 0.07349
+  batch 80000/225099, running loss 0.27687, heart 0.07353
+  batch 100000/225099, running loss 0.27678, heart 0.07346
+  batch 120000/225099, running loss 0.27672, heart 0.07347
+  batch 140000/225099, running loss 0.27673, heart 0.07349
+  batch 160000/225099, running loss 0.27668, heart 0.07344
+  batch 180000/225099, running loss 0.27662, heart 0.07343
+  batch 200000/225099, running loss 0.27656, heart 0.07337
+  batch 220000/225099, running loss 0.27655, heart 0.07342
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.07344 | finetuning test: log_loss 0.12435, auc 0.9095, avg_precision 0.5592, ece 0.00347 | 99.5 min
+Stopped after 7 epochs (stop_epoch), resume with resume_epoch=7
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 175,605 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Resumed from epoch 7 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 8/10
+-------------------------------
+  batch 20000/225111, running loss 0.27619, heart 0.07298
+  batch 40000/225111, running loss 0.27624, heart 0.07312
+  batch 60000/225111, running loss 0.27611, heart 0.07294
+  batch 80000/225111, running loss 0.27615, heart 0.07298
+  batch 100000/225111, running loss 0.27595, heart 0.07289
+  batch 120000/225111, running loss 0.27585, heart 0.07285
+  batch 140000/225111, running loss 0.27578, heart 0.07283
+  batch 160000/225111, running loss 0.27569, heart 0.07275
+  batch 180000/225111, running loss 0.27568, heart 0.07279
+  batch 200000/225111, running loss 0.27558, heart 0.07274
+  batch 220000/225111, running loss 0.27555, heart 0.07269
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.07271 | finetuning test: log_loss 0.12376, auc 0.9104, avg_precision 0.5617, ece 0.00160 | 99.0 min
+Stopped after 8 epochs (stop_epoch), resume with resume_epoch=8
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 175,605 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Resumed from epoch 8 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 9/10
+-------------------------------
+  batch 20000/225144, running loss 0.27508, heart 0.07270
+  batch 40000/225144, running loss 0.27521, heart 0.07299
+  batch 60000/225144, running loss 0.27480, heart 0.07262
+  batch 80000/225144, running loss 0.27491, heart 0.07262
+  batch 100000/225144, running loss 0.27506, heart 0.07270
+  batch 120000/225144, running loss 0.27498, heart 0.07260
+  batch 140000/225144, running loss 0.27492, heart 0.07261
+  batch 160000/225144, running loss 0.27493, heart 0.07269
+  batch 180000/225144, running loss 0.27494, heart 0.07272
+  batch 200000/225144, running loss 0.27493, heart 0.07274
+  batch 220000/225144, running loss 0.27490, heart 0.07273
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.07273 | finetuning test: log_loss 0.12369, auc 0.9105, avg_precision 0.5621, ece 0.00179 | 98.6 min
+Stopped after 9 epochs (stop_epoch), resume with resume_epoch=9
+Using device: mps
+Cumulative upgrade encoding: 350 upgraded columns added onto their plain columns
+Model has 175,605 parameters
+Flip statistics: 18 of 350 upgraded columns have under 1000 training rows
+Copy flip: 311 capped cards, mean cap 1.76
+Hard cap on 6 cards (hard_cap_all False, hard_cap_cards ['corruption', 'barricade', 'masterreality', 'apotheosis', 'electrodynamics', 'establishment'])
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Resumed from epoch 9 with the optimizer state
+Training on destination: finetuning
+finetuning epoch 10/10
+-------------------------------
+  batch 20000/225172, running loss 0.27455, heart 0.07319
+  batch 40000/225172, running loss 0.27429, heart 0.07273
+  batch 60000/225172, running loss 0.27455, heart 0.07265
+  batch 80000/225172, running loss 0.27473, heart 0.07256
+  batch 100000/225172, running loss 0.27470, heart 0.07258
+  batch 120000/225172, running loss 0.27477, heart 0.07259
+  batch 140000/225172, running loss 0.27474, heart 0.07258
+  batch 160000/225172, running loss 0.27476, heart 0.07257
+  batch 180000/225172, running loss 0.27468, heart 0.07253
+  batch 200000/225172, running loss 0.27465, heart 0.07251
+  batch 220000/225172, running loss 0.27461, heart 0.07246
+/Users/johnjoba/local_git_repos/sts_cockpit/scripts/train_model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  weight_norm = float(torch.sqrt(sum((p ** 2).sum() for p in model.parameters() if p.dim() > 1)))
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  train loss 0.07247 | finetuning test: log_loss 0.12358, auc 0.9106, avg_precision 0.5628, ece 0.00084 | 99.5 min
+Best finetuning epoch was 9 by log_loss
+ epoch  ft_log_loss   ft_auc  ft_avg_precision  ft_lift_top_decile   ft_ece
+     0     0.128978 0.899500          0.533691            6.784280 0.002190
+     1     0.127844 0.901859          0.540578            6.827569 0.002327
+     2     0.127326 0.903910          0.542757            6.852900 0.003378
+     3     0.126068 0.906420          0.549778            6.887683 0.003648
+     4     0.125779 0.908035          0.555018            6.923695 0.007391
+     5     0.124941 0.908236          0.557321            6.936739 0.003850
+     6     0.124349 0.909505          0.559238            6.960746 0.003473
+     7     0.123759 0.910426          0.561699            6.974168 0.001597
+     8     0.123695 0.910491          0.562075            6.983714 0.001787
+     9     0.123582 0.910566          0.562847            6.986928 0.000845
+Results table in outstanding_experiments.md refreshed
