@@ -1,0 +1,56 @@
+{
+ "kind": "ensemble",
+ "engine": "v12",
+ "version": "12.9.3",
+ "combine": "mean of the members' probabilities per state",
+ "members": [
+  "ensemble/set_V12_d128L4attn_surv_ep10_dup1d05s300_s0_1220.pt",
+  "ensemble/set_V12_d128L4attn_surv_ep10_dup1d05s300_s1_1220.pt",
+  "ensemble/set_V12_d128L4attn_surv_ep10_dup1d05s300_s2_1220.pt"
+ ],
+ "promoted_at": "2026-12-21 14:24:10",
+ "reason": "12.9.3: the 12.9.2 recipe (copy prior decay 0.5, support 300 rows, K 8, every 2nd step) on data through 2026-12-18, retrained on the stable split (12-11 runs keep their part, new runs by hash), three seeds; promoted by user request 2026-12-21. Test ensemble (finished runs, every state, stable split) log loss act 1 / act 2 / win 0.4981 / 0.5573 / 0.4829 against 12.9.1 0.4986 / 0.5577 / 0.4837 on the same runs (benches v12_12.9.3_ensemble, v12_12.9.1_ensemble_split1220); v0.115.0 win 0.5049 -> 0.5013, act 1 0.4971 -> 0.4885. Platt calibration from calibration_v12.py.",
+ "bench": "v12_12.9.3_ensemble",
+ "metrics": [
+  {
+   "weighting": "every_state",
+   "head": "beat_act1_boss",
+   "rows": 2533240,
+   "mean_y": 0.7098119404399109,
+   "log_loss": 0.49813328645509836,
+   "auc": 0.7716388232108392,
+   "ece": 0.021770886503999658,
+   "brier": 0.16750220267227656,
+   "precision": 0.7581276015341286,
+   "recall": 0.9434293741699683,
+   "f1": 0.8406886855614798
+  },
+  {
+   "weighting": "every_state",
+   "head": "beat_act2_boss",
+   "rows": 4024078,
+   "mean_y": 0.4770407034853698,
+   "log_loss": 0.5572777826289596,
+   "auc": 0.7808285512190827,
+   "ece": 0.019997007074795865,
+   "brier": 0.18973061849572426,
+   "precision": 0.702103922956264,
+   "recall": 0.6661723054579248,
+   "f1": 0.6836663230916619
+  },
+  {
+   "weighting": "every_state",
+   "head": "win",
+   "rows": 4851914,
+   "mean_y": 0.3511910969567886,
+   "log_loss": 0.4829192079966829,
+   "auc": 0.8190089723470324,
+   "ece": 0.009644954089113566,
+   "brier": 0.15890577771789205,
+   "precision": 0.7258897015692161,
+   "recall": 0.5497658674056559,
+   "f1": 0.6256694849766201
+  }
+ ],
+ "calibration": "ensemble.calibration.json"
+}

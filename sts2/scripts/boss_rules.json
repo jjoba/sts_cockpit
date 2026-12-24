@@ -1,0 +1,1460 @@
+{
+ "rules": {
+  "v0.111.0": {
+   "defs": "act_defs_v0.111.0.json",
+   "added": "2026-11-14",
+   "source": "sts2.dll v0.111.0 via il_dump.py / gen_act_defs.py"
+  },
+  "v0.114.0": {
+   "defs": "act_defs_v0.114.0.json",
+   "added": "2026-12-04"
+  }
+ },
+ "latest_rules": "v0.114.0",
+ "thresholds": {
+  "min_ascension": 3,
+  "theme": 0.95,
+  "boss": 0.9,
+  "min_runs": 100
+ },
+ "baseline_build": "v0.111.0",
+ "builds": {
+  "v0.100.0": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.4894,
+    "act1": 0.3472,
+    "act2": 0.3131,
+    "act3": 0.2754
+   },
+   "n": {
+    "runs_checked": 2969,
+    "act1": 2189,
+    "act2": 1236,
+    "act3": 817
+   },
+   "why": "act theme matches 0.489 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.489 < 0.95",
+     "runs_checked": 2969
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 11601
+  },
+  "v0.101.0": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.4972,
+    "act1": 0.3344,
+    "act2": 0.3497,
+    "act3": 0.3312
+   },
+   "n": {
+    "runs_checked": 3244,
+    "act1": 2575,
+    "act2": 1507,
+    "act3": 1078
+   },
+   "why": "act theme matches 0.497 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.497 < 0.95",
+     "runs_checked": 3244
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 16467
+  },
+  "v0.102.0": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.5072,
+    "act1": 0.3326,
+    "act2": 0.3301,
+    "act3": 0.295
+   },
+   "n": {
+    "runs_checked": 3322,
+    "act1": 2634,
+    "act2": 1548,
+    "act3": 1034
+   },
+   "why": "act theme matches 0.507 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.507 < 0.95",
+     "runs_checked": 3322
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 19562
+  },
+  "v0.103.0": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.4949,
+    "act1": 0.3262,
+    "act2": 0.3338,
+    "act3": 0.3074
+   },
+   "n": {
+    "runs_checked": 3263,
+    "act1": 2569,
+    "act2": 1489,
+    "act3": 1028
+   },
+   "why": "act theme matches 0.495 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.495 < 0.95",
+     "runs_checked": 3263
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 20382
+  },
+  "v0.103.1": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.5009,
+    "act1": 0.3239,
+    "act2": 0.3108,
+    "act3": 0.3699
+   },
+   "n": {
+    "runs_checked": 1733,
+    "act1": 1337,
+    "act2": 827,
+    "act3": 565
+   },
+   "why": "act theme matches 0.501 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.501 < 0.95",
+     "runs_checked": 1733
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 2689
+  },
+  "v0.103.2": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.4848,
+    "act1": 0.3339,
+    "act2": 0.3286,
+    "act3": 0.2791
+   },
+   "n": {
+    "runs_checked": 2467,
+    "act1": 1872,
+    "act2": 1056,
+    "act3": 695
+   },
+   "why": "act theme matches 0.485 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.485 < 0.95",
+     "runs_checked": 2467
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 193811
+  },
+  "v0.103.3": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.499,
+    "act1": 0.3313,
+    "act2": 0.3143,
+    "act3": 0.3046
+   },
+   "n": {
+    "runs_checked": 2395,
+    "act1": 1802,
+    "act2": 929,
+    "act3": 522
+   },
+   "why": "act theme matches 0.499 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.499 < 0.95",
+     "runs_checked": 2395
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 83863
+  },
+  "v0.104.0": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.5149,
+    "act1": 0.3313,
+    "act2": 0.3387,
+    "act3": 0.3565
+   },
+   "n": {
+    "runs_checked": 3500,
+    "act1": 2732,
+    "act2": 1615,
+    "act3": 1080
+   },
+   "why": "act theme matches 0.515 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.515 < 0.95",
+     "runs_checked": 3500
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 37426
+  },
+  "v0.105.0": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.5099,
+    "act1": 0.3341,
+    "act2": 0.3388,
+    "act3": 0.4978
+   },
+   "n": {
+    "runs_checked": 2867,
+    "act1": 2230,
+    "act2": 1346,
+    "act3": 930
+   },
+   "why": "act theme matches 0.510 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.510 < 0.95",
+     "runs_checked": 2867
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 4204
+  },
+  "v0.105.1": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.5036,
+    "act1": 0.3497,
+    "act2": 0.327,
+    "act3": 0.535
+   },
+   "n": {
+    "runs_checked": 3481,
+    "act1": 2685,
+    "act2": 1575,
+    "act3": 1114
+   },
+   "why": "act theme matches 0.504 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.504 < 0.95",
+     "runs_checked": 3481
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 45521
+  },
+  "v0.106.0": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.5084,
+    "act1": 0.3174,
+    "act2": 0.3394,
+    "act3": 0.5422
+   },
+   "n": {
+    "runs_checked": 3088,
+    "act1": 2338,
+    "act2": 1270,
+    "act3": 876
+   },
+   "why": "act theme matches 0.508 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.508 < 0.95",
+     "runs_checked": 3088
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 4391
+  },
+  "v0.106.1": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.495,
+    "act1": 0.3395,
+    "act2": 0.3386,
+    "act3": 0.5155
+   },
+   "n": {
+    "runs_checked": 3497,
+    "act1": 2604,
+    "act2": 1394,
+    "act3": 906
+   },
+   "why": "act theme matches 0.495 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.495 < 0.95",
+     "runs_checked": 3497
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 51960
+  },
+  "v0.107.0": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.5199,
+    "act1": 0.3364,
+    "act2": 0.3468,
+    "act3": 0.5264
+   },
+   "n": {
+    "runs_checked": 3447,
+    "act1": 2610,
+    "act2": 1436,
+    "act3": 946
+   },
+   "why": "act theme matches 0.520 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.520 < 0.95",
+     "runs_checked": 3447
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 56057
+  },
+  "v0.107.1": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.486,
+    "act1": 0.3465,
+    "act2": 0.3288,
+    "act3": 0.4404
+   },
+   "n": {
+    "runs_checked": 2572,
+    "act1": 1850,
+    "act2": 949,
+    "act3": 579
+   },
+   "why": "act theme matches 0.486 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.486 < 0.95",
+     "runs_checked": 2572
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 567459
+  },
+  "v0.108.0": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.4991,
+    "act1": 0.3431,
+    "act2": 0.3345,
+    "act3": 0.5046
+   },
+   "n": {
+    "runs_checked": 3454,
+    "act1": 2550,
+    "act2": 1378,
+    "act3": 874
+   },
+   "why": "act theme matches 0.499 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.499 < 0.95",
+     "runs_checked": 3454
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 38950
+  },
+  "v0.109.0": {
+   "rules": "v0.111.0",
+   "valid_through": 3,
+   "checked": "2026-12-04",
+   "rates": {
+    "theme": 0.9925,
+    "act1": 0.9766,
+    "act2": 0.9753,
+    "act3": 0.9741
+   },
+   "n": {
+    "runs_checked": 4000,
+    "act1": 2952,
+    "act2": 1620,
+    "act3": 1082
+   },
+   "why": "all acts match",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 3,
+     "why": "all acts match",
+     "runs_checked": 3440
+    }
+   ],
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "final": false,
+   "runs": 27809,
+   "runs_seen": 23952
+  },
+  "v0.109.1": {
+   "rules": "v0.111.0",
+   "valid_through": 3,
+   "checked": "2026-12-04",
+   "rates": {
+    "theme": 0.9968,
+    "act1": 0.9817,
+    "act2": 0.9775,
+    "act3": 0.9748
+   },
+   "n": {
+    "runs_checked": 4000,
+    "act1": 2955,
+    "act2": 1642,
+    "act3": 1109
+   },
+   "why": "all acts match",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 3,
+     "why": "all acts match",
+     "runs_checked": 3491
+    }
+   ],
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "final": false,
+   "runs": 15812,
+   "runs_seen": 13699
+  },
+  "v0.110.0": {
+   "rules": "v0.111.0",
+   "valid_through": 3,
+   "checked": "2026-12-04",
+   "rates": {
+    "theme": 0.996,
+    "act1": 0.9866,
+    "act2": 0.9756,
+    "act3": 0.9933
+   },
+   "n": {
+    "runs_checked": 494,
+    "act1": 374,
+    "act2": 205,
+    "act3": 149
+   },
+   "why": "all acts match",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 3,
+     "why": "all acts match",
+     "runs_checked": 445
+    }
+   ],
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "final": false,
+   "runs": 637,
+   "runs_seen": 566
+  },
+  "v0.110.1": {
+   "rules": "v0.111.0",
+   "valid_through": 3,
+   "checked": "2026-12-04",
+   "rates": {
+    "theme": 0.996,
+    "act1": 0.9791,
+    "act2": 0.9789,
+    "act3": 0.9654
+   },
+   "n": {
+    "runs_checked": 4000,
+    "act1": 3020,
+    "act2": 1657,
+    "act3": 1097
+   },
+   "why": "all acts match",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 3,
+     "why": "all acts match",
+     "runs_checked": 3490
+    }
+   ],
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "final": false,
+   "runs": 42791,
+   "runs_seen": 37249
+  },
+  "v0.111.0": {
+   "rules": "v0.111.0",
+   "valid_through": 3,
+   "checked": "2026-12-04",
+   "rates": {
+    "theme": 0.9955,
+    "act1": 0.9813,
+    "act2": 0.9758,
+    "act3": 0.9786
+   },
+   "n": {
+    "runs_checked": 4000,
+    "act1": 2947,
+    "act2": 1612,
+    "act3": 1075
+   },
+   "why": "all acts match",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 3,
+     "why": "all acts match",
+     "runs_checked": 3472
+    }
+   ],
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "final": false,
+   "runs": 253118,
+   "epoch_start": true,
+   "epoch_auto": false,
+   "runs_seen": 217440
+  },
+  "v0.113.0": {
+   "rules": "v0.114.0",
+   "valid_through": 3,
+   "checked": "2026-12-04",
+   "rates": {
+    "theme": 0.9905,
+    "act1": 0.9525,
+    "act2": 0.9692,
+    "act3": 0.9862
+   },
+   "n": {
+    "runs_checked": 4000,
+    "act1": 3262,
+    "act2": 2111,
+    "act3": 1591
+   },
+   "why": "all acts match",
+   "first_seen": "2026-11-14 (seeded)",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": null,
+     "why": "pending: 41 runs at A3+ (need 100)",
+     "runs_checked": 41
+    },
+    {
+     "date": "2026-12-04",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act 1 boss matches 0.442 < 0.9",
+     "runs_checked": 1395
+    },
+    {
+     "date": "2026-12-04",
+     "rules": "v0.114.0",
+     "valid_through": 0,
+     "why": "act 1 boss matches 0.412 < 0.9",
+     "runs_checked": 1395
+    },
+    {
+     "date": "2026-12-04",
+     "rules": "v0.114.0",
+     "valid_through": 3,
+     "why": "all acts match",
+     "runs_checked": 4000
+    }
+   ],
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "final": false,
+   "runs": 16950,
+   "new_content": {
+    "cards": [
+     "CARD.ALL_IS_WELL",
+     "CARD.ANGUISH",
+     "CARD.ARCHERY",
+     "CARD.ARROW_STAB",
+     "CARD.BLOSSOM_SHOT",
+     "CARD.BLOT_OUT_THE_SKY",
+     "CARD.BOUNCE",
+     "CARD.BOW_SMACK",
+     "CARD.BRACE",
+     "CARD.BRIGHTEN_UP",
+     "CARD.CHO_BARBS",
+     "CARD.CHO_CHORUS",
+     "CARD.CHO_FIRM",
+     "CARD.CHO_KI",
+     "CARD.CHO_LIMBS",
+     "CARD.CHO_READY",
+     "CARD.CODA",
+     "CARD.DEEP_STRETCH",
+     "CARD.DEFEND_FOOL",
+     "CARD.DINGY_DAGGER",
+     "CARD.DISLIKE_YOU",
+     "CARD.DIVINE_SHOT",
+     "CARD.ECSTASY",
+     "CARD.ENCORE",
+     "CARD.ENNUI",
+     "CARD.EPIC_RETRIEVAL",
+     "CARD.EXPLOSIVE_ARROWS",
+     "CARD.FLORESCENCE",
+     "CARD.FOOLISH_SHOT",
+     "CARD.GOD_BYRD",
+     "CARD.GROWTH",
+     "CARD.HARMONIC_SHIELD",
+     "CARD.HEAVY_SHOT",
+     "CARD.HIDDEN_ROOTS",
+     "CARD.HOBBLING_SHOT",
+     "CARD.HONING",
+     "CARD.JEST",
+     "CARD.KI_CHANT",
+     "CARD.KI_HOP",
+     "CARD.KI_REST",
+     "CARD.KI_VERSE",
+     "CARD.KI_WHIP",
+     "CARD.LOCKED_IN",
+     "CARD.LOST_LUTE",
+     "CARD.LULLABY",
+     "CARD.MELODIC_SHOT",
+     "CARD.MIGHTY_SHIELD",
+     "CARD.MIGHTY_WEAPON",
+     "CARD.MOTIF",
+     "CARD.MOURNING_BLOW",
+     "CARD.MYTHIC_FORM",
+     "CARD.MY_SHINIES",
+     "CARD.NAIL",
+     "CARD.NOCK",
+     "CARD.PUNCH_OF_JOY",
+     "CARD.QUICK_SHOT",
+     "CARD.QUIETUS",
+     "CARD.QUIVER",
+     "CARD.RAIN_SHOT",
+     "CARD.RAPID_SHOT",
+     "CARD.RECALL",
+     "CARD.REPEAT_SHOT",
+     "CARD.RHYTHM_STRIKE",
+     "CARD.RUMMAGE",
+     "CARD.SERRATED_ARROWS",
+     "CARD.SHOW_OFF",
+     "CARD.SIMPLETON",
+     "CARD.SKY_SHOT",
+     "CARD.SONG_PATH",
+     "CARD.SORROWFUL_STRIKE",
+     "CARD.STEADY_CADENCE",
+     "CARD.STRIKE_FOOL",
+     "CARD.TIMBER",
+     "CARD.TRICK_SHOT",
+     "CARD.TUNE",
+     "CARD.UPROOT",
+     "CARD.VIOLENT_CHORD",
+     "CARD.VITRIOL",
+     "CARD.WAH_BLAST",
+     "CARD.WAH_CHO",
+     "CARD.WAH_CHO_KI",
+     "CARD.WAH_HAMMER",
+     "CARD.WAH_KI",
+     "CARD.WAH_SWEEP",
+     "CARD.WAH_SYMPHONY",
+     "CARD.WAH_TOUCH",
+     "CARD.WHISTLING_ARROWS",
+     "CARD.WREST",
+     "CARD.YAH"
+    ],
+    "relics": [
+     "RELIC.BATH_ROBES",
+     "RELIC.BATH_TOWEL",
+     "RELIC.BIZARRE_LAMP",
+     "RELIC.BYRDINE",
+     "RELIC.CONDUCTORS_BATON",
+     "RELIC.EXERCISE_MAT",
+     "RELIC.FERTILIZER",
+     "RELIC.MIGHTY_WINGS",
+     "RELIC.OBSIDIAN_VICE",
+     "RELIC.OCARINA",
+     "RELIC.SONG_BOW",
+     "RELIC.STORYTELLER",
+     "RELIC.THUMBSCREW",
+     "RELIC.TORMENTOUS_COLLAR",
+     "RELIC.TWINE",
+     "RELIC.WHITTLING_KNIFE",
+     "RELIC.WUPPY"
+    ]
+   },
+   "epoch_start": true,
+   "epoch_auto": true,
+   "runs_seen": 13578
+  },
+  "v0.84.0": {
+   "rules": "v0.114.0",
+   "valid_through": null,
+   "checked": "2026-12-04",
+   "rates": {
+    "theme": 0.0,
+    "act1": 0.0,
+    "act2": 0.5,
+    "act3": null
+   },
+   "n": {
+    "runs_checked": 2,
+    "act1": 2,
+    "act2": 2,
+    "act3": 0
+   },
+   "why": "pending: 2 runs at A3+ (need 100)",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": null,
+     "why": "pending: 2 runs at A3+ (need 100)",
+     "runs_checked": 2
+    },
+    {
+     "date": "2026-12-04",
+     "rules": "v0.114.0",
+     "valid_through": null,
+     "why": "pending: 2 runs at A3+ (need 100)",
+     "runs_checked": 2
+    }
+   ],
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "final": false,
+   "runs": 2,
+   "runs_seen": 2
+  },
+  "v0.96.0": {
+   "rules": "v0.114.0",
+   "valid_through": null,
+   "checked": "2026-12-04",
+   "rates": {
+    "theme": 0.3333,
+    "act1": 0.5,
+    "act2": 0.0,
+    "act3": 0.0
+   },
+   "n": {
+    "runs_checked": 3,
+    "act1": 2,
+    "act2": 1,
+    "act3": 1
+   },
+   "why": "pending: 3 runs at A3+ (need 100)",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": null,
+     "why": "pending: 3 runs at A3+ (need 100)",
+     "runs_checked": 3
+    },
+    {
+     "date": "2026-12-04",
+     "rules": "v0.114.0",
+     "valid_through": null,
+     "why": "pending: 3 runs at A3+ (need 100)",
+     "runs_checked": 3
+    }
+   ],
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "final": false,
+   "runs": 3,
+   "runs_seen": 3
+  },
+  "v0.96.1": {
+   "rules": "v0.114.0",
+   "valid_through": null,
+   "checked": "2026-12-04",
+   "rates": {
+    "theme": 0.5,
+    "act1": 0.0,
+    "act2": 0.0,
+    "act3": 1.0
+   },
+   "n": {
+    "runs_checked": 2,
+    "act1": 2,
+    "act2": 1,
+    "act3": 1
+   },
+   "why": "pending: 2 runs at A3+ (need 100)",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": null,
+     "why": "pending: 2 runs at A3+ (need 100)",
+     "runs_checked": 2
+    },
+    {
+     "date": "2026-12-04",
+     "rules": "v0.114.0",
+     "valid_through": null,
+     "why": "pending: 2 runs at A3+ (need 100)",
+     "runs_checked": 2
+    }
+   ],
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "final": false,
+   "runs": 4,
+   "runs_seen": 2
+  },
+  "v0.97.0": {
+   "rules": "v0.114.0",
+   "valid_through": null,
+   "checked": "2026-12-04",
+   "rates": {
+    "theme": 0.25,
+    "act1": 0.6667,
+    "act2": 0.0,
+    "act3": null
+   },
+   "n": {
+    "runs_checked": 4,
+    "act1": 3,
+    "act2": 1,
+    "act3": 0
+   },
+   "why": "pending: 4 runs at A3+ (need 100)",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": null,
+     "why": "pending: 4 runs at A3+ (need 100)",
+     "runs_checked": 4
+    },
+    {
+     "date": "2026-12-04",
+     "rules": "v0.114.0",
+     "valid_through": null,
+     "why": "pending: 4 runs at A3+ (need 100)",
+     "runs_checked": 4
+    }
+   ],
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "final": false,
+   "runs": 9,
+   "runs_seen": 4
+  },
+  "v0.98.0": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.5179,
+    "act1": 0.3368,
+    "act2": 0.3281,
+    "act3": 0.1832
+   },
+   "n": {
+    "runs_checked": 531,
+    "act1": 386,
+    "act2": 253,
+    "act3": 191
+   },
+   "why": "act theme matches 0.518 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.518 < 0.95",
+     "runs_checked": 531
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 7373
+  },
+  "v0.98.1": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.5415,
+    "act1": 0.3413,
+    "act2": 0.2901,
+    "act3": 0.3516
+   },
+   "n": {
+    "runs_checked": 277,
+    "act1": 208,
+    "act2": 131,
+    "act3": 91
+   },
+   "why": "act theme matches 0.542 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.542 < 0.95",
+     "runs_checked": 277
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 14689
+  },
+  "v0.98.2": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.5311,
+    "act1": 0.2919,
+    "act2": 0.2992,
+    "act3": 0.2734
+   },
+   "n": {
+    "runs_checked": 772,
+    "act1": 596,
+    "act2": 381,
+    "act3": 289
+   },
+   "why": "act theme matches 0.531 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.531 < 0.95",
+     "runs_checked": 772
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 46772
+  },
+  "v0.98.3": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.5087,
+    "act1": 0.3424,
+    "act2": 0.3249,
+    "act3": 0.2829
+   },
+   "n": {
+    "runs_checked": 1382,
+    "act1": 1063,
+    "act2": 668,
+    "act3": 502
+   },
+   "why": "act theme matches 0.509 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.509 < 0.95",
+     "runs_checked": 1382
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 77437
+  },
+  "v0.99.0": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.4974,
+    "act1": 0.3333,
+    "act2": 0.3667,
+    "act3": 0.209
+   },
+   "n": {
+    "runs_checked": 191,
+    "act1": 156,
+    "act2": 90,
+    "act3": 67
+   },
+   "why": "act theme matches 0.497 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.497 < 0.95",
+     "runs_checked": 191
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 512
+  },
+  "v0.99.1": {
+   "rules": "v0.111.0",
+   "valid_through": 0,
+   "checked": "2026-11-14",
+   "rates": {
+    "theme": 0.5046,
+    "act1": 0.3139,
+    "act2": 0.3277,
+    "act3": 0.2474
+   },
+   "n": {
+    "runs_checked": 1962,
+    "act1": 1440,
+    "act2": 830,
+    "act3": 578
+   },
+   "why": "act theme matches 0.505 < 0.95",
+   "first_seen": "before 2026-11-14",
+   "history": [
+    {
+     "date": "2026-11-14",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act theme matches 0.505 < 0.95",
+     "runs_checked": 1962
+    }
+   ],
+   "rules_tried": [
+    "v0.111.0"
+   ],
+   "final": true,
+   "runs": 202862
+  },
+  "v0.85.1": {
+   "rules": null,
+   "valid_through": null,
+   "runs": 1,
+   "first_seen": "before 2026-11-14"
+  },
+  "v0.93.2": {
+   "rules": null,
+   "valid_through": null,
+   "runs": 1,
+   "first_seen": "before 2026-11-14"
+  },
+  "v0.94.1": {
+   "rules": null,
+   "valid_through": null,
+   "runs": 1,
+   "first_seen": "before 2026-11-14"
+  },
+  "v0.95.3": {
+   "rules": null,
+   "valid_through": null,
+   "runs": 1,
+   "first_seen": "before 2026-11-14"
+  },
+  "v0.111.1": {
+   "rules": "v0.111.0",
+   "valid_through": 3,
+   "runs": 60013,
+   "first_seen": "2026-12-04",
+   "new_content": {
+    "cards": [],
+    "relics": []
+   },
+   "epoch_start": false,
+   "epoch_auto": true,
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "runs_seen": 26593,
+   "checked": "2026-12-04",
+   "rates": {
+    "theme": 0.9925,
+    "act1": 0.9611,
+    "act2": 0.9517,
+    "act3": 0.9256
+   },
+   "n": {
+    "runs_checked": 4000,
+    "act1": 2960,
+    "act2": 1511,
+    "act3": 887
+   },
+   "why": "all acts match",
+   "history": [
+    {
+     "date": "2026-12-04",
+     "rules": "v0.111.0",
+     "valid_through": 3,
+     "why": "all acts match",
+     "runs_checked": 4000
+    }
+   ]
+  },
+  "v0.113.1": {
+   "rules": "v0.114.0",
+   "valid_through": 3,
+   "runs": 61892,
+   "first_seen": "2026-12-04",
+   "new_content": {
+    "cards": [],
+    "relics": []
+   },
+   "epoch_start": false,
+   "epoch_auto": true,
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "runs_seen": 16259,
+   "checked": "2026-12-04",
+   "rates": {
+    "theme": 0.9975,
+    "act1": 0.9885,
+    "act2": 0.9921,
+    "act3": 0.9992
+   },
+   "n": {
+    "runs_checked": 4000,
+    "act1": 2969,
+    "act2": 1771,
+    "act3": 1220
+   },
+   "why": "all acts match",
+   "history": [
+    {
+     "date": "2026-12-04",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act 1 boss matches 0.332 < 0.9",
+     "runs_checked": 4000
+    },
+    {
+     "date": "2026-12-04",
+     "rules": "v0.114.0",
+     "valid_through": 0,
+     "why": "act 1 boss matches 0.343 < 0.9",
+     "runs_checked": 4000
+    },
+    {
+     "date": "2026-12-04",
+     "rules": "v0.114.0",
+     "valid_through": 2,
+     "why": "act 3 boss matches 0.820 < 0.9",
+     "runs_checked": 4000
+    },
+    {
+     "date": "2026-12-04",
+     "rules": "v0.114.0",
+     "valid_through": 3,
+     "why": "all acts match",
+     "runs_checked": 4000
+    }
+   ]
+  },
+  "v0.114.0": {
+   "rules": "v0.114.0",
+   "valid_through": 3,
+   "runs": 77760,
+   "first_seen": "2026-12-04",
+   "new_content": {
+    "cards": [
+     "CARD.OPTIMISM",
+     "CARD.TWIN_SHOT"
+    ],
+    "relics": []
+   },
+   "epoch_start": false,
+   "epoch_auto": true,
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "runs_seen": 58490,
+   "checked": "2026-12-18",
+   "rates": {
+    "theme": 0.997,
+    "act1": 0.9937,
+    "act2": 0.9953,
+    "act3": 0.9974
+   },
+   "n": {
+    "runs_checked": 4000,
+    "act1": 3004,
+    "act2": 1696,
+    "act3": 1141
+   },
+   "why": "all acts match",
+   "history": [
+    {
+     "date": "2026-12-04",
+     "rules": "v0.111.0",
+     "valid_through": 0,
+     "why": "act 1 boss matches 0.334 < 0.9",
+     "runs_checked": 4000
+    },
+    {
+     "date": "2026-12-04",
+     "rules": "v0.114.0",
+     "valid_through": 0,
+     "why": "act 1 boss matches 0.335 < 0.9",
+     "runs_checked": 4000
+    },
+    {
+     "date": "2026-12-04",
+     "rules": "v0.114.0",
+     "valid_through": 2,
+     "why": "act 3 boss matches 0.779 < 0.9",
+     "runs_checked": 4000
+    },
+    {
+     "date": "2026-12-04",
+     "rules": "v0.114.0",
+     "valid_through": 3,
+     "why": "all acts match",
+     "runs_checked": 4000
+    }
+   ]
+  },
+  "v0.115.0": {
+   "rules": "v0.114.0",
+   "valid_through": 3,
+   "rules_tried": [
+    "v0.114.0",
+    "v0.111.0"
+   ],
+   "runs_seen": 19807,
+   "checked": "2026-12-18",
+   "rates": {
+    "theme": 0.9978,
+    "act1": 0.9983,
+    "act2": 0.9977,
+    "act3": 0.9991
+   },
+   "n": {
+    "runs_checked": 4000,
+    "act1": 3026,
+    "act2": 1743,
+    "act3": 1166
+   },
+   "why": "all acts match",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "rules": "v0.114.0",
+     "valid_through": 3,
+     "why": "all acts match",
+     "runs_checked": 1565
+    }
+   ],
+   "runs": 25465,
+   "first_seen": "2026-12-11",
+   "new_content": {
+    "cards": [],
+    "relics": []
+   },
+   "epoch_start": false,
+   "epoch_auto": true
+  }
+ }
+}

@@ -1,0 +1,649 @@
+{
+ "Overgrowth": {
+  "encounters": [
+   {
+    "class": "BygoneEffigyElite",
+    "id": "BYGONE_EFFIGY_ELITE",
+    "room": 2,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "ByrdonisElite",
+    "id": "BYRDONIS_ELITE",
+    "room": 2,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "CeremonialBeastBoss",
+    "id": "CEREMONIAL_BEAST_BOSS",
+    "room": 3,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "CubexConstructNormal",
+    "id": "CUBEX_CONSTRUCT_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "FlyconidNormal",
+    "id": "FLYCONID_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": [
+     5,
+     9
+    ]
+   },
+   {
+    "class": "FogmogNormal",
+    "id": "FOGMOG_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "FuzzyWurmCrawlerWeak",
+    "id": "FUZZY_WURM_CRAWLER_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": [
+     8
+    ]
+   },
+   {
+    "class": "InkletsNormal",
+    "id": "INKLETS_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "MawlerNormal",
+    "id": "MAWLER_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "NibbitsNormal",
+    "id": "NIBBITS_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "NibbitsWeak",
+    "id": "NIBBITS_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": [
+     3
+    ]
+   },
+   {
+    "class": "OvergrowthCrawlers",
+    "id": "OVERGROWTH_CRAWLERS",
+    "room": 1,
+    "weak": false,
+    "tags": [
+     4,
+     8
+    ]
+   },
+   {
+    "class": "PhrogParasiteElite",
+    "id": "PHROG_PARASITE_ELITE",
+    "room": 2,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "RubyRaidersNormal",
+    "id": "RUBY_RAIDERS_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "ShrinkerBeetleWeak",
+    "id": "SHRINKER_BEETLE_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": [
+     4
+    ]
+   },
+   {
+    "class": "SlimesNormal",
+    "id": "SLIMES_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": [
+     5
+    ]
+   },
+   {
+    "class": "SlimesWeak",
+    "id": "SLIMES_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": [
+     5
+    ]
+   },
+   {
+    "class": "SlitheringStranglerNormal",
+    "id": "SLITHERING_STRANGLER_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": [
+     5,
+     15
+    ]
+   },
+   {
+    "class": "SnappingJaxfruitNormal",
+    "id": "SNAPPING_JAXFRUIT_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": [
+     9,
+     15
+    ]
+   },
+   {
+    "class": "TheKinBoss",
+    "id": "THE_KIN_BOSS",
+    "room": 3,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "VantomBoss",
+    "id": "VANTOM_BOSS",
+    "room": 3,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "VineShamblerNormal",
+    "id": "VINE_SHAMBLER_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   }
+  ],
+  "n_weak": 3,
+  "base_rooms": 15,
+  "own_events": 13
+ },
+ "Underdocks": {
+  "encounters": [
+   {
+    "class": "CorpseSlugsNormal",
+    "id": "CORPSE_SLUGS_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": [
+     13
+    ]
+   },
+   {
+    "class": "CorpseSlugsWeak",
+    "id": "CORPSE_SLUGS_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": [
+     13
+    ]
+   },
+   {
+    "class": "CultistsNormal",
+    "id": "CULTISTS_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "FossilStalkerNormal",
+    "id": "FOSSIL_STALKER_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "GremlinMercNormal",
+    "id": "GREMLIN_MERC_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "HauntedShipNormal",
+    "id": "HAUNTED_SHIP_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "LagavulinMatriarchBoss",
+    "id": "LAGAVULIN_MATRIARCH_BOSS",
+    "room": 3,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "LivingFogNormal",
+    "id": "LIVING_FOG_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "PhantasmalGardenersElite",
+    "id": "PHANTASMAL_GARDENERS_ELITE",
+    "room": 2,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "PunchConstructNormal",
+    "id": "PUNCH_CONSTRUCT_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "SeapunkNormal",
+    "id": "SEAPUNK_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": [
+     12
+    ]
+   },
+   {
+    "class": "SeapunkWeak",
+    "id": "SEAPUNK_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": [
+     12
+    ]
+   },
+   {
+    "class": "SewerClamNormal",
+    "id": "SEWER_CLAM_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "SkulkingColonyElite",
+    "id": "SKULKING_COLONY_ELITE",
+    "room": 2,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "SludgeSpinnerWeak",
+    "id": "SLUDGE_SPINNER_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": []
+   },
+   {
+    "class": "SoulFyshBoss",
+    "id": "SOUL_FYSH_BOSS",
+    "room": 3,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "TerrorEelElite",
+    "id": "TERROR_EEL_ELITE",
+    "room": 2,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "ToadpolesWeak",
+    "id": "TOADPOLES_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": []
+   },
+   {
+    "class": "TwoTailedRatsNormal",
+    "id": "TWO_TAILED_RATS_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "WaterfallGiantBoss",
+    "id": "WATERFALL_GIANT_BOSS",
+    "room": 3,
+    "weak": false,
+    "tags": []
+   }
+  ],
+  "n_weak": 3,
+  "base_rooms": 15,
+  "own_events": 12
+ },
+ "Hive": {
+  "encounters": [
+   {
+    "class": "BowlbugsNormal",
+    "id": "BOWLBUGS_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": [
+     7
+    ]
+   },
+   {
+    "class": "BowlbugsWeak",
+    "id": "BOWLBUGS_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": [
+     7
+    ]
+   },
+   {
+    "class": "ChompersNormal",
+    "id": "CHOMPERS_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": [
+     2
+    ]
+   },
+   {
+    "class": "DecimillipedeElite",
+    "id": "DECIMILLIPEDE_ELITE",
+    "room": 2,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "EntomancerElite",
+    "id": "ENTOMANCER_ELITE",
+    "room": 2,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "ExoskeletonsNormal",
+    "id": "EXOSKELETONS_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": [
+     14
+    ]
+   },
+   {
+    "class": "ExoskeletonsWeak",
+    "id": "EXOSKELETONS_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": [
+     14
+    ]
+   },
+   {
+    "class": "HunterKillerNormal",
+    "id": "HUNTER_KILLER_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "KaiserCrabBoss",
+    "id": "KAISER_CRAB_BOSS",
+    "room": 3,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "InfestedPrismsElite",
+    "id": "INFESTED_PRISMS_ELITE",
+    "room": 2,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "KnowledgeDemonBoss",
+    "id": "KNOWLEDGE_DEMON_BOSS",
+    "room": 3,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "LouseProgenitorNormal",
+    "id": "LOUSE_PROGENITOR_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "MytesNormal",
+    "id": "MYTES_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "OvicopterNormal",
+    "id": "OVICOPTER_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "SlumberingBeetleNormal",
+    "id": "SLUMBERING_BEETLE_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": [
+     7
+    ]
+   },
+   {
+    "class": "SpinyToadNormal",
+    "id": "SPINY_TOAD_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "TheInsatiableBoss",
+    "id": "THE_INSATIABLE_BOSS",
+    "room": 3,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "TheObscuraNormal",
+    "id": "THE_OBSCURA_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "ThievingHopperWeak",
+    "id": "THIEVING_HOPPER_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": [
+     6
+    ]
+   },
+   {
+    "class": "TunnelerWeak",
+    "id": "TUNNELER_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": [
+     1
+    ]
+   }
+  ],
+  "n_weak": 2,
+  "base_rooms": 14,
+  "own_events": 10
+ },
+ "Glory": {
+  "encounters": [
+   {
+    "class": "AxebotsNormal",
+    "id": "AXEBOTS_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "ConstructMenagerieNormal",
+    "id": "CONSTRUCT_MENAGERIE_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "DevotedSculptorWeak",
+    "id": "DEVOTED_SCULPTOR_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": []
+   },
+   {
+    "class": "AeonglassBoss",
+    "id": "AEONGLASS_BOSS",
+    "room": 3,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "FabricatorNormal",
+    "id": "FABRICATOR_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "FrogKnightNormal",
+    "id": "FROG_KNIGHT_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "GlobeHeadNormal",
+    "id": "GLOBE_HEAD_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "KnightsElite",
+    "id": "KNIGHTS_ELITE",
+    "room": 2,
+    "weak": false,
+    "tags": [
+     10
+    ]
+   },
+   {
+    "class": "MechaKnightElite",
+    "id": "MECHA_KNIGHT_ELITE",
+    "room": 2,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "OwlMagistrateNormal",
+    "id": "OWL_MAGISTRATE_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "QueenBoss",
+    "id": "QUEEN_BOSS",
+    "room": 3,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "ScrollsOfBitingNormal",
+    "id": "SCROLLS_OF_BITING_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": [
+     11
+    ]
+   },
+   {
+    "class": "ScrollsOfBitingWeak",
+    "id": "SCROLLS_OF_BITING_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": [
+     11
+    ]
+   },
+   {
+    "class": "SlimedBerserkerNormal",
+    "id": "SLIMED_BERSERKER_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "SoulNexusElite",
+    "id": "SOUL_NEXUS_ELITE",
+    "room": 2,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "TestSubjectBoss",
+    "id": "TEST_SUBJECT_BOSS",
+    "room": 3,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "TheLostAndForgottenNormal",
+    "id": "THE_LOST_AND_FORGOTTEN_NORMAL",
+    "room": 1,
+    "weak": false,
+    "tags": []
+   },
+   {
+    "class": "TurretOperatorWeak",
+    "id": "TURRET_OPERATOR_WEAK",
+    "room": 1,
+    "weak": true,
+    "tags": []
+   }
+  ],
+  "n_weak": 2,
+  "base_rooms": 13,
+  "own_events": 9
+ },
+ "_layout": {
+  "pre_draws": 14,
+  "event_draws": false,
+  "after_boss": 1,
+  "act_gap": 1,
+  "note": "measured on v0.114.0 runs 2026-12-05: the weak-fight draws of act 1 start at up_front draw 14, no event shuffle per act, one draw after each boss (the ancient), one draw before acts 2 and 3; A10 second boss is drawn right after act 3's ancient draw"
+ }
+}

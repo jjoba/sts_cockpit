@@ -1,0 +1,46 @@
+{
+ "note": "BUILD ERAS (user term, 2026-12-06): a group of consecutive builds treated as one rule set. Each era gets one embedding vector in the V12 model; each build with at least min_build_runs training runs also gets a small penalised delta on top (set_net.SetNet build_l2). A build newer than the last era starts uses the last era and no delta until this table is updated. Boundaries come from encounter roster changes in the data (see analyses/sts2_oldboss/README.md), the seed format change and FOOL, not from balance patch notes: edit freely. 2026-12-11: v0.115 got its own era (user decision; it is the last update of 2026 and will climb the 3,000-run threshold for its own per-build delta in later pulls). The 12.0.0 models were trained with the first nine eras: scripts/build_eras.py LEGACY_FROM keeps that table for any vocabulary without an `era_from` key.",
+ "eras": [
+  {
+   "name": "v0.98-v0.99",
+   "from": "v0.98.0"
+  },
+  {
+   "name": "v0.100-v0.102",
+   "from": "v0.100.0"
+  },
+  {
+   "name": "v0.103-v0.104",
+   "from": "v0.103.0"
+  },
+  {
+   "name": "v0.105-v0.107",
+   "from": "v0.105.0"
+  },
+  {
+   "name": "v0.108",
+   "from": "v0.108.0"
+  },
+  {
+   "name": "v0.109-v0.111.0",
+   "from": "v0.109.0"
+  },
+  {
+   "name": "v0.111.1 (main)",
+   "from": "v0.111.1"
+  },
+  {
+   "name": "v0.113 (beta)",
+   "from": "v0.113.0"
+  },
+  {
+   "name": "v0.114",
+   "from": "v0.114.0"
+  },
+  {
+   "name": "v0.115",
+   "from": "v0.115.0"
+  }
+ ],
+ "min_build_runs": 3000
+}

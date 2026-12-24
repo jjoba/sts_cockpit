@@ -1,0 +1,82 @@
+{
+ "kind": "platt",
+ "formula": "p' = sigmoid(a * logit(p) + b), per head; ensemble: applied to the mean of the members' probabilities",
+ "models": [
+  "ensemble/set_V12_d128L4attn_surv_ep10_dup1d05s300_s0_1220.pt",
+  "ensemble/set_V12_d128L4attn_surv_ep10_dup1d05s300_s1_1220.pt",
+  "ensemble/set_V12_d128L4attn_surv_ep10_dup1d05s300_s2_1220.pt"
+ ],
+ "heads": {
+  "beat_act1_boss": {
+   "a": 1.0469890832901,
+   "b": -0.1625567376613617,
+   "fit_rows": 836142
+  },
+  "beat_act2_boss": {
+   "a": 1.022992730140686,
+   "b": -0.09258250892162323,
+   "fit_rows": 1144956
+  },
+  "win": {
+   "a": 0.990990400314331,
+   "b": -0.060194242745637894,
+   "fit_rows": 1284855
+  }
+ },
+ "fit_on": "V12 validation runs (finished), 8 stored floors per run, weights L_run / stored rows (every state once)",
+ "created": "2026-12-21 13:38:49",
+ "expected_gain_on_test": {
+  "beat_act1_boss": {
+   "before": {
+    "log_loss": 0.4981332864543528,
+    "ece": 0.021770886503999658,
+    "brier": 0.16750220267203345,
+    "gap": 0.021770939580230686
+   },
+   "after": {
+    "log_loss": 0.49660589577660175,
+    "ece": 0.001947151794438971,
+    "brier": 0.1668388321988831,
+    "gap": 0.0008704846469256289
+   },
+   "log_loss_gain": 0.0015273906777510393,
+   "log_loss_gain_se": 0.0001250909874546153,
+   "rows": 2533240
+  },
+  "beat_act2_boss": {
+   "before": {
+    "log_loss": 0.5572777826293077,
+    "ece": 0.019997007074795865,
+    "brier": 0.18973061849591474,
+    "gap": 0.01999700527393805
+   },
+   "after": {
+    "log_loss": 0.5562412744960368,
+    "ece": 0.0021153493707080262,
+    "brier": 0.1893072248928044,
+    "gap": 0.0021153493707655735
+   },
+   "log_loss_gain": 0.0010365081332709414,
+   "log_loss_gain_se": 0.0001041955765003226,
+   "rows": 4024078
+  },
+  "win": {
+   "before": {
+    "log_loss": 0.48291920799690663,
+    "ece": 0.009644954089113566,
+    "brier": 0.158905777717892,
+    "gap": 0.00964496189826819
+   },
+   "after": {
+    "log_loss": 0.48262461423661096,
+    "ece": 0.002003450024725628,
+    "brier": 0.15880388403309834,
+    "gap": 0.000760580830635682
+   },
+   "log_loss_gain": 0.0002945937602956694,
+   "log_loss_gain_se": 6.272877202853527e-05,
+   "rows": 4851914
+  }
+ },
+ "note": "gain = log loss before minus after on the test rows (every state, finished runs), positive = better; se is run-clustered"
+}

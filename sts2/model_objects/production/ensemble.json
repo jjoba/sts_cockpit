@@ -1,0 +1,56 @@
+{
+ "kind": "ensemble",
+ "engine": "v12",
+ "version": "13.0.0",
+ "combine": "mean of the members' probabilities per state",
+ "members": [
+  "ensemble/set_V13_d128L4attn_surv_ep10_dup1d05s300_ench2s_s0_1223.pt",
+  "ensemble/set_V13_d128L4attn_surv_ep10_dup1d05s300_ench2s_s1_1223.pt",
+  "ensemble/set_V13_d128L4attn_surv_ep10_dup1d05s300_ench2s_s2_1223.pt"
+ ],
+ "promoted_at": "2026-12-24 12:57:27",
+ "reason": "13.0.0: the 12.9.3 recipe plus Dread runs with their own input flag (V13 features) and the two-sided enchantment prior (references frozen from 12.9.3.0), three seeds; promoted by user request 2026-12-24. Test ensemble (finished runs, every state, 12-23 split with Dread) log loss act 1 / act 2 / win 0.5000 / 0.5569 / 0.4818 against 12.9.3 0.5003 / 0.5576 / 0.4823 on the same runs (benches v13_13.0.0_ensemble, v12_12.9.3_ensemble_split1223). Dread win 0.4071 -> 0.3010; standard win 0.4829 -> 0.4832, act 1 0.4981 -> 0.4990. Can't-hurt enchantments with a negative win lift: 0.4% (ensemble). Platt calibration from calibration_v12.py.",
+ "bench": "v13_13.0.0_ensemble",
+ "metrics": [
+  {
+   "weighting": "every_state",
+   "head": "beat_act1_boss",
+   "rows": 2557817,
+   "mean_y": 0.7076905814606752,
+   "log_loss": 0.49997137526981283,
+   "auc": 0.7713772430704218,
+   "ece": 0.02234423820894088,
+   "brier": 0.1682132635092285,
+   "precision": 0.7567416642345609,
+   "recall": 0.9425338219135173,
+   "f1": 0.8394808479336139
+  },
+  {
+   "weighting": "every_state",
+   "head": "beat_act2_boss",
+   "rows": 4057814,
+   "mean_y": 0.4755641830798553,
+   "log_loss": 0.5569163911987499,
+   "auc": 0.7809800241522982,
+   "ece": 0.018955372982736373,
+   "brier": 0.18955953376748425,
+   "precision": 0.703506896996688,
+   "recall": 0.6610894358909517,
+   "f1": 0.6816389088438637
+  },
+  {
+   "weighting": "every_state",
+   "head": "win",
+   "rows": 4889758,
+   "mean_y": 0.34963550343391225,
+   "log_loss": 0.4818144366338982,
+   "auc": 0.8194803115165014,
+   "ece": 0.009095541810043992,
+   "brier": 0.15846473434103397,
+   "precision": 0.7269518159410937,
+   "recall": 0.5468659063085469,
+   "f1": 0.6241790433959121
+  }
+ ],
+ "calibration": "ensemble.calibration.json"
+}
